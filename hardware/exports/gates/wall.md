@@ -1,25 +1,24 @@
 # Gate: wall
 
-**FAIL** · 28 checks: 16 pass, 0 warn, 12 fail · a check of the CAD model against its declarations; physical fit not verified
+**FAIL** · 27 checks: 16 pass, 0 warn, 11 fail · a check of the CAD model against its declarations; physical fit not verified
 
-Geometry: `exports/dossier-geometry.json` digest `edd7861908ab4280`, 110 shapes
+Geometry: `hardware/exports/dossier-geometry.json` digest `c6865c4b0d10ce19`, 121 shapes
 
 ## Findings
 
 | Check | Status | Parts | Message |
 |---|---|---|---|
 | `wall:cartridge_body` | fail | cartridge_body | thinnest 0.002 mm < 0.8 mm (sampled; see witnesses) |
-| `wall:compute_shell` | fail | compute_shell | thinnest 0.100 mm < 0.8 mm (sampled; see witnesses) |
-| `wall:cradle` | fail | cradle | thinnest 0.200 mm < 0.8 mm (sampled; see witnesses) |
+| `wall:cradle` | fail | cradle | thinnest 0.003 mm < 0.8 mm (sampled; see witnesses) |
 | `wall:dial` | fail | dial | thinnest 0.636 mm < 0.8 mm (sampled; see witnesses) |
 | `wall:hopper` | fail | hopper | thinnest 0.617 mm < 0.8 mm (sampled; see witnesses) |
 | `wall:hopper_lid` | fail | hopper_lid | thinnest 0.704 mm < 0.8 mm (sampled; see witnesses) |
-| `wall:laser_mount` | fail | laser_mount | thinnest 0.400 mm < 0.8 mm (sampled; see witnesses) |
 | `wall:pan_base` | fail | pan_base | thinnest 0.071 mm < 0.8 mm (sampled; see witnesses) |
 | `wall:pan_ring` | fail | pan_ring | thinnest 0.025 mm < 0.8 mm (sampled; see witnesses) |
 | `wall:pivot_spacer` | fail | pivot_spacer | thinnest 0.750 mm < 0.8 mm (sampled; see witnesses) |
 | `wall:ring_carrier` | fail | ring_carrier | thinnest 0.002 mm < 0.8 mm (sampled; see witnesses) |
-| `wall:tilt_yoke` | fail | tilt_yoke | thinnest 0.155 mm < 0.8 mm (sampled; see witnesses) |
+| `wall:stand_box` | fail | stand_box | thinnest 0.700 mm < 0.8 mm (sampled; see witnesses) |
+| `wall:tilt_yoke` | fail | tilt_yoke | thinnest 0.018 mm < 0.8 mm (sampled; see witnesses) |
 
 ## Assumptions
 
@@ -35,4 +34,4 @@ Geometry: `exports/dossier-geometry.json` digest `edd7861908ab4280`, 110 shapes
 - `max_rays`: 20000
 - `brep_grid`: [3, 16]
 - `brep_spacing_mm`: 2.0
-- `parts`: {"barrel": {"wall_mm": 0.8}, "board_bay": {"wall_mm": 0.8}, "board_bay_lid": {"wall_mm": 0.8}, "bumper_ring": {"wall_mm": 0.8}, "cartridge_body": {"wall_mm": 0.8}, "compute_shell": {"wall_mm": 0.8}, "compute_tray": {"wall_mm": 0.8}, "cradle": {"wall_mm": 0.8}, "dial": {"wall_mm": 0.8}, "flywheel": {"wall_mm": 0.8}, "flywheel_m": {"wall_mm": 0.8}, "flywheel_tyre": {"wall_mm": 0.8}, "flywheel_tyre_m": {"wall_mm": 0.8}, "hopper": {"wall_mm": 0.8}, "hopper_flap": {"wall_mm": 0.8}, "hopper_lid": {"wall_mm": 0.8}, "horn_boss": {"wall_mm": 0.8}, "laser_mount": {"wall_mm": 0.8}, "pan_base": {"wall_mm": 0.8}, "pan_pinion": {"wall_mm": 0.8}, "pan_ring": {"wall_mm": 0.8}, "pan_spacer": {"wall_mm": 0.8}, "pivot_spacer": {"wall_mm": 0.8}, "ring_carrier": {"wall_mm": 0.8}, "ring_driver": {"wall_mm": 0.8}, "stand_bottom": {"wall_mm": 0.8}, "stand_box": {"wall_mm": 0.8}, "tilt_yoke": {"wall_mm": 0.8}}
+- `parts`: {"barrel": {"wall_mm": 0.8}, "base_board_carrier": {"wall_mm": 1.2}, "board_bay": {"wall_mm": 0.8}, "board_bay_lid": {"wall_mm": 0.8}, "bumper_ring": {"wall_mm": 0.8}, "cartridge_body": {"wall_mm": 0.8}, "cradle": {"wall_mm": 0.8}, "dial": {"wall_mm": 0.8}, "flywheel": {"wall_mm": 0.8}, "flywheel_m": {"wall_mm": 0.8}, "flywheel_tyre": {"wall_mm": 0.8}, "flywheel_tyre_m": {"wall_mm": 0.8}, "hopper": {"wall_mm": 0.8}, "hopper_flap": {"wall_mm": 0.8}, "hopper_lid": {"wall_mm": 0.8}, "horn_boss": {"wall_mm": 0.8}, "laser_mount": {"wall_mm": 0.8}, "pan_base": {"wall_mm": 0.8}, "pan_pinion": {"wall_mm": 0.8}, "pan_ring": {"wall_mm": 0.8}, "pan_spacer": {"wall_mm": 0.8}, "pivot_spacer": {"wall_mm": 0.8}, "ring_carrier": {"wall_mm": 0.8}, "ring_driver": {"wall_mm": 0.8}, "stand_bottom": {"wall_mm": 0.8}, "stand_box": {"wall_mm": 0.8}, "tilt_yoke": {"wall_mm": 0.8}}

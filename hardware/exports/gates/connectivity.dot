@@ -5,18 +5,30 @@ graph connectivity {
   subgraph cluster_0 {
     label="static frame"; style=rounded; color=gray60;
     "base_board";
+    "base_board_carrier";
+    "base_board_inserts#0";
+    "base_board_inserts#1";
+    "base_board_inserts#2";
+    "base_board_inserts#3";
+    "base_board_screws#0" [shape=ellipse];
+    "base_board_screws#1" [shape=ellipse];
+    "base_board_screws#2" [shape=ellipse];
+    "base_board_screws#3" [shape=ellipse];
+    "base_carrier_inserts#0";
+    "base_carrier_inserts#1";
+    "base_carrier_inserts#2";
+    "base_carrier_inserts#3";
+    "base_carrier_screws#0" [shape=ellipse];
+    "base_carrier_screws#1" [shape=ellipse];
+    "base_carrier_screws#2" [shape=ellipse];
+    "base_carrier_screws#3" [shape=ellipse];
     "bumper_ring";
-    "compute";
-    "compute_shell";
-    "compute_tray" [peripheries=2];
     "dock";
     "dt_plug" [style="rounded,dashed"];
     "dt_receptacle";
-    "eth_jack";
     "index_magnet";
-    "input_fuses";
     "pack";
-    "pan_base";
+    "pan_base" [peripheries=2];
     "pan_bearing";
     "pan_clamp";
     "pan_servo";
@@ -32,7 +44,6 @@ graph connectivity {
     "stand_foot#3";
     "terminal_board";
     "usb_can";
-    "xt30_input";
   }
   subgraph cluster_1 {
     label="body cartridge_body"; style=rounded; color=gray60;
@@ -106,9 +117,9 @@ graph connectivity {
     "flywheel_tyre";
   }
   subgraph cluster_4 {
-    label="body flywheel_m (not grounded)"; style=rounded; color=gray60;
-    "flywheel_m" [color=red, fontcolor=red];
-    "flywheel_tyre_m" [color=red, fontcolor=red];
+    label="body flywheel_m"; style=rounded; color=gray60;
+    "flywheel_m";
+    "flywheel_tyre_m";
   }
   subgraph cluster_5 {
     label="body hopper_flap"; style=rounded; color=gray60;
@@ -187,7 +198,40 @@ graph connectivity {
   "ball#6" -- "cartridge_body" [color=gray60];
   "ball#7" -- "cartridge_body" [color=gray60];
   "barrel" -- "cartridge_body";
-  "base_board" -- "pan_base";
+  "base_board" -- "base_board_carrier";
+  "base_board" -- "base_board_inserts#0";
+  "base_board" -- "base_board_inserts#1";
+  "base_board" -- "base_board_inserts#2";
+  "base_board" -- "base_board_inserts#3";
+  "base_board" -- "base_board_screws#0";
+  "base_board" -- "base_board_screws#1";
+  "base_board" -- "base_board_screws#2";
+  "base_board" -- "base_board_screws#3";
+  "base_board_carrier" -- "base_board_inserts#0";
+  "base_board_carrier" -- "base_board_inserts#1";
+  "base_board_carrier" -- "base_board_inserts#2";
+  "base_board_carrier" -- "base_board_inserts#3";
+  "base_board_carrier" -- "base_carrier_inserts#0";
+  "base_board_carrier" -- "base_carrier_inserts#1";
+  "base_board_carrier" -- "base_carrier_inserts#2";
+  "base_board_carrier" -- "base_carrier_inserts#3";
+  "base_board_carrier" -- "base_carrier_screws#0";
+  "base_board_carrier" -- "base_carrier_screws#1";
+  "base_board_carrier" -- "base_carrier_screws#2";
+  "base_board_carrier" -- "base_carrier_screws#3";
+  "base_board_carrier" -- "pan_base";
+  "base_board_inserts#0" -- "base_board_screws#0";
+  "base_board_inserts#1" -- "base_board_screws#1";
+  "base_board_inserts#2" -- "base_board_screws#2";
+  "base_board_inserts#3" -- "base_board_screws#3";
+  "base_carrier_inserts#0" -- "base_carrier_screws#0";
+  "base_carrier_inserts#0" -- "pan_base";
+  "base_carrier_inserts#1" -- "base_carrier_screws#1";
+  "base_carrier_inserts#1" -- "pan_base";
+  "base_carrier_inserts#2" -- "base_carrier_screws#2";
+  "base_carrier_inserts#2" -- "pan_base";
+  "base_carrier_inserts#3" -- "base_carrier_screws#3";
+  "base_carrier_inserts#3" -- "pan_base";
   "board_bay" -- "board_bay_lid";
   "board_bay" -- "tilt_yoke";
   "board_bay" -- "turret_board";
@@ -205,14 +249,6 @@ graph connectivity {
   "cartridge_body" -- "laser_mount";
   "circlip_50" -- "pan_ring";
   "circlip_50" -- "pan_spacer";
-  "compute" -- "compute_shell";
-  "compute" -- "compute_tray";
-  "compute_shell" -- "compute_tray";
-  "compute_shell" -- "eth_jack";
-  "compute_shell" -- "pan_base";
-  "compute_shell" -- "xt30_input";
-  "compute_tray" -- "input_fuses";
-  "compute_tray" -- "stand_box";
   "cradle" -- "cradle_plate_l";
   "cradle" -- "cradle_plate_r";
   "cradle" -- "ct_thumbscrew";
@@ -253,6 +289,7 @@ graph connectivity {
   "pan_base" -- "pan_clamp";
   "pan_base" -- "pan_servo";
   "pan_base" -- "ring_carrier";
+  "pan_base" -- "stand_box";
   "pan_bearing" -- "pan_clamp";
   "pan_bearing_inner" -- "pan_ring";
   "pan_bearing_inner" -- "pan_spacer";
@@ -264,6 +301,7 @@ graph connectivity {
   "pivot_spacer" -- "shoulder_screw";
   "pivot_spacer" -- "tilt_bearing_inner";
   "ring_carrier" -- "slip_ring";
+  "ring_carrier" -- "stand_box" [color=orange, label="undeclared"];
   "ring_coupling" -- "ring_driver";
   "ring_coupling" -- "slip_ring_rotor";
   "ring_driver" -- "tilt_yoke";
@@ -277,16 +315,22 @@ graph connectivity {
   "stand_bottom" -- "usb_can";
   "stand_box" -- "terminal_board";
   "stand_box" -- "usb_can";
-  "stop_lug" -- "tilt_yoke" [color=gray60];
   "tilt_bearing" -- "tilt_yoke";
   "tilt_servo" -- "tilt_yoke";
   "ball#14" -- "hopper" [style=dotted, label="in hopper_cavity"];
   "ball#18" -- "hopper" [style=dotted, label="in hopper_cavity"];
-  "ball#20" -- "hopper" [style=dotted, label="in hopper_cavity"];
   "ball#21" -- "hopper" [style=dotted, label="in hopper_cavity"];
   "ball#28" -- "hopper" [style=dotted, label="in hopper_cavity"];
   "ball#29" -- "hopper" [style=dotted, label="in hopper_cavity"];
   "barrel" -- "cartridge_body" [style=dashed, color=blue, label="I-barrel fixed"];
+  "base_board_inserts#0" -- "base_board_carrier" [style=dashed, color=blue, label="I-base-board-inserts fixed"];
+  "base_board_inserts#1" -- "base_board_carrier" [style=dashed, color=blue, label="I-base-board-inserts fixed"];
+  "base_board_inserts#2" -- "base_board_carrier" [style=dashed, color=blue, label="I-base-board-inserts fixed"];
+  "base_board_inserts#3" -- "base_board_carrier" [style=dashed, color=blue, label="I-base-board-inserts fixed"];
+  "base_carrier_inserts#0" -- "pan_base" [style=dashed, color=blue, label="I-base-carrier-inserts fixed"];
+  "base_carrier_inserts#1" -- "pan_base" [style=dashed, color=blue, label="I-base-carrier-inserts fixed"];
+  "base_carrier_inserts#2" -- "pan_base" [style=dashed, color=blue, label="I-base-carrier-inserts fixed"];
+  "base_carrier_inserts#3" -- "pan_base" [style=dashed, color=blue, label="I-base-carrier-inserts fixed"];
   "board_bay" -- "tilt_yoke" [style=dashed, color=blue, label="I-bay fixed"];
   "board_bay_lid" -- "board_bay" [style=dashed, color=blue, label="I-bay-lid fixed"];
   "turret_board" -- "board_bay" [style=dashed, color=blue, label="I-boards fixed"];
@@ -357,6 +401,6 @@ graph connectivity {
   "flywheel_tyre" -- "flywheel" [style=dashed, color=blue, label="I-tyre-l fixed"];
   "flywheel_tyre_m" -- "flywheel_m" [style=dashed, color=blue, label="I-tyre-r fixed"];
   "flywheel" -- "cartridge_body" [style=dashed, color=blue, label="I-wheel-l revolute"];
-  "flywheel_m" -- "cartridge_body" [style=dashed, color=red, label="I-wheel-r revolute"];
+  "flywheel_m" -- "cartridge_body" [style=dashed, color=blue, label="I-wheel-r revolute"];
   "tilt_yoke" -- "pan_ring" [style=dashed, color=blue, label="I-yoke fixed"];
 }

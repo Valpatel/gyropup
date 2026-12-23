@@ -93,11 +93,11 @@ def test_j501_without_the_project():
     """The body's J501 numbers are the same from the snapshot alone (a fresh interpreter with J501_DIR pointing nowhere)."""
     import os
     import subprocess
-    code = ('import sys, json; sys.path.insert(0, "cad"); import body_params as bp; '
+    code = ('import sys, json; sys.path.insert(0, "."); import hardware.cad.body.body_params as bp; '
             'print(json.dumps({"src": bp.j501()["source"], "stack": bp.j501_stack(), "holes": bp.j501()["holes"]}))')
     env = dict(os.environ, J501_DIR='/nonexistent-j501')
     out = json.loads(subprocess.run([sys.executable, '-c', code], cwd=R, env=env, capture_output=True, text=True, check=True).stdout)
-    assert out['src'].startswith('references/vendor/j501/'), out['src']
+    assert out['src'].startswith('hardware/vendor/j501/'), out['src']
     assert out['stack'] == json.loads(json.dumps(bp.j501_stack())) and out['holes'] == json.loads(json.dumps(bp.j501()['holes']))
 
 
@@ -128,8 +128,14 @@ def test_spine_top_rules():
     assert (flat_end - z_hole_edge) + s['ba'] / 2 >= s['half_die'] - 1e-6
     z_boss = max(f[3] for f in m['face'])
     assert zt - s['t'] >= z_boss + 2.0                          # the flange's inner face clears the insert bosses
+    # the lower flange: the hip frame's end reaches further down than up, and its square edge must sit on the cheek's flat,
+    # short of the bend, with the flange nuts clear of it (they overlapped by 0.35 mm when the cheek was symmetric)
+    zb = bp.z_spine_bottom()
+    z_end = min(f[2] for f in m['face'])
+    assert zb + s['ossb'] <= z_end + 1e-6
+    assert zb + s['t'] + bp.PEM['SS-M5-0']['body_h'] <= z_end - bp.FLANGE_NUT_CLEAR + 1e-6
     # the C-channel is bendable: base at least twice the flange
-    assert 2 * zt >= bp.SCS_RULES['channel_base_to_flange'] * bp.CHEEK_FLANGE
+    assert zt - zb >= bp.SCS_RULES['channel_base_to_flange'] * bp.CHEEK_FLANGE
     assert bp.CHEEK_FLANGE >= s['min_flange']
 
 
@@ -348,18 +354,6 @@ if __name__ == '__main__':
 # its isolators and the VESCs' envelopes under it, the ear pods and the eyes board on the shell, the J501's stack; the
 # crush pads' lips on the side plates, clamped by the same screws, #26)
 UNDECLARED_CONTACTS_P3 = [
-    'bay_door_front|bay_floor',
-    'bay_door_front|bay_side_l',
-    'bay_door_front|bay_side_r',
-    'bay_door_rear|bay_floor',
-    'bay_door_rear|bay_side_l',
-    'bay_door_rear|bay_side_r',
-    'bay_side_l|belly_plate',
-    'bay_side_l|bay_skid_1',
-    'bay_side_l|bay_skid_2',
-    'bay_side_r|bay_skid_3',
-    'bay_side_r|bay_skid_4',
-    'bay_side_r|belly_plate',
     'cheek_left|frame_screws_left',
     'cheek_right|frame_screws_right',
     'compute_pallet|isolator_2',
@@ -378,6 +372,14 @@ UNDECLARED_CONTACTS_P3 = [
     'item.plate_mrbf_block|item.plate_shunt',
     'leg.left_hip_frame|spacer_screws',
     'leg.right_hip_frame|spacer_screws',
+    # the end packs: nothing fastens the adapters to their holders or the packs to the adapters yet, they only touch
+    # (issues #20 and #193). Declare the real mount in cad/body_joints.py when it is chosen, and drop these
+    'end_foot_front|end_pack_holder_front',
+    'end_foot_rear|end_pack_holder_rear',
+    'end_pack_holder_front|item.battery_adapter_front',
+    'end_pack_holder_rear|item.battery_adapter_rear',
+    'item.battery_adapter_front|item.battery_front',
+    'item.battery_adapter_rear|item.battery_rear',
 ]
 
 

@@ -140,7 +140,8 @@ parts:
   - I-bumper
   - I-magnet
   - I-carrier
-  - I-base-board
+  - I-base-carrier
+  - I-base-carrier-inserts
   - I-dt
   material:
     name: PA6-CF

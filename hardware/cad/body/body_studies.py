@@ -116,11 +116,11 @@ def spine_box():
     x0, x1 = bp.SPINE_X[0] - 30.0, bp.SPINE_X[1] + 30.0
     half = bf.PEM_Y + 14.0
     tray = bf.box(x0, x1, -half, half, zt - 0.05, zt + ttr)
-    belly = bf.box(x0, x1, -bp.BELLY_HALF_Y, bp.BELLY_HALF_Y, -zt - tbe, -zt + 0.05)
+    belly = bf.box(x0, x1, -bp.BELLY_HALF_Y, bp.BELLY_HALF_Y, bf.ZB - tbe, bf.ZB + 0.05)
     for x in bf.FLANGE_NUT_X:                             # the screws' holes through the plates (stress raisers)
         for sy in (1, -1):
             tray = tray.cut(bf.cyl_z(2.75, zt - 1, zt + ttr + 1, x, sy * bf.PEM_Y))
-            belly = belly.cut(bf.cyl_z(2.75, -zt - tbe - 1, -zt + 1, x, sy * bf.PEM_Y))
+            belly = belly.cut(bf.cyl_z(2.75, bf.ZB - tbe - 1, bf.ZB + 1, x, sy * bf.PEM_Y))
     s = s.union(tray).union(belly)
     return s.clean()
 
@@ -176,7 +176,7 @@ def symmetric_landing(st, leg):
     share = PAYLOAD_BELLY_SHARE
     st.force(lambda f: f.kind == 'Plane' and abs(f.bbox[2] - (zt + tt)) < 0.05 and abs(f.bbox[5] - (zt + tt)) < 0.05,
              (0.0, 0.0, -2 * leg['Fz'] * (1 - share)), probe=False)
-    st.force(lambda f: f.kind == 'Plane' and abs(f.bbox[2] - (-zt - tb)) < 0.05 and abs(f.bbox[5] - (-zt - tb)) < 0.05,
+    st.force(lambda f: f.kind == 'Plane' and abs(f.bbox[2] - (bf.ZB - tb)) < 0.05 and abs(f.bbox[5] - (bf.ZB - tb)) < 0.05,
              (0.0, 0.0, -2 * leg['Fz'] * share), probe=False)
 
 
@@ -192,7 +192,7 @@ def hot_spots(st, n=6):
             continue
         seen.append(p)
         x, y, z = (float(v) for v in p)
-        reg = ('plates' if abs(z) > bf.ZT - 0.1 else 'spacer' if abs(y) < bf.GAP_Y - 0.1 else
+        reg = ('plates' if (z > bf.ZT - 0.1 or z < bf.ZB + 0.1) else 'spacer' if abs(y) < bf.GAP_Y - 0.1 else
                'cheek flange' if abs(y) > bf.FACE_Y + 0.1 else 'cheek web' if abs(z) < 74.6 else 'cheek bend')
         out.append([round(float(st.vm_elem[i]), 1), round(x, 1), round(y, 1), round(z, 1), reg])
         if len(out) >= n:
@@ -269,7 +269,7 @@ def run(mesh=4.0, anim=True, only=None):
         symmetric_landing(st, leg)
         zt, tb = bf.ZT, bp.STOCK[bp.BELLY]['t']
         # the loads balance: one screw hole in the belly strip holds the model still (its reaction is ~0)
-        st.fix(cylinder_at((bf.FLANGE_NUT_X[1], bf.PEM_Y, -zt - tb / 2), (0, 0, 1), radius_max=3.0, tol=0.6))
+        st.fix(cylinder_at((bf.FLANGE_NUT_X[1], bf.PEM_Y, bf.ZB - tb / 2), (0, 0, 1), radius_max=3.0, tol=0.6))
         record('S1-landing', st, True, leg['from'] + ' on BOTH legs; the payload\'s inertia on the tray (80 %) and the belly (20 %)',
                away_from_spacers)
     if want('S1F'):                                     # the undamped power cut (D39's fault case), both legs, SF >= 1.2
@@ -277,7 +277,7 @@ def run(mesh=4.0, anim=True, only=None):
         st = Study(box, AL5052, mesh_mm=mesh, name='spine S1F collapse')
         symmetric_landing(st, fl)
         zt, tb = bf.ZT, bp.STOCK[bp.BELLY]['t']
-        st.fix(cylinder_at((bf.FLANGE_NUT_X[1], bf.PEM_Y, -zt - tb / 2), (0, 0, 1), radius_max=3.0, tol=0.6))
+        st.fix(cylinder_at((bf.FLANGE_NUT_X[1], bf.PEM_Y, bf.ZB - tb / 2), (0, 0, 1), radius_max=3.0, tol=0.6))
         record('S1F-collapse', st, 'fault', fl['from'] + ' on BOTH legs (the undamped power cut, D39); payload inertia as S1',
                away_from_spacers)
         st = Study(box, AL5052, mesh_mm=mesh, name='spine S1b one leg')

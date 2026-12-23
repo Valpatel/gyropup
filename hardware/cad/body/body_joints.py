@@ -117,7 +117,7 @@ def frame_joints():
         J.append(Joint(f'tray_flange_{side}', 'M5', fl, 'button', [_z(x, sy * bf.PEM_Y, zt) for x in bf.FLANGE_NUT_X], (0.0, 0.0, -1.0),
                        ('floor_tray', f'cheek_{side}'), ('pem', f'cheek_{side}'), pem='SS-M5-0', nut_parts=(f'cheek_nuts_{side}',),
                        bom=bp.FLANGE_SCREW['key'], note='the tray on the cheeks\' upper flanges'))
-        J.append(Joint(f'belly_flange_{side}', 'M5', fl, 'button', [_z(x, sy * bf.PEM_Y, -bf.ZT - tb) for x in bf.FLANGE_NUT_X],
+        J.append(Joint(f'belly_flange_{side}', 'M5', fl, 'button', [_z(x, sy * bf.PEM_Y, bf.ZB - tb) for x in bf.FLANGE_NUT_X],
                        (0.0, 0.0, 1.0), ('belly_plate', f'cheek_{side}'), ('pem', f'cheek_{side}'), pem='SS-M5-0', nut_parts=(f'cheek_nuts_{side}',),
                        bom=bp.FLANGE_SCREW['key'], note='the belly plate under the cheeks\' lower flanges'))
     posts = [f'post_{k + 1}' for k in range(len(bp.POSTS))]
