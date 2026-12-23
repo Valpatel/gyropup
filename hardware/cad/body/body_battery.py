@@ -150,7 +150,8 @@ R_PACK_OHM = 0.10  # existing electrical model; this placement change does not q
 LEADS_SLOT = (-30.0, 24.0)  # retained spine-gap harness opening, not a selected electrical topology
 PAD = {'lowest_leg_mm': 185.0, 'wheel_r': 127.0,
        'basis': 'Existing controller/firmware limits retained; historical bay-pad law is NOT adopted for end feet'}
-END_FOOT = {'sit_leg_mm': 101.5, 'flange_t': 4.0, 'counterbore_depth': 1.5,
+END_FOOT = {'sit_leg_mm': 101.5, 'half_y': 53.0,   # the knee pins sweep past at |y| 78.5: 25.5 mm (ISO 13854 asks 25 for a finger)
+            'flange_t': 4.0, 'counterbore_depth': 1.5,
             'sole_t': 8.0, 'rib_t': 10.0, 'material': 'pa6-cf',
             'compliance_qualified': False, 'force_curve': None,
             'basis': 'Rigid WIP sit support at the existing mechanical leg-stop reference; no inherited crush-pad/drop acceptance'}
@@ -158,7 +159,7 @@ END_FOOT = {'sit_leg_mm': 101.5, 'flange_t': 4.0, 'counterbore_depth': 1.5,
 
 def z_belly():
     """Existing belly underside; the protected hip/leg datums do not move."""
-    return -bp.z_spine_top() - bp.STOCK[bp.BELLY]['t']
+    return bp.z_spine_bottom() - bp.STOCK[bp.BELLY]['t']
 
 
 def geometry(profile='DCB609'):
@@ -181,7 +182,7 @@ def foot_collision_boxes(end='front', g=None):
     if end not in ('front', 'rear'):
         raise ValueError('Unknown end-pack holder')
     g = geometry() if g is None else g
-    x1, hy = g['adapters']['front'][0], g['holder_half_y']
+    x1, hy = g['adapters']['front'][0], END_FOOT['half_y']
     top, bottom = g['base_bottom_z'], g['foot_bottom_z']
     ft, st, rt = END_FOOT['flange_t'], END_FOOT['sole_t'], END_FOOT['rib_t']
     boxes = [(94.0, x1, -hy, hy, top-ft, top), (120.0, x1, -hy, hy, bottom, bottom+st),
@@ -267,7 +268,7 @@ def end_foot(end='front'):
     if end not in ('front', 'rear'):
         raise ValueError('Unknown end-pack holder')
     g = geometry()
-    x1, hy = g['adapters']['front'][0], g['holder_half_y']
+    x1, hy = g['adapters']['front'][0], END_FOOT['half_y']
     top, bottom = g['base_bottom_z'], g['foot_bottom_z']
     flange_t, sole_t = END_FOOT['flange_t'], END_FOOT['sole_t']
     s = _box(94.0, x1, -hy, hy, top-flange_t, top)

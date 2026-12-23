@@ -50,7 +50,7 @@ TIMESTEP = 0.0005
 
 
 def geo():
-    import software.simulation.turret as tu
+    import hardware.cad.turret.turret as tu
     G = tu.Geo()
     return G, tu
 

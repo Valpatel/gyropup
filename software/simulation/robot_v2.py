@@ -196,11 +196,11 @@ def real_body():
     tb, db, be = bp.STOCK[bp.TRAY]['t'], bp.STOCK[bp.DECK]['t'], bp.STOCK[bp.BELLY]['t']
     X, HY = bp.BODY_X, bp.BODY_HALF_Y
     collide = [
-        ('cheek_l', (bp.SPINE_X[0], bp.SPINE_X[1], bf.GAP_Y, bf.GAP_Y + bp.CHEEK_FLANGE, -zs, zs)),
-        ('cheek_r', (bp.SPINE_X[0], bp.SPINE_X[1], -bf.GAP_Y - bp.CHEEK_FLANGE, -bf.GAP_Y, -zs, zs)),
+        ('cheek_l', (bp.SPINE_X[0], bp.SPINE_X[1], bf.GAP_Y, bf.GAP_Y + bp.CHEEK_FLANGE, bf.ZB, zs)),
+        ('cheek_r', (bp.SPINE_X[0], bp.SPINE_X[1], -bf.GAP_Y - bp.CHEEK_FLANGE, -bf.GAP_Y, bf.ZB, zs)),
         ('floor_tray', (X[0], X[1], -HY, HY, zt - bp.TRAY_LIP, zt)),
         ('deck', (X[0], X[1], -HY, HY, bp.TOP - bp.DECK_LIP, bp.TOP)),
-        ('belly_plate', (X[0], X[1], -bp.BELLY_HALF_Y, bp.BELLY_HALF_Y, -zs - be, -zs)),
+        ('belly_plate', (X[0], X[1], -bp.BELLY_HALF_Y, bp.BELLY_HALF_Y, bf.ZB - be, bf.ZB)),
         ('shell_l', (-bs3.XO, bs3.XO, bs3.YI, bs3.YO, bs3.ZB, bs3.ZT)), ('shell_r', (-bs3.XO, bs3.XO, -bs3.YO, -bs3.YI, bs3.ZB, bs3.ZT)),
         ('shell_front', (bs3.XI, bs3.XO, -bs3.YI, bs3.YI, bs3.APRON['z0'], bs3.ZT)),
         ('shell_rear', (-bs3.XO, -bs3.XI, -bs3.YI, bs3.YI, bs3.APRON['z0'], bs3.ZT)),
@@ -308,7 +308,7 @@ def shift_x(b: Body, dx: float) -> Body:
 def turret_groups(T):
     """The turret's fixed parts, pan link and tilt link as Bodies in the robot frame (SI) with the pan axis on x = 0,
     with the turret's shapes (build() moves both to the pan axis's place on the deck)."""
-    import software.simulation.turret as tu
+    import hardware.cad.turret.turret as tu
     from cadagent.robot import printed_part_body
     groups = {'base': [], 'pan': [], 'tilt': []}
     shapes = {'base': [], 'pan': [], 'tilt': []}
@@ -612,7 +612,7 @@ def sensor_mounts(headlights, lidar):
 def build(out=None):
     """Build a conditional current-model candidate into an explicit fresh directory."""
     _configure_output(out)
-    import software.simulation.turret as tu
+    import hardware.cad.turret.turret as tu
     OUT_BUILD.mkdir(parents=True, exist_ok=True)
     design = json.loads(DESIGN.read_text())
     lid = lidar_spec()

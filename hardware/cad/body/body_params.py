@@ -229,6 +229,9 @@ FRAME_SCREW = {'size': 'M5', 'length': 12.0, 'head': 'ISO 7380 button head, 3 mm
                       f'{11.0 - (12.0 - STOCK[CHEEK]["t"]):.1f} mm short of the pilot\'s 11 mm bottom; M5 x 16 would bottom out'}
 
 
+FLANGE_NUT_CLEAR = 0.5              # mm from the flange nuts' ends to the hip frame
+
+
 def y_off() -> float:
     """Where the left module's y = 0 (its AO face) sits in the robot frame: its centre-plane face on the cheek."""
     return SPINE_W / 2 - _fivebar().Y['centre_plane']
@@ -248,17 +251,32 @@ def to_robot(p_module, side: str = 'left'):
     return (x, y + yo, z) if side == 'left' else (-x, -(y + yo), z)
 
 
-def z_spine_top() -> float:
-    """The cheeks' upper flange outer face (= the floor tray's underside). Two limits: the frame's M5 hole must be
-    half a die width (flat) from the bend's centreline, and the flange's inner face must clear the insert bosses."""
+def _spine_reach(sign) -> float:
+    """How far from z = 0 one flange's outer face must sit (sign 1: the upper flange, -1: the lower one). Four limits
+    from the frame as measured: its M5 hole half a die width (flat) from the bend's centreline; the flange's inner face
+    clear of the insert bosses; the frame's square edge on the web's flat, short of the bend's inside radius; and the
+    flange nuts clear of the frame's end."""
     s = STOCK[CHEEK]
     m = frame_mounts()
-    z_hole = max(z for _, z in m['holes'])
+    z_hole = max(sign * z for _, z in m['holes'])
     hole_r = 5.5 / 2                                                     # M5 clearance in the cheek
     z_rule = z_hole + hole_r + (s['half_die'] - s['ba'] / 2) + s['ossb']
-    z_boss = max(f[3] for f in m['face'])                               # the bosses' top on the face
-    z_clear = z_boss + 2.0 + s['t']
-    return math.ceil(max(z_rule, z_clear) * 2 + 0.5) / 2               # rounded up to 0.5 mm, with margin
+    z_end = max(sign * z for f in m['face'] for z in f[2:4])             # the frame's end on the face
+    z_clear = z_end + 2.0 + s['t']
+    z_bend = z_end + s['ossb']
+    z_nut = z_end + FLANGE_NUT_CLEAR + PEM['SS-M5-0']['body_h'] + s['t']
+    return math.ceil(max(z_rule, z_clear, z_bend, z_nut) * 2 + 0.5) / 2  # rounded up to 0.5 mm, with margin
+
+
+def z_spine_top() -> float:
+    """The cheeks' upper flange outer face (= the floor tray's underside)."""
+    return _spine_reach(1)
+
+
+def z_spine_bottom() -> float:
+    """The cheeks' lower flange outer face (= the belly plate's top), negative. The hip frame reaches further down than
+    up (its bottom flange grew outwards: fivebar HIP bottom_t, flange_dz), so the cheek is not symmetric about z = 0."""
+    return -_spine_reach(-1)
 
 
 # ------------------------------------------------------------------------------------------- the box
@@ -275,7 +293,7 @@ TOP = 216.0                         # the deck's top face (the sim's TOP)
 # Four posts at the deck's corners (the battery lives in the belly, so no door path crosses the tray).
 POSTS = [(142.0, 109.0), (142.0, -109.0), (-142.0, 109.0), (-142.0, -109.0)]
 POST_W = 22.0                       # printed PA6-CF posts, square, M5 inserts at both ends
-BELLY_HALF_Y = 58.0                 # the belly plate 320 x 116: the upper links' knee eye bosses sweep past at |y| >= 83
+BELLY_HALF_Y = 57.0                 # the belly plate 320 x 114: the upper links' knee eye bosses sweep past at |y| >= 83
                                     # (fivebar EYE_BOSS), from z +31 down to -169; ISO 13854 asks 25 mm for a finger,
                                     # so nothing of the belly comes nearer (the plan's 160 mm plate left a 3 mm shear edge)
 RISER_H = 30.0                      # D41: the turret stands on a 30 mm printed riser on the deck
@@ -289,7 +307,7 @@ def z_tray_top() -> float:
 
 
 def z_belly_top() -> float:
-    return -z_spine_top()
+    return z_spine_bottom()
 
 
 # ------------------------------------------------------------------------------------------- the turret (TM)

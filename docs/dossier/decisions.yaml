@@ -134,7 +134,7 @@
   date: '2026-10-28'
 - id: T0.1
   decision: 'In a chain, each child joint names the parent''s moving part as its fixed part, with a declared clearance that
-    covers the gap: I-tilt on pan_ring (39 mm), I-wheel-l and I-wheel-r on cartridge_body (4 and 1.5 mm), I-flap on cartridge_body
+    covers the gap: I-tilt on pan_ring (39 mm), I-wheel-l and I-wheel-r on cartridge_body (4 mm), I-flap on cartridge_body
     (69 mm); the real bearing pairs are the joints'' intended contacts'
   why: cadagent grows a moving body from its joint's moving part across fixed joints and fasteners and stops at every non-fixed
     joint's fixed part, and the connectivity gate fails a body linked to one; so the yoke's MR126 or the flap's lid cannot

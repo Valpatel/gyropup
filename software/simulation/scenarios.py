@@ -18,6 +18,7 @@ if __package__ in (None, ''):
 
 import json
 import math
+import re
 import subprocess
 from dataclasses import replace, dataclass, field
 from pathlib import Path
@@ -201,13 +202,23 @@ def shooting_stance(cmd: Command, turret, t: float) -> Command:
                    kick=cmd.kick + FLINCH_KICK * f)
 
 
+def with_mesh_folder(xml: str, folder: Path) -> str:
+    """The model with an absolute mesh folder: `folder` when it names none, else its own resolved from `folder` (v2 names
+    ../rig). MuJoCo resolves a relative one from the working directory when it reads the model from a string."""
+    head, tag, rest = xml.partition('<compiler ')
+    attrs, end, tail = rest.partition('>')
+    named = re.search(r'meshdir="([^"]*)"', attrs)
+    where = (Path(folder) / (named.group(1) if named else '')).resolve()
+    attrs = attrs.replace(named.group(0), f'meshdir="{where}"') if named else f'meshdir="{where}" {attrs}'
+    return head + tag + attrs + end + tail
+
+
 def run(xml_path: Path, info: dict, sc: Scenario, video: Optional[Path] = None, noise=0.0, delay_steps=0) -> dict:
     extra = sc.terrain + (targets_xml(sc.targets) if sc.targets else '') + (balls_xml(sc.balls) if sc.balls else '')
     xml = with_terrain(Path(xml_path).read_text(), extra)
     if sc.balls:
         xml = fluid_option(xml)
-    if 'meshdir=' not in xml.split('<compiler', 1)[-1].split('>', 1)[0]:          # v2 names its own mesh folder
-        xml = xml.replace('<compiler ', f'<compiler meshdir="{Path(xml_path).parent}" ', 1)
+    xml = with_mesh_folder(xml, Path(xml_path).parent)
     model = mujoco.MjModel.from_xml_string(xml)
     data = mujoco.MjData(model)
     if info.get('kind') == 'fivebar':                 # Gyropup v2 (sim/robot_v2.py): five-bar legs, their controller

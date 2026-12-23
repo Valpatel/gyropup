@@ -194,6 +194,10 @@ def register(reg, T, pile):
                      thread_start_mm=spec['thread_start_mm'], thread_depth_mm=tu.base_board_service.INSERT_LENGTH,
                      shape=tu.base_board_service.public_screw(spec['length_mm']).val())
 
+    # every registered part has a step and every step a part: names, not a count, so a part added or dropped is named
+    unfitted, unknown = set(reg.parts) - set(_FITTED), set(_FITTED) - set(reg.parts)
+    if unfitted or unknown:
+        raise ValueError(f'ASSEMBLY and the registered parts differ: no step for {sorted(unfitted)}; no part for {sorted(unknown)}')
     for order, (fit, onto, direction, extra) in enumerate(ASSEMBLY, start=1):
         reg.assembly.step(order, fit, onto, direction=direction, **extra)
 
@@ -220,24 +224,25 @@ ASSEMBLY = [
     ('hopper_inserts', 'cartridge_body', '-Z', {}),
     ('hopper', 'cartridge_body', '-Z', {**SCREWS, 'fasteners': ['hopper_screws']}),
     ('ball', 'dial', '-Z', {}),
-    ('hopper_lid', 'hopper', '-Z', {}),
-    ('hopper_flap', 'hopper_lid', '-Z', {}),
     ('barrel', 'cartridge_body', '-X', {}),
     ('laser_inserts', 'cartridge_body', '-Z', {}),
     ('laser_mount', 'cartridge_body', '-Z', {**SCREWS, 'fasteners': ['laser_foot_screws']}),
     ('laser_screws', 'laser_mount', '-Z', {}),
     ('laser', 'laser_mount', '-X', {}),
+    # the boards stand over the laser's foot and under the hopper's lid: after one, before the other
     ('esc_l', 'cartridge_body', '-Z', {}),
     ('esc_r', 'cartridge_body', '-Z', {}),
     ('cartridge_board', 'cartridge_body', '-Z', {}),
+    ('hopper_lid', 'hopper', '-Z', {}),
+    ('hopper_flap', 'hopper_lid', '-Z', {}),
     # the cradle under it (the cartridge onto the rails), then the yoke round the cradle
     ('cradle', 'cartridge_body', '+Z', {}),
     ('ct_thumbscrew', 'cradle', '+Z', {}),
     ('cradle_plate_l', 'cradle', '-Y', {}),
-    ('horn_boss', 'cradle_plate_l', '-Y', {}),
     ('cradle_plate_r', 'cradle', '+Y', {}),
     ('stop_lug', 'cradle_plate_r', '+Y', {}),     # screwed to the plate before the cradle is hung in the yoke
     ('tilt_yoke', 'cradle', '+Z', {}),
+    ('horn_boss', 'cradle_plate_l', '-Y', {}),   # in from outside through the arm's opening, then the servo
     ('tilt_servo', 'tilt_yoke', '-Y', {}),
     ('tilt_bearing', 'tilt_yoke', '+Y', {}),
     ('tilt_bearing_inner', 'tilt_bearing', '+Y', {}),
@@ -267,10 +272,9 @@ ASSEMBLY = [
     ('base_board_carrier', None, '-X', {}),
     ('base_board_inserts', 'base_board_carrier', '+X', {}),
     ('base_board', 'base_board_carrier', '+X', {'tool': 'base driver', 'fasteners': ['base_board_screws']}),
+    # (the carrier's screws are driven once the base is round the module; grouped module installation remains unresolved)
     ('pan_base', 'pan_bearing', '+Z', {}),
-    ('base_carrier_inserts', 'pan_base', '-X', {}),
-    # Carrier screws are covered, but grouped module installation remains unresolved.
-    ('base_carrier_screws', 'base_board_carrier', '-X', {'tool': 'base driver', 'fasteners': ['base_carrier_screws']}),
+    ('base_carrier_inserts', 'pan_base', '-X', {'tool': 'base driver', 'fasteners': ['base_carrier_screws']}),
     ('ring_carrier', 'pan_base', '+Z', {}),
     ('bumper_ring', 'pan_base', '+Z', {}),
     ('dt_receptacle', 'pan_base', '+Y', {}),
@@ -286,7 +290,8 @@ ASSEMBLY = [
     ('pack', 'stand_bottom', '+X', {}),
     ('dt_plug', 'dt_receptacle', '+Y', {}),
 ]
-assert len(ASSEMBLY) == 72, len(ASSEMBLY)
+_FITTED = [step[0] for step in ASSEMBLY]
+assert len(set(_FITTED)) == len(_FITTED), f'fitted twice: {sorted({n for n in _FITTED if _FITTED.count(n) > 1})}'
 
 
 def turret():

@@ -33,8 +33,8 @@ interfaces:
   kind: revolute
   datum: the right motor axis, C (wheel_x, -wheel_y, z)
   description: 'The right hub on its X2216''s prop adapter (intended contact with flywheel_motor_r). Measured from the hub
-    to the cartridge (1.1 mm): clearance 1.5 mm.'
-  clearance: 1.5
+    to the cartridge (3.5 mm, as the left one): clearance 4 mm.'
+  clearance: 4.0
   owner: S4-launcher
 - id: I-motor-l
   between:

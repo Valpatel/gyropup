@@ -1281,9 +1281,10 @@ THUMB = {'head': (16.0, 3.5), 'collar': (8.0, 6.0), 'l': 12.0, 'oring_seat': (8.
 LASER_X = (112.0, 132.0)       # the holder's ring (C frame x); the laser from LASER_X[0] - 2
 LASER_Y = 0.0
 LASER_Z = 29.5
-LASER_FOOT = {'x0': 99.0, 'half_w': 12.5, 'screws': ((108.0, 9.0), (108.0, -9.0))}   # y +-9: the heads clear the
-#                                                    laser's Ø11 bore (at +-7 the fastener gate found them over its edge)   # x 108: the hex key clears the
-#                                                                                     cartridge board's front edge (x 104)
+# y +-9.5: 0.9 mm of wall or more from the heads' counterbores to the laser's bore and to the foot's sides (0.4 mm at +-9 in a
+# 12.5 half-width: the wall gate; at +-7 they stood over the bore's edge). x 108: the hex key clears the cartridge board's
+# front edge (x 104). The pad under the foot is as wide as the foot
+LASER_FOOT = {'x0': 99.0, 'half_w': 13.5, 'screws': ((108.0, 9.5), (108.0, -9.5))}
 LASER_SCREW = {'d': 3.0, 'l': 6.0, 'mass_g': 0.3,
                'name': '3 x McMaster 93285A115 M3 x 6 nylon-tip set screws (18-8): the laser\'s boresight, in its holder\'s tapped ring'}
 
@@ -1344,7 +1345,7 @@ def cartridge_body(G):
     for sy in (1, -1):                       # and a web each side from the shell's rear onto the chute (the recoil's peak)
         s = s.union(box(G.cage_x0 - 1.0, G.wheel_x - 8.0, sy * 13.0 - 2.0, sy * 13.0 + 2.0, bz0, G.housing_top - 1.0))
     s = s.union(cyl_x(br + 6.0, G.socket_x0 - 1.5, G.socket_x1))                            # barrel socket
-    s = s.union(box(G.socket_x0 + 1, G.socket_x1, -12.5, 12.5, 0, SOCKET_PAD_Z))           # socket pad: set screw, laser foot
+    s = s.union(box(G.socket_x0 + 1, G.socket_x1, -LASER_FOOT['half_w'], LASER_FOOT['half_w'], 0, SOCKET_PAD_Z))   # socket pad: set screw, laser foot
     cb = CART_BOARD
     for (x, y) in cb['bosses']:                                                             # posts for the cartridge board
         s = s.union(cyl_z(3.5, G.plate_z1 - 0.01, G.plate_z1 + cb['boss_h'] + cb['standoff'], x, y))

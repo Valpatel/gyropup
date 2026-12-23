@@ -91,7 +91,7 @@ def cheek_holes_robot(parts):
         for f in cp.features:
             if f.kind == 'hole' and f.note.startswith('hip frame'):
                 u, v = f.at
-                x, z = bp.SPINE_X[1] - u, v - bf.ZT
+                x, z = bp.SPINE_X[1] - u, v + bf.ZB
                 pts.append((x, bf.FACE_Y, z) if side == 'left' else (-x, -bf.FACE_Y, z))
         out[side] = [tuple(round(c, 3) for c in p) for p in pts]
     assert len(out['left']) == len(m['holes'])
@@ -104,8 +104,9 @@ def poses(quick=False):
     hs = (102, 130, 200, 300, 392) if quick else (102, 110, 130, 160, 200, 240, 280, 300, 320, 350, 380, 392)
     out = []
     for h in hs:
-        for lean in ((-20.0, 0.0, 20.0) if 200 <= h <= 340 else (0.0,)):
-            out.append((float(h), lean))
+        lean = max((l for l in range(0, 46) if in_range(float(h), float(l)) is not None), default=0)     # to the hard stops
+        for a in sorted({-float(lean), 0.0, float(lean)}):
+            out.append((float(h), a))
     return out
 
 
@@ -460,7 +461,7 @@ def main():
     if not a.no_render:
         summary['pictures'] = render(parts, items, OUT) + render_flats(parts, OUT)
     (OUT / 'body.json').write_text(json.dumps(summary, indent=1, default=str) + '\n')
-    print(f"body: frame {summary['mass_g']['frame_total'] / 1000:.2f} kg; track {bp.track():.2f} mm; spine top z {bf.ZT}")
+    print(f"body: frame {summary['mass_g']['frame_total'] / 1000:.2f} kg; track {bp.track():.2f} mm; spine z {bf.ZB} to {bf.ZT}")
     for n, s in sheet.items():
         print(f"  {n:15} {s['material']:20} {s['thickness_in']} in x{s['qty']}  flat {s['flat_mm']}  bends {s['bends']}  "
               f"PEM {s['hardware']}  csk {s['countersinks']}  {s['mass_g_each']:.0f} g  rules: {s['rule_violations'] or 'ok'}")

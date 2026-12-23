@@ -37,8 +37,9 @@ import hardware.cad.body.body_sheet as bs
 T5 = bp.STOCK[bp.CHEEK]['t']             # cheek thickness
 GAP_Y = bp.SPACER_L / 2                  # the cheeks' inner (gap-side) faces at y = +-GAP_Y
 FACE_Y = bp.SPINE_W / 2                  # their outer faces, where the hip frames bear
-ZT = bp.z_spine_top()                    # the cheeks' flange outer faces: z = +-ZT
-CHEEK_H = 2 * ZT
+ZT = bp.z_spine_top()                    # the cheeks' upper flange outer face
+ZB = bp.z_spine_bottom()                 # ... and their lower one (negative)
+CHEEK_H = ZT - ZB
 CHEEK_L = bp.SPINE_X[1] - bp.SPINE_X[0]
 PEM_W = None                             # set below: the flange nuts' distance from the gap-side face
 
@@ -104,12 +105,12 @@ def button_head_z(d, length, z_face, direction, x, y):
 
 def cheek_to_part(x, z):
     """Left cheek, robot (x, z) -> part (u, v)."""
-    return (bp.SPINE_X[1] - x, z + ZT)
+    return (bp.SPINE_X[1] - x, z - ZB)
 
 
 def place_cheek(shape, side='left'):
     """Part frame (base outer face z = 0 is the gap-side face; flanges towards +z = outwards) -> robot frame."""
-    s = shape.rotate((0, 0, 0), (1, 0, 0), 90).rotate((0, 0, 0), (0, 0, 1), 180).translate((bp.SPINE_X[1], GAP_Y, -ZT))
+    s = shape.rotate((0, 0, 0), (1, 0, 0), 90).rotate((0, 0, 0), (0, 0, 1), 180).translate((bp.SPINE_X[1], GAP_Y, ZB))
     return s if side == 'left' else s.rotate((0, 0, 0), (0, 0, 1), 180)
 
 
@@ -257,7 +258,7 @@ def belly_uv(x, y):
 
 def place_belly(shape):
     """Flat part: part (u, v, 0..t) -> robot, its top face (part z = 0) against the cheeks' lower flanges."""
-    return shape.rotate((0, 0, 0), (1, 0, 0), 180).translate((bp.BODY_X[0], bp.BELLY_HALF_Y, -ZT))
+    return shape.rotate((0, 0, 0), (1, 0, 0), 180).translate((bp.BODY_X[0], bp.BELLY_HALF_Y, ZB))
 
 
 def belly_part(mounts=None) -> bs.SheetPart:
