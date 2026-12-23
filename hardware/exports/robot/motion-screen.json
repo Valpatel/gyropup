@@ -1,0 +1,37 @@
+{
+  "schema": "cad-agent.pose-screen/1",
+  "pass": true,
+  "poses": 565,
+  "parts": 207,
+  "pairs": 7290,
+  "measured": 72,
+  "min_gap_mm": 5.0,
+  "near_mm": 20.0,
+  "deflection_mm": 0.2,
+  "failures": [],
+  "closest": [
+    {
+      "a": "item.vlp16_housing",
+      "b": "turret.barrel",
+      "gap_mm": 18.127,
+      "failing_poses": 0,
+      "mesh_gap_mm": 18.527,
+      "state": "apart",
+      "pose": "pan -30 tilt -23",
+      "nearest_points": [
+        [
+          79.874,
+          -46.03,
+          287.7
+        ],
+        [
+          75.209,
+          -55.717,
+          302.788
+        ]
+      ]
+    }
+  ],
+  "limits": "A mesh screen at sampled poses: parts can pass through each other between two poses unseen, parts of one group are not checked against each other, and only the parts passed in are checked. gap_mm is the mesh gap less both meshes' deflection. Confirm a hit, or a gap near the limit, with exact solids (cadagent.mechanical.clearance). CAD clearance does not prove physical fit.",
+  "physical_fit_verified": false
+}

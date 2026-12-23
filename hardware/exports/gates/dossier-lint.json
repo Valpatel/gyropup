@@ -6,151 +6,233 @@
   "counts": {
     "pass": 32,
     "warn": 2,
-    "fail": 7
+    "fail": 11
   },
   "checks": [
     {
-      "id": "section-below-gated@dossier/sections/S1-base.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S1-base.yaml:3",
       "status": "fail",
-      "message": "section 'S1-base' is built, below gated: pan_base: gate:assembly fail (failing: step:53:insert); turret-fea fail (verdict.all_ok is False); gate:wall fail (failing: wall:pan_base); pan_clamp: gate:assembly fail (failing: step:50:insert); pan_bearing: gate:assembly fail (failing: step:50:insert); pan_bearing_inner: gate:assembly fail (failing: step:50:insert)",
+      "message": "section 'S1-base' is built, below gated: pan_base: gate:assembly fail (failing: step:55:insert); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:pan_base); pan_clamp: gate:assembly fail (failing: step:50:insert); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); pan_bearing: gate:assembly fail (failing: step:50:insert, step:54:tool:base_board_screws#1, step:54:tool:base_board_screws#3); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:fasteners fail (failing: fastener:base_board_screws#1:tool, fastener:base_board_screws#3:tool); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); pan_bearing_inner: gate:assembly fail (failing: step:50:insert, step:54:tool:base_board_screws#1, step:54:tool:base_board_screws#3); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:fasteners fail (failing: fastener:base_board_screws#1:tool, fastener:base_board_screws#3:tool); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
+        "bumper_ring",
         "circlip_50",
+        "hall_switch",
+        "index_magnet",
         "pan_base",
         "pan_bearing",
         "pan_bearing_inner",
         "pan_clamp",
         "pan_pinion",
         "pan_ring",
+        "pan_servo",
         "pan_spacer"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S1-base.yaml",
+        "file": "docs/dossier/sections/S1-base.yaml",
         "line": 3,
         "item": "S1-base"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S2-tilt.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S2-tilt.yaml:3",
       "status": "fail",
-      "message": "section 'S2-tilt' is built, below gated: tilt_yoke: gate:assembly fail (failing: step:29:insert, step:31:insert, step:32:insert, step:50:insert); turret-fea fail (verdict.all_ok is False); gate:wall fail (failing: wall:tilt_yoke); cradle: turret-fea fail (verdict.all_ok is False); gate:wall fail (failing: wall:cradle); cradle_plate_l: turret-fea fail (verdict.all_ok is False); cradle_plate_r: turret-fea fail (verdict.all_ok is False)",
+      "message": "section 'S2-tilt' is built, below gated: tilt_yoke: gate:assembly fail (failing: step:31:insert, step:32:insert, step:50:insert); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:tilt_yoke); cradle: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:cradle); cradle_plate_l: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); cradle_plate_r: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
         "cradle",
         "cradle_plate_l",
         "cradle_plate_r",
+        "ct_thumbscrew",
         "horn_boss",
         "pivot_spacer",
+        "shoulder_screw",
         "stop_lug",
         "tilt_bearing",
         "tilt_bearing_inner",
+        "tilt_servo",
         "tilt_yoke"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S2-tilt.yaml",
+        "file": "docs/dossier/sections/S2-tilt.yaml",
         "line": 3,
         "item": "S2-tilt"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S3-feed.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S3-feed.yaml:3",
       "status": "fail",
-      "message": "section 'S3-feed' is built, below gated: dial: gate:wall fail (failing: wall:dial); hopper: gate:assembly fail (failing: step:12:insert); gate:wall fail (failing: wall:hopper); hopper_lid: gate:wall fail (failing: wall:hopper_lid); ball: gate:assembly fail (failing: step:12:insert)",
+      "message": "section 'S3-feed' is built, below gated: dial: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:dial); hopper: gate:assembly fail (failing: step:12:insert, step:21:insert); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:hopper); hopper_lid: gate:assembly fail (failing: step:21:insert); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:hopper_lid); hopper_flap: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
         "ball",
         "dial",
+        "feed_motor",
         "hopper",
+        "hopper_flap",
+        "hopper_inserts",
         "hopper_lid"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S3-feed.yaml",
+        "file": "docs/dossier/sections/S3-feed.yaml",
         "line": 3,
         "item": "S3-feed"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S4-launcher.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S4-launcher.yaml:3",
       "status": "fail",
-      "message": "section 'S4-launcher' is built, below gated: cartridge_body: gate:connectivity fail (failing: joint:I-wheel-r); turret-fea fail (verdict.all_ok is False); gate:wall fail (failing: wall:cartridge_body); flywheel_m: gate:connectivity fail (failing: connect:body:flywheel_m, joint:I-wheel-r); flywheel_tyre_m: gate:connectivity fail (failing: connect:body:flywheel_m)",
+      "message": "section 'S4-launcher' is built, below gated: cartridge_body: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:cartridge_body); flywheel: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); flywheel_m: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); flywheel_tyre: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
+        "cartridge_board",
         "cartridge_body",
+        "esc_l",
+        "esc_r",
+        "flywheel",
         "flywheel_m",
+        "flywheel_motor_l",
+        "flywheel_motor_r",
+        "flywheel_tyre",
         "flywheel_tyre_m"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S4-launcher.yaml",
+        "file": "docs/dossier/sections/S4-launcher.yaml",
         "line": 3,
         "item": "S4-launcher"
       }
     },
     {
-      "id": "decision-open@dossier/sections/S4-launcher.yaml:304",
+      "id": "decision-open@docs/dossier/sections/S4-launcher.yaml:304",
       "status": "warn",
       "message": "decision 'T4.7' is open; section 'S4-launcher' cannot be signed off until it is decided",
       "evidence": {
         "code": "decision-open",
-        "file": "dossier/sections/S4-launcher.yaml",
+        "file": "docs/dossier/sections/S4-launcher.yaml",
         "line": 304,
         "item": "S4-launcher"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S5-barrel.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S5-barrel.yaml:3",
       "status": "fail",
-      "message": "section 'S5-barrel' is built, below gated: laser_mount: gate:wall fail (failing: wall:laser_mount)",
+      "message": "section 'S5-barrel' is built, below gated: barrel: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); laser_mount: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); laser: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); laser_screws: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
-        "laser_mount"
+        "barrel",
+        "laser",
+        "laser_inserts",
+        "laser_mount",
+        "laser_screws"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S5-barrel.yaml",
+        "file": "docs/dossier/sections/S5-barrel.yaml",
         "line": 3,
         "item": "S5-barrel"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S6-wiring.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S6-wiring.yaml:3",
       "status": "fail",
-      "message": "section 'S6-wiring' is built, below gated: slip_ring_rotor: gate:assembly fail (failing: step:50:insert); ring_carrier: gate:wall fail (failing: wall:ring_carrier); ring_driver: gate:assembly fail (failing: step:50:insert); board_bay: gate:assembly fail (failing: step:50:insert)",
+      "message": "section 'S6-wiring' is built, below gated: slip_ring: gate:assembly fail (failing: step:53:insert, step:54:insert, step:54:tool:base_board_screws#0, step:54:tool:base_board_screws#2); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:fasteners fail (failing: fastener:base_board_screws#0:tool, fastener:base_board_screws#2:tool); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); slip_ring_rotor: gate:assembly fail (failing: step:50:insert, step:54:insert); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); ring_carrier: gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:ring_carrier); ring_driver: gate:assembly fail (failing: step:50:insert); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
         "base_board",
+        "base_board_carrier",
+        "base_board_inserts",
+        "base_carrier_inserts",
         "board_bay",
+        "board_bay_lid",
+        "dt_plug",
+        "dt_receptacle",
         "ring_carrier",
+        "ring_coupling",
         "ring_driver",
-        "slip_ring_rotor"
+        "slip_ring",
+        "slip_ring_rotor",
+        "turret_board"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S6-wiring.yaml",
+        "file": "docs/dossier/sections/S6-wiring.yaml",
         "line": 3,
         "item": "S6-wiring"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S7-compute.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S8-stand.yaml:3",
       "status": "fail",
-      "message": "section 'S7-compute' is built, below gated: compute_shell: gate:wall fail (failing: wall:compute_shell)",
+      "message": "section 'S8-stand' is built, below gated: stand_box: gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:stand_box); stand_bottom: gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); stand_foot: gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); dock: gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
-        "compute_shell"
+        "dock",
+        "pack",
+        "panel_pendant",
+        "panel_switch",
+        "stand_bottom",
+        "stand_box",
+        "stand_foot",
+        "terminal_board",
+        "usb_can"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S7-compute.yaml",
+        "file": "docs/dossier/sections/S8-stand.yaml",
         "line": 3,
-        "item": "S7-compute"
+        "item": "S8-stand"
       }
     },
     {
-      "id": "decision-open@dossier/sections/S8-stand.yaml:212",
+      "id": "decision-open@docs/dossier/sections/S8-stand.yaml:212",
       "status": "warn",
       "message": "decision 'T8.2' is open; section 'S8-stand' cannot be signed off until it is decided",
       "evidence": {
         "code": "decision-open",
-        "file": "dossier/sections/S8-stand.yaml",
+        "file": "docs/dossier/sections/S8-stand.yaml",
         "line": 212,
         "item": "S8-stand"
+      }
+    },
+    {
+      "id": "verdict-stale@hardware/exports/gates/containment.json",
+      "status": "fail",
+      "message": "gate 'containment': geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...); it does not count until the gates run again",
+      "evidence": {
+        "code": "verdict-stale",
+        "file": "hardware/exports/gates/containment.json",
+        "line": 0,
+        "item": "gate:containment"
+      }
+    },
+    {
+      "id": "verdict-stale@hardware/exports/gates/motion.json",
+      "status": "fail",
+      "message": "gate 'motion': geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...); it does not count until the gates run again",
+      "evidence": {
+        "code": "verdict-stale",
+        "file": "hardware/exports/gates/motion.json",
+        "line": 0,
+        "item": "gate:motion"
+      }
+    },
+    {
+      "id": "verdict-stale@hardware/exports/gates/turret-ammo.json",
+      "status": "fail",
+      "message": "gate 'turret-ammo': geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...); it does not count until the gates run again",
+      "evidence": {
+        "code": "verdict-stale",
+        "file": "hardware/exports/gates/turret-ammo.json",
+        "line": 0,
+        "item": "gate:turret-ammo"
+      }
+    },
+    {
+      "id": "verdict-stale@hardware/exports/gates/turret-path.json",
+      "status": "fail",
+      "message": "gate 'turret-path': geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...); it does not count until the gates run again",
+      "evidence": {
+        "code": "verdict-stale",
+        "file": "hardware/exports/gates/turret-path.json",
+        "line": 0,
+        "item": "gate:turret-path"
       }
     },
     {
@@ -261,7 +343,7 @@
     {
       "id": "rule:review-invalid",
       "status": "pass",
-      "message": "a reviewer record is valid (cadagent.dossier.review.validate_record: its fields, each answer with evidence, a sign-off consistent with its findings and answers)"
+      "message": "a reviewer record is valid (cadagent.review.dossier.review.validate_record: its fields, each answer with evidence, a sign-off consistent with its findings and answers)"
     },
     {
       "id": "rule:review-unknown-section",
@@ -281,7 +363,7 @@
     {
       "id": "rule:review-incomplete",
       "status": "pass",
-      "message": "a current review judges every decision and traces every requirement of its section, and answers exactly the questions of the packet on disk (else it does not count; cadagent.dossier.review.check_record)"
+      "message": "a current review judges every decision and traces every requirement of its section, and answers exactly the questions of the packet on disk (else it does not count; cadagent.review.dossier.review.check_record)"
     },
     {
       "id": "rule:review-stale",
@@ -292,6 +374,11 @@
       "id": "rule:signoff-open-decision",
       "status": "pass",
       "message": "a section with an open decision is not signed off"
+    },
+    {
+      "id": "rule:not-judged",
+      "status": "pass",
+      "message": "every dossier file can be read, so what the dossier lacks can be told"
     },
     {
       "id": "rule:geometry-missing",
@@ -307,156 +394,233 @@
       "id": "rule:verdict-invalid",
       "status": "pass",
       "message": "a gate verdict is readable JSON"
-    },
-    {
-      "id": "rule:verdict-stale",
-      "status": "pass",
-      "message": "a gate verdict was computed from the current geometry record (its inputs match)"
     }
   ],
   "findings": [
     {
-      "id": "section-below-gated@dossier/sections/S1-base.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S1-base.yaml:3",
       "status": "fail",
-      "message": "section 'S1-base' is built, below gated: pan_base: gate:assembly fail (failing: step:53:insert); turret-fea fail (verdict.all_ok is False); gate:wall fail (failing: wall:pan_base); pan_clamp: gate:assembly fail (failing: step:50:insert); pan_bearing: gate:assembly fail (failing: step:50:insert); pan_bearing_inner: gate:assembly fail (failing: step:50:insert)",
+      "message": "section 'S1-base' is built, below gated: pan_base: gate:assembly fail (failing: step:55:insert); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:pan_base); pan_clamp: gate:assembly fail (failing: step:50:insert); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); pan_bearing: gate:assembly fail (failing: step:50:insert, step:54:tool:base_board_screws#1, step:54:tool:base_board_screws#3); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:fasteners fail (failing: fastener:base_board_screws#1:tool, fastener:base_board_screws#3:tool); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); pan_bearing_inner: gate:assembly fail (failing: step:50:insert, step:54:tool:base_board_screws#1, step:54:tool:base_board_screws#3); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:fasteners fail (failing: fastener:base_board_screws#1:tool, fastener:base_board_screws#3:tool); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
+        "bumper_ring",
         "circlip_50",
+        "hall_switch",
+        "index_magnet",
         "pan_base",
         "pan_bearing",
         "pan_bearing_inner",
         "pan_clamp",
         "pan_pinion",
         "pan_ring",
+        "pan_servo",
         "pan_spacer"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S1-base.yaml",
+        "file": "docs/dossier/sections/S1-base.yaml",
         "line": 3,
         "item": "S1-base"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S2-tilt.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S2-tilt.yaml:3",
       "status": "fail",
-      "message": "section 'S2-tilt' is built, below gated: tilt_yoke: gate:assembly fail (failing: step:29:insert, step:31:insert, step:32:insert, step:50:insert); turret-fea fail (verdict.all_ok is False); gate:wall fail (failing: wall:tilt_yoke); cradle: turret-fea fail (verdict.all_ok is False); gate:wall fail (failing: wall:cradle); cradle_plate_l: turret-fea fail (verdict.all_ok is False); cradle_plate_r: turret-fea fail (verdict.all_ok is False)",
+      "message": "section 'S2-tilt' is built, below gated: tilt_yoke: gate:assembly fail (failing: step:31:insert, step:32:insert, step:50:insert); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:tilt_yoke); cradle: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:cradle); cradle_plate_l: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); cradle_plate_r: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
         "cradle",
         "cradle_plate_l",
         "cradle_plate_r",
+        "ct_thumbscrew",
         "horn_boss",
         "pivot_spacer",
+        "shoulder_screw",
         "stop_lug",
         "tilt_bearing",
         "tilt_bearing_inner",
+        "tilt_servo",
         "tilt_yoke"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S2-tilt.yaml",
+        "file": "docs/dossier/sections/S2-tilt.yaml",
         "line": 3,
         "item": "S2-tilt"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S3-feed.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S3-feed.yaml:3",
       "status": "fail",
-      "message": "section 'S3-feed' is built, below gated: dial: gate:wall fail (failing: wall:dial); hopper: gate:assembly fail (failing: step:12:insert); gate:wall fail (failing: wall:hopper); hopper_lid: gate:wall fail (failing: wall:hopper_lid); ball: gate:assembly fail (failing: step:12:insert)",
+      "message": "section 'S3-feed' is built, below gated: dial: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:dial); hopper: gate:assembly fail (failing: step:12:insert, step:21:insert); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:hopper); hopper_lid: gate:assembly fail (failing: step:21:insert); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:hopper_lid); hopper_flap: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
         "ball",
         "dial",
+        "feed_motor",
         "hopper",
+        "hopper_flap",
+        "hopper_inserts",
         "hopper_lid"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S3-feed.yaml",
+        "file": "docs/dossier/sections/S3-feed.yaml",
         "line": 3,
         "item": "S3-feed"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S4-launcher.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S4-launcher.yaml:3",
       "status": "fail",
-      "message": "section 'S4-launcher' is built, below gated: cartridge_body: gate:connectivity fail (failing: joint:I-wheel-r); turret-fea fail (verdict.all_ok is False); gate:wall fail (failing: wall:cartridge_body); flywheel_m: gate:connectivity fail (failing: connect:body:flywheel_m, joint:I-wheel-r); flywheel_tyre_m: gate:connectivity fail (failing: connect:body:flywheel_m)",
+      "message": "section 'S4-launcher' is built, below gated: cartridge_body: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); turret-fea fail (verdict.all_ok is False); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:cartridge_body); flywheel: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); flywheel_m: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); flywheel_tyre: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
+        "cartridge_board",
         "cartridge_body",
+        "esc_l",
+        "esc_r",
+        "flywheel",
         "flywheel_m",
+        "flywheel_motor_l",
+        "flywheel_motor_r",
+        "flywheel_tyre",
         "flywheel_tyre_m"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S4-launcher.yaml",
+        "file": "docs/dossier/sections/S4-launcher.yaml",
         "line": 3,
         "item": "S4-launcher"
       }
     },
     {
-      "id": "decision-open@dossier/sections/S4-launcher.yaml:304",
+      "id": "decision-open@docs/dossier/sections/S4-launcher.yaml:304",
       "status": "warn",
       "message": "decision 'T4.7' is open; section 'S4-launcher' cannot be signed off until it is decided",
       "evidence": {
         "code": "decision-open",
-        "file": "dossier/sections/S4-launcher.yaml",
+        "file": "docs/dossier/sections/S4-launcher.yaml",
         "line": 304,
         "item": "S4-launcher"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S5-barrel.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S5-barrel.yaml:3",
       "status": "fail",
-      "message": "section 'S5-barrel' is built, below gated: laser_mount: gate:wall fail (failing: wall:laser_mount)",
+      "message": "section 'S5-barrel' is built, below gated: barrel: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); laser_mount: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); laser: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); laser_screws: gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
-        "laser_mount"
+        "barrel",
+        "laser",
+        "laser_inserts",
+        "laser_mount",
+        "laser_screws"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S5-barrel.yaml",
+        "file": "docs/dossier/sections/S5-barrel.yaml",
         "line": 3,
         "item": "S5-barrel"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S6-wiring.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S6-wiring.yaml:3",
       "status": "fail",
-      "message": "section 'S6-wiring' is built, below gated: slip_ring_rotor: gate:assembly fail (failing: step:50:insert); ring_carrier: gate:wall fail (failing: wall:ring_carrier); ring_driver: gate:assembly fail (failing: step:50:insert); board_bay: gate:assembly fail (failing: step:50:insert)",
+      "message": "section 'S6-wiring' is built, below gated: slip_ring: gate:assembly fail (failing: step:53:insert, step:54:insert, step:54:tool:base_board_screws#0, step:54:tool:base_board_screws#2); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:fasteners fail (failing: fastener:base_board_screws#0:tool, fastener:base_board_screws#2:tool); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); slip_ring_rotor: gate:assembly fail (failing: step:50:insert, step:54:insert); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); ring_carrier: gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:ring_carrier); ring_driver: gate:assembly fail (failing: step:50:insert); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
         "base_board",
+        "base_board_carrier",
+        "base_board_inserts",
+        "base_carrier_inserts",
         "board_bay",
+        "board_bay_lid",
+        "dt_plug",
+        "dt_receptacle",
         "ring_carrier",
+        "ring_coupling",
         "ring_driver",
-        "slip_ring_rotor"
+        "slip_ring",
+        "slip_ring_rotor",
+        "turret_board"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S6-wiring.yaml",
+        "file": "docs/dossier/sections/S6-wiring.yaml",
         "line": 3,
         "item": "S6-wiring"
       }
     },
     {
-      "id": "section-below-gated@dossier/sections/S7-compute.yaml:3",
+      "id": "section-below-gated@docs/dossier/sections/S8-stand.yaml:3",
       "status": "fail",
-      "message": "section 'S7-compute' is built, below gated: compute_shell: gate:wall fail (failing: wall:compute_shell)",
+      "message": "section 'S8-stand' is built, below gated: stand_box: gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:wall fail (failing: wall:stand_box); stand_bottom: gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); stand_foot: gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); dock: gate:containment stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:motion stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-ammo stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...)); gate:turret-path stale (geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...))",
       "parts": [
-        "compute_shell"
+        "dock",
+        "pack",
+        "panel_pendant",
+        "panel_switch",
+        "stand_bottom",
+        "stand_box",
+        "stand_foot",
+        "terminal_board",
+        "usb_can"
       ],
       "evidence": {
         "code": "section-below-gated",
-        "file": "dossier/sections/S7-compute.yaml",
+        "file": "docs/dossier/sections/S8-stand.yaml",
         "line": 3,
-        "item": "S7-compute"
+        "item": "S8-stand"
       }
     },
     {
-      "id": "decision-open@dossier/sections/S8-stand.yaml:212",
+      "id": "decision-open@docs/dossier/sections/S8-stand.yaml:212",
       "status": "warn",
       "message": "decision 'T8.2' is open; section 'S8-stand' cannot be signed off until it is decided",
       "evidence": {
         "code": "decision-open",
-        "file": "dossier/sections/S8-stand.yaml",
+        "file": "docs/dossier/sections/S8-stand.yaml",
         "line": 212,
         "item": "S8-stand"
+      }
+    },
+    {
+      "id": "verdict-stale@hardware/exports/gates/containment.json",
+      "status": "fail",
+      "message": "gate 'containment': geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...); it does not count until the gates run again",
+      "evidence": {
+        "code": "verdict-stale",
+        "file": "hardware/exports/gates/containment.json",
+        "line": 0,
+        "item": "gate:containment"
+      }
+    },
+    {
+      "id": "verdict-stale@hardware/exports/gates/motion.json",
+      "status": "fail",
+      "message": "gate 'motion': geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...); it does not count until the gates run again",
+      "evidence": {
+        "code": "verdict-stale",
+        "file": "hardware/exports/gates/motion.json",
+        "line": 0,
+        "item": "gate:motion"
+      }
+    },
+    {
+      "id": "verdict-stale@hardware/exports/gates/turret-ammo.json",
+      "status": "fail",
+      "message": "gate 'turret-ammo': geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...); it does not count until the gates run again",
+      "evidence": {
+        "code": "verdict-stale",
+        "file": "hardware/exports/gates/turret-ammo.json",
+        "line": 0,
+        "item": "gate:turret-ammo"
+      }
+    },
+    {
+      "id": "verdict-stale@hardware/exports/gates/turret-path.json",
+      "status": "fail",
+      "message": "gate 'turret-path': geometry changed since this verdict (79 shape(s) changed: barrel, base_board, base_board_carrier, base_board_inserts#0, base_board_inserts#1, base_board_inserts#2 ...); it does not count until the gates run again",
+      "evidence": {
+        "code": "verdict-stale",
+        "file": "hardware/exports/gates/turret-path.json",
+        "line": 0,
+        "item": "gate:turret-path"
       }
     }
   ],
@@ -476,8 +640,7 @@
     "S4-launcher": "built",
     "S5-barrel": "built",
     "S6-wiring": "built",
-    "S7-compute": "built",
-    "S8-stand": "gated"
+    "S8-stand": "built"
   },
   "parts": {
     "pan_base": "built",
@@ -488,10 +651,10 @@
     "pan_spacer": "built",
     "circlip_50": "built",
     "pan_pinion": "built",
-    "pan_servo": "gated",
-    "bumper_ring": "gated",
-    "index_magnet": "gated",
-    "hall_switch": "gated",
+    "pan_servo": "built",
+    "bumper_ring": "built",
+    "index_magnet": "built",
+    "hall_switch": "built",
     "tilt_yoke": "built",
     "cradle": "built",
     "cradle_plate_l": "built",
@@ -499,58 +662,55 @@
     "stop_lug": "built",
     "horn_boss": "built",
     "pivot_spacer": "built",
-    "tilt_servo": "gated",
+    "tilt_servo": "built",
     "tilt_bearing": "built",
     "tilt_bearing_inner": "built",
-    "shoulder_screw": "gated",
-    "ct_thumbscrew": "gated",
+    "shoulder_screw": "built",
+    "ct_thumbscrew": "built",
     "dial": "built",
     "hopper": "built",
     "hopper_lid": "built",
-    "hopper_flap": "gated",
-    "feed_motor": "gated",
-    "hopper_inserts": "gated",
+    "hopper_flap": "built",
+    "feed_motor": "built",
+    "hopper_inserts": "built",
     "ball": "built",
     "cartridge_body": "built",
-    "flywheel": "gated",
+    "flywheel": "built",
     "flywheel_m": "built",
-    "flywheel_tyre": "gated",
+    "flywheel_tyre": "built",
     "flywheel_tyre_m": "built",
-    "flywheel_motor_l": "gated",
-    "flywheel_motor_r": "gated",
-    "esc_l": "gated",
-    "esc_r": "gated",
-    "cartridge_board": "gated",
-    "barrel": "gated",
+    "flywheel_motor_l": "built",
+    "flywheel_motor_r": "built",
+    "esc_l": "built",
+    "esc_r": "built",
+    "cartridge_board": "built",
+    "barrel": "built",
     "laser_mount": "built",
-    "laser": "gated",
-    "laser_screws": "gated",
-    "laser_inserts": "gated",
-    "slip_ring": "gated",
+    "laser": "built",
+    "laser_screws": "built",
+    "laser_inserts": "built",
+    "slip_ring": "built",
     "slip_ring_rotor": "built",
     "ring_carrier": "built",
     "ring_driver": "built",
-    "ring_coupling": "gated",
+    "ring_coupling": "built",
     "board_bay": "built",
-    "board_bay_lid": "gated",
-    "turret_board": "gated",
+    "board_bay_lid": "built",
+    "turret_board": "built",
     "base_board": "built",
-    "dt_receptacle": "gated",
-    "dt_plug": "gated",
-    "compute_tray": "gated",
-    "compute_shell": "built",
-    "compute": "gated",
-    "eth_jack": "gated",
-    "xt30_input": "gated",
-    "input_fuses": "gated",
-    "stand_box": "gated",
-    "stand_bottom": "gated",
-    "stand_foot": "gated",
-    "dock": "gated",
-    "pack": "gated",
-    "terminal_board": "gated",
-    "usb_can": "gated",
-    "panel_switch": "gated",
-    "panel_pendant": "gated"
+    "base_board_carrier": "built",
+    "base_board_inserts": "built",
+    "base_carrier_inserts": "built",
+    "dt_receptacle": "built",
+    "dt_plug": "built",
+    "stand_box": "built",
+    "stand_bottom": "built",
+    "stand_foot": "built",
+    "dock": "built",
+    "pack": "built",
+    "terminal_board": "built",
+    "usb_can": "built",
+    "panel_switch": "built",
+    "panel_pendant": "built"
   }
 }

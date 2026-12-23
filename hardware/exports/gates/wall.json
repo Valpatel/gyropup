@@ -6,7 +6,7 @@
   "counts": {
     "pass": 16,
     "warn": 0,
-    "fail": 12
+    "fail": 11
   },
   "checks": [
     {
@@ -59,6 +59,55 @@
       }
     },
     {
+      "id": "wall:base_board_carrier",
+      "status": "pass",
+      "message": "thinnest sampled 1.497 mm >= 1.2 mm",
+      "parts": [
+        "base_board_carrier"
+      ],
+      "evidence": {
+        "wall_mm": 1.2,
+        "tol_mm": 0.01,
+        "mesh-ray": {
+          "rays": 3376,
+          "misses": 0,
+          "min_mm": 1.4972,
+          "thin_samples": 0,
+          "thin_area_mm2": 0.0,
+          "percentiles_mm": {
+            "p1": 1.4977,
+            "p5": 1.4981,
+            "p50": 3.0
+          },
+          "triangles": 3376,
+          "engine": "trimesh+rtree",
+          "watertight": true,
+          "remeasured": 0,
+          "dismissed_as_chord_error": 0,
+          "not_remeasured": 0
+        },
+        "brep-ray": {
+          "rays": 1048,
+          "misses": 0,
+          "min_mm": 1.5,
+          "thin_samples": 0,
+          "thin_area_mm2": 0.0,
+          "percentiles_mm": {
+            "p1": 1.5,
+            "p5": 1.5,
+            "p50": 3.0
+          },
+          "faces": 42,
+          "grid": [
+            3,
+            16
+          ],
+          "spacing_mm": 2.0
+        },
+        "witnesses": []
+      }
+    },
+    {
       "id": "wall:board_bay",
       "status": "pass",
       "message": "thinnest sampled 1.200 mm >= 0.8 mm",
@@ -69,17 +118,17 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 4040,
+          "rays": 4072,
           "misses": 0,
           "min_mm": 1.2,
           "thin_samples": 0,
           "thin_area_mm2": 0.0,
           "percentiles_mm": {
-            "p1": 2.0,
+            "p1": 1.2,
             "p5": 2.0,
             "p50": 3.0
           },
-          "triangles": 4040,
+          "triangles": 4072,
           "engine": "trimesh+rtree",
           "watertight": true,
           "remeasured": 0,
@@ -87,7 +136,7 @@
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 3000,
+          "rays": 3074,
           "misses": 0,
           "min_mm": 1.2,
           "thin_samples": 0,
@@ -97,7 +146,7 @@
             "p5": 1.2,
             "p50": 1.2
           },
-          "faces": 39,
+          "faces": 49,
           "grid": [
             3,
             16
@@ -110,7 +159,7 @@
     {
       "id": "wall:board_bay_lid",
       "status": "pass",
-      "message": "thinnest sampled 1.490 mm >= 0.8 mm",
+      "message": "thinnest sampled 1.000 mm >= 0.8 mm",
       "parts": [
         "board_bay_lid"
       ],
@@ -118,17 +167,17 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 44,
+          "rays": 284,
           "misses": 0,
-          "min_mm": 1.49,
+          "min_mm": 1.0,
           "thin_samples": 0,
           "thin_area_mm2": 0.0,
           "percentiles_mm": {
-            "p1": 1.49,
-            "p5": 1.49,
-            "p50": 1.5
+            "p1": 1.0,
+            "p5": 1.5,
+            "p50": 5.2363
           },
-          "triangles": 44,
+          "triangles": 284,
           "engine": "trimesh+rtree",
           "watertight": true,
           "remeasured": 0,
@@ -136,17 +185,17 @@
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 856,
+          "rays": 1702,
           "misses": 0,
-          "min_mm": 1.5,
+          "min_mm": 1.0,
           "thin_samples": 0,
           "thin_area_mm2": 0.0,
           "percentiles_mm": {
-            "p1": 1.5,
+            "p1": 1.005,
             "p5": 1.5,
-            "p50": 2.0
+            "p50": 3.0
           },
-          "faces": 16,
+          "faces": 48,
           "grid": [
             3,
             16
@@ -216,32 +265,32 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 19756,
+          "rays": 19722,
           "misses": 0,
           "min_mm": 0.0171,
-          "thin_samples": 310,
-          "thin_area_mm2": 137.659,
+          "thin_samples": 314,
+          "thin_area_mm2": 138.596,
           "percentiles_mm": {
             "p1": 0.5134,
             "p5": 1.4981,
             "p50": 3.5
           },
-          "triangles": 19756,
+          "triangles": 19722,
           "engine": "trimesh+rtree",
           "watertight": true,
-          "remeasured": 310,
+          "remeasured": 314,
           "dismissed_as_chord_error": 3,
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 9915,
+          "rays": 10236,
           "misses": 0,
           "min_mm": 0.0017,
           "thin_samples": 62,
-          "thin_area_mm2": 265.42,
+          "thin_area_mm2": 265.364,
           "percentiles_mm": {
             "p1": 0.85,
-            "p5": 1.6801,
+            "p5": 1.8012,
             "p50": 3.5
           },
           "faces": 283,
@@ -404,250 +453,9 @@
       }
     },
     {
-      "id": "wall:compute_shell",
-      "status": "fail",
-      "message": "thinnest 0.100 mm < 0.8 mm (sampled; see witnesses)",
-      "parts": [
-        "compute_shell"
-      ],
-      "evidence": {
-        "wall_mm": 0.8,
-        "tol_mm": 0.01,
-        "mesh-ray": {
-          "rays": 5988,
-          "misses": 0,
-          "min_mm": 0.1008,
-          "thin_samples": 59,
-          "thin_area_mm2": 35.428,
-          "percentiles_mm": {
-            "p1": 0.8471,
-            "p5": 2.4845,
-            "p50": 5.0
-          },
-          "triangles": 5988,
-          "engine": "trimesh+rtree",
-          "watertight": true,
-          "remeasured": 59,
-          "dismissed_as_chord_error": 0,
-          "not_remeasured": 0
-        },
-        "brep-ray": {
-          "rays": 7800,
-          "misses": 0,
-          "min_mm": 0.1,
-          "thin_samples": 105,
-          "thin_area_mm2": 353.411,
-          "percentiles_mm": {
-            "p1": 0.6142,
-            "p5": 2.5,
-            "p50": 4.0
-          },
-          "faces": 162,
-          "grid": [
-            3,
-            16
-          ],
-          "spacing_mm": 2.0
-        },
-        "witnesses": [
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.1,
-            "mesh_thickness_mm": 0.1008,
-            "point": [
-              -69.1411,
-              16.1,
-              -46.0085
-            ],
-            "exit_point": [
-              -69.1411,
-              16.0,
-              -46.0091
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -69.6807,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -69.6807,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -68.508,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -68.508,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -70.8534,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -70.8534,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -66.1626,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -66.1626,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -67.3353,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -67.3353,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -72.0261,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -72.0261,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -73.1988,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -73.1988,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -65.9525,
-              16.1,
-              -46.0
-            ],
-            "exit_point": [
-              -65.9525,
-              16.0,
-              -46.0
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.1003,
-            "mesh_thickness_mm": 0.1011,
-            "point": [
-              -72.7306,
-              16.1003,
-              -45.9725
-            ],
-            "exit_point": [
-              -72.7306,
-              16.0,
-              -45.9705
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "wall:compute_tray",
-      "status": "pass",
-      "message": "thinnest sampled 2.000 mm >= 0.8 mm",
-      "parts": [
-        "compute_tray"
-      ],
-      "evidence": {
-        "wall_mm": 0.8,
-        "tol_mm": 0.01,
-        "mesh-ray": {
-          "rays": 3856,
-          "misses": 0,
-          "min_mm": 2.0,
-          "thin_samples": 0,
-          "thin_area_mm2": 0.0,
-          "percentiles_mm": {
-            "p1": 2.0,
-            "p5": 2.0,
-            "p50": 10.0
-          },
-          "triangles": 3856,
-          "engine": "trimesh+rtree",
-          "watertight": true,
-          "remeasured": 0,
-          "dismissed_as_chord_error": 0,
-          "not_remeasured": 0
-        },
-        "brep-ray": {
-          "rays": 1954,
-          "misses": 0,
-          "min_mm": 2.0,
-          "thin_samples": 0,
-          "thin_area_mm2": 0.0,
-          "percentiles_mm": {
-            "p1": 2.0,
-            "p5": 2.0,
-            "p50": 10.0
-          },
-          "faces": 47,
-          "grid": [
-            3,
-            16
-          ],
-          "spacing_mm": 2.0
-        },
-        "witnesses": []
-      }
-    },
-    {
       "id": "wall:cradle",
       "status": "fail",
-      "message": "thinnest 0.200 mm < 0.8 mm (sampled; see witnesses)",
+      "message": "thinnest 0.003 mm < 0.8 mm (sampled; see witnesses)",
       "parts": [
         "cradle"
       ],
@@ -655,35 +463,35 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 3436,
+          "rays": 3424,
           "misses": 0,
-          "min_mm": 0.205,
-          "thin_samples": 19,
-          "thin_area_mm2": 8.145,
+          "min_mm": 0.008,
+          "thin_samples": 38,
+          "thin_area_mm2": 19.67,
           "percentiles_mm": {
-            "p1": 2.2574,
-            "p5": 3.0374,
+            "p1": 0.756,
+            "p5": 3.0035,
             "p50": 8.3
           },
-          "triangles": 3436,
+          "triangles": 3424,
           "engine": "trimesh+rtree",
           "watertight": true,
-          "remeasured": 19,
+          "remeasured": 38,
           "dismissed_as_chord_error": 0,
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 3135,
+          "rays": 3039,
           "misses": 0,
-          "min_mm": 0.2704,
-          "thin_samples": 3,
-          "thin_area_mm2": 16.733,
+          "min_mm": 0.2386,
+          "thin_samples": 10,
+          "thin_area_mm2": 39.494,
           "percentiles_mm": {
-            "p1": 2.7316,
-            "p5": 3.7516,
+            "p1": 2.4816,
+            "p5": 3.3056,
             "p50": 10.0
           },
-          "faces": 61,
+          "faces": 58,
           "grid": [
             3,
             16
@@ -693,15 +501,75 @@
         "witnesses": [
           {
             "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0027,
+            "mesh_thickness_mm": 0.008,
+            "point": [
+              47.9973,
+              -43.4735,
+              101.9
+            ],
+            "exit_point": [
+              48.0,
+              -43.4736,
+              101.9
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0107,
+            "mesh_thickness_mm": 0.0161,
+            "point": [
+              47.9893,
+              -43.6371,
+              100.9
+            ],
+            "exit_point": [
+              48.0,
+              -43.6378,
+              100.9
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0677,
+            "mesh_thickness_mm": 0.0729,
+            "point": [
+              47.9332,
+              -44.1245,
+              100.9
+            ],
+            "exit_point": [
+              48.0,
+              -44.1356,
+              100.9
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.1341,
+            "mesh_thickness_mm": 0.14,
+            "point": [
+              47.8694,
+              -44.4453,
+              101.9
+            ],
+            "exit_point": [
+              48.0,
+              -44.4758,
+              101.9
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
             "thickness_mm": 0.2002,
             "mesh_thickness_mm": 0.205,
             "point": [
-              -27.9643,
+              43.0357,
               -39.0101,
               108.5667
             ],
             "exit_point": [
-              -27.9627,
+              43.0373,
               -38.81,
               108.5667
             ]
@@ -711,12 +579,12 @@
             "thickness_mm": 0.2039,
             "mesh_thickness_mm": 0.2085,
             "point": [
-              -27.8213,
+              43.1787,
               -39.0137,
               109.2333
             ],
             "exit_point": [
-              -27.8128,
+              43.1872,
               -38.81,
               109.2333
             ]
@@ -726,14 +594,14 @@
             "thickness_mm": 0.2076,
             "mesh_thickness_mm": 0.2126,
             "point": [
-              -28.25,
+              42.75,
               -39.0173,
-              108.5667
+              109.2333
             ],
             "exit_point": [
-              -28.262,
+              42.738,
               -38.81,
-              108.5667
+              109.2333
             ]
           },
           {
@@ -741,102 +609,42 @@
             "thickness_mm": 0.2189,
             "mesh_thickness_mm": 0.2233,
             "point": [
-              -28.3926,
+              42.6074,
               -39.028,
-              109.2333
+              108.5667
             ],
             "exit_point": [
-              -28.4126,
+              42.5874,
               -38.81,
-              109.2333
+              108.5667
             ]
           },
           {
             "method": "brep-ray",
-            "thickness_mm": 0.2704,
+            "thickness_mm": 0.2386,
             "point": [
-              -27.225,
+              43.575,
               -38.81,
-              109.5875
+              108.9625
             ],
             "exit_point": [
-              -27.225,
-              -39.0804,
-              109.5875
+              43.575,
+              -39.0486,
+              108.9625
             ]
           },
           {
             "method": "brep-ray",
-            "thickness_mm": 0.2704,
+            "thickness_mm": 0.2386,
             "point": [
-              -27.225,
+              43.575,
               -38.81,
-              108.9625
+              109.5875
             ],
             "exit_point": [
-              -27.225,
-              -39.0804,
-              108.9625
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.334,
-            "mesh_thickness_mm": 0.3374,
-            "point": [
-              -26.9736,
-              -39.1343,
-              109.2333
-            ],
-            "exit_point": [
-              -26.8938,
-              -38.81,
-              109.2333
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.3536,
-            "mesh_thickness_mm": 0.36,
-            "point": [
-              -29.0956,
-              -39.1519,
-              109.2333
-            ],
-            "exit_point": [
-              -29.1857,
-              -38.81,
-              109.2333
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.3974,
-            "mesh_thickness_mm": 0.4002,
-            "point": [
-              -29.2333,
-              -39.1907,
-              108.5667
-            ],
-            "exit_point": [
-              -29.3473,
-              -38.81,
-              108.5667
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4215,
-            "mesh_thickness_mm": 0.4285,
-            "point": [
-              -26.6985,
-              -39.2117,
-              108.5667
-            ],
-            "exit_point": [
-              -26.5709,
-              -38.81,
-              108.5667
+              43.575,
+              -39.0486,
+              109.5875
             ]
           }
         ]
@@ -907,62 +715,6 @@
             "method": "brep-ray",
             "thickness_mm": 0.6356,
             "point": [
-              -38.0604,
-              1.9771,
-              164.3438
-            ],
-            "exit_point": [
-              -38.3739,
-              1.9147,
-              163.7944
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.6356,
-            "point": [
-              -46.0229,
-              -9.9396,
-              164.3438
-            ],
-            "exit_point": [
-              -46.0853,
-              -9.6261,
-              163.7944
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.6356,
-            "point": [
-              -46.0229,
-              9.9396,
-              164.3438
-            ],
-            "exit_point": [
-              -46.0853,
-              9.6261,
-              163.7944
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.6356,
-            "point": [
-              -38.0604,
-              -1.9771,
-              164.3438
-            ],
-            "exit_point": [
-              -38.3739,
-              -1.9147,
-              163.7944
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.6356,
-            "point": [
               -57.9396,
               1.9771,
               164.3438
@@ -977,12 +729,12 @@
             "method": "brep-ray",
             "thickness_mm": 0.6356,
             "point": [
-              -49.9771,
+              -46.0229,
               -9.9396,
               164.3438
             ],
             "exit_point": [
-              -49.9147,
+              -46.0853,
               -9.6261,
               163.7944
             ]
@@ -998,6 +750,62 @@
             "exit_point": [
               -49.9147,
               9.6261,
+              163.7944
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.6356,
+            "point": [
+              -46.0229,
+              9.9396,
+              164.3438
+            ],
+            "exit_point": [
+              -46.0853,
+              9.6261,
+              163.7944
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.6356,
+            "point": [
+              -49.9771,
+              -9.9396,
+              164.3438
+            ],
+            "exit_point": [
+              -49.9147,
+              -9.6261,
+              163.7944
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.6356,
+            "point": [
+              -38.0604,
+              1.9771,
+              164.3438
+            ],
+            "exit_point": [
+              -38.3739,
+              1.9147,
+              163.7944
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.6356,
+            "point": [
+              -38.0604,
+              -1.9771,
+              164.3438
+            ],
+            "exit_point": [
+              -38.3739,
+              -1.9147,
               163.7944
             ]
           },
@@ -1241,17 +1049,17 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 2502,
+          "rays": 2626,
           "misses": 0,
           "min_mm": 0.731,
           "thin_samples": 2,
           "thin_area_mm2": 19.959,
           "percentiles_mm": {
-            "p1": 1.5703,
-            "p5": 1.5913,
+            "p1": 1.5721,
+            "p5": 1.5904,
             "p50": 3.0
           },
-          "triangles": 2502,
+          "triangles": 2626,
           "engine": "trimesh+rtree",
           "watertight": true,
           "remeasured": 2,
@@ -1259,17 +1067,17 @@
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 1179,
+          "rays": 1322,
           "misses": 0,
           "min_mm": 0.6167,
           "thin_samples": 2,
           "thin_area_mm2": 70.46,
           "percentiles_mm": {
-            "p1": 1.0147,
+            "p1": 1.049,
             "p5": 1.6,
             "p50": 3.0
           },
-          "faces": 50,
+          "faces": 68,
           "grid": [
             3,
             16
@@ -1282,12 +1090,12 @@
             "thickness_mm": 0.6167,
             "point": [
               -26.3863,
-              -9.5062,
+              9.5063,
               160.0
             ],
             "exit_point": [
               -26.3863,
-              -9.5062,
+              9.5063,
               160.6167
             ]
           },
@@ -1296,12 +1104,12 @@
             "thickness_mm": 0.6167,
             "point": [
               -26.3863,
-              9.5063,
+              -9.5062,
               160.0
             ],
             "exit_point": [
               -26.3863,
-              9.5063,
+              -9.5062,
               160.6167
             ]
           },
@@ -1311,12 +1119,12 @@
             "mesh_thickness_mm": 0.731,
             "point": [
               -21.3904,
-              11.6054,
+              -11.6054,
               160.0
             ],
             "exit_point": [
               -21.3904,
-              11.6054,
+              -11.6054,
               160.731
             ]
           },
@@ -1326,12 +1134,12 @@
             "mesh_thickness_mm": 0.731,
             "point": [
               -21.3904,
-              -11.6054,
+              11.6054,
               160.0
             ],
             "exit_point": [
               -21.3904,
-              -11.6054,
+              11.6054,
               160.731
             ]
           }
@@ -1398,7 +1206,7 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 1802,
+          "rays": 2654,
           "misses": 0,
           "min_mm": 0.7378,
           "thin_samples": 2,
@@ -1406,9 +1214,9 @@
           "percentiles_mm": {
             "p1": 1.0,
             "p5": 1.0,
-            "p50": 2.5822
+            "p50": 3.0
           },
-          "triangles": 1802,
+          "triangles": 2654,
           "engine": "trimesh+rtree",
           "watertight": true,
           "remeasured": 2,
@@ -1416,7 +1224,7 @@
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 2022,
+          "rays": 3887,
           "misses": 0,
           "min_mm": 1.0,
           "thin_samples": 0,
@@ -1426,7 +1234,7 @@
             "p5": 1.0,
             "p50": 2.0
           },
-          "faces": 84,
+          "faces": 144,
           "grid": [
             3,
             16
@@ -1518,8 +1326,8 @@
     },
     {
       "id": "wall:laser_mount",
-      "status": "fail",
-      "message": "thinnest 0.400 mm < 0.8 mm (sampled; see witnesses)",
+      "status": "pass",
+      "message": "thinnest sampled 0.904 mm >= 0.8 mm",
       "parts": [
         "laser_mount"
       ],
@@ -1529,30 +1337,30 @@
         "mesh-ray": {
           "rays": 3116,
           "misses": 0,
-          "min_mm": 0.4037,
-          "thin_samples": 38,
-          "thin_area_mm2": 277.672,
+          "min_mm": 0.9038,
+          "thin_samples": 0,
+          "thin_area_mm2": 0.0,
           "percentiles_mm": {
-            "p1": 0.6496,
-            "p5": 1.8986,
-            "p50": 4.8194
+            "p1": 1.1867,
+            "p5": 2.0503,
+            "p50": 4.9516
           },
           "triangles": 3116,
           "engine": "trimesh+rtree",
           "watertight": true,
-          "remeasured": 38,
+          "remeasured": 0,
           "dismissed_as_chord_error": 0,
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 1072,
+          "rays": 1099,
           "misses": 0,
-          "min_mm": 0.4637,
-          "thin_samples": 40,
-          "thin_area_mm2": 149.07,
+          "min_mm": 0.9637,
+          "thin_samples": 0,
+          "thin_area_mm2": 0.0,
           "percentiles_mm": {
-            "p1": 0.49,
-            "p5": 1.3767,
+            "p1": 1.0029,
+            "p5": 1.6928,
             "p50": 3.5
           },
           "faces": 22,
@@ -1562,158 +1370,7 @@
           ],
           "spacing_mm": 2.0
         },
-        "witnesses": [
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4001,
-            "mesh_thickness_mm": 0.4037,
-            "point": [
-              60.0257,
-              -12.0999,
-              156.9
-            ],
-            "exit_point": [
-              60.029,
-              -12.5,
-              156.9
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4001,
-            "mesh_thickness_mm": 0.4037,
-            "point": [
-              60.0257,
-              12.0999,
-              156.9
-            ],
-            "exit_point": [
-              60.029,
-              12.5,
-              156.9
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.403,
-            "mesh_thickness_mm": 0.4062,
-            "point": [
-              60.1288,
-              -12.0973,
-              160.2
-            ],
-            "exit_point": [
-              60.1456,
-              -12.5,
-              160.2
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.403,
-            "mesh_thickness_mm": 0.4062,
-            "point": [
-              60.1288,
-              12.0973,
-              160.2
-            ],
-            "exit_point": [
-              60.1456,
-              12.5,
-              160.2
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4059,
-            "mesh_thickness_mm": 0.4098,
-            "point": [
-              59.8198,
-              -12.0948,
-              160.2
-            ],
-            "exit_point": [
-              59.7962,
-              -12.5,
-              160.2
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4059,
-            "mesh_thickness_mm": 0.4098,
-            "point": [
-              59.8198,
-              12.0948,
-              160.2
-            ],
-            "exit_point": [
-              59.7962,
-              12.5,
-              160.2
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4147,
-            "mesh_thickness_mm": 0.4175,
-            "point": [
-              59.7169,
-              12.0871,
-              156.9
-            ],
-            "exit_point": [
-              59.6791,
-              12.5,
-              156.9
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4147,
-            "mesh_thickness_mm": 0.4175,
-            "point": [
-              59.7169,
-              -12.0871,
-              156.9
-            ],
-            "exit_point": [
-              59.6791,
-              -12.5,
-              156.9
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.418,
-            "mesh_thickness_mm": 0.4214,
-            "point": [
-              60.3333,
-              12.5,
-              158.2
-            ],
-            "exit_point": [
-              60.3333,
-              12.082,
-              158.2
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.418,
-            "mesh_thickness_mm": 0.4214,
-            "point": [
-              60.3333,
-              -12.5,
-              158.2
-            ],
-            "exit_point": [
-              60.3333,
-              -12.082,
-              158.2
-            ]
-          }
-        ]
+        "witnesses": []
       }
     },
     {
@@ -1727,25 +1384,25 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 15236,
+          "rays": 14314,
           "misses": 0,
           "min_mm": 0.0066,
-          "thin_samples": 381,
-          "thin_area_mm2": 205.362,
+          "thin_samples": 392,
+          "thin_area_mm2": 215.074,
           "percentiles_mm": {
             "p1": 0.5,
             "p5": 1.0,
             "p50": 5.0
           },
-          "triangles": 15236,
+          "triangles": 14314,
           "engine": "trimesh+rtree",
           "watertight": true,
-          "remeasured": 381,
-          "dismissed_as_chord_error": 19,
+          "remeasured": 392,
+          "dismissed_as_chord_error": 30,
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 10973,
+          "rays": 11093,
           "misses": 0,
           "min_mm": 0.1,
           "thin_samples": 91,
@@ -1753,9 +1410,9 @@
           "percentiles_mm": {
             "p1": 1.0,
             "p5": 1.4,
-            "p50": 5.0
+            "p50": 6.0
           },
-          "faces": 399,
+          "faces": 411,
           "grid": [
             3,
             16
@@ -1814,12 +1471,12 @@
             "point": [
               -42.4,
               7.1,
-              15.7667
+              13.3
             ],
             "exit_point": [
               -42.4,
               7.0,
-              15.7667
+              13.3
             ]
           },
           {
@@ -1828,12 +1485,12 @@
             "point": [
               -42.4,
               7.1,
-              13.3
+              15.7667
             ],
             "exit_point": [
               -42.4,
               7.0,
-              13.3
+              15.7667
             ]
           },
           {
@@ -1898,14 +1555,14 @@
             "thickness_mm": 0.1464,
             "mesh_thickness_mm": 0.1536,
             "point": [
-              -20.9928,
+              20.9928,
               -70.3333,
-              9.4324
+              28.5676
             ],
             "exit_point": [
-              -20.915,
+              20.915,
               -70.3333,
-              9.5564
+              28.4436
             ]
           }
         ]
@@ -2071,12 +1728,12 @@
             "point": [
               32.75,
               0.8087,
-              53.2833
+              53.85
             ],
             "exit_point": [
               32.6428,
               0.8087,
-              53.2833
+              53.85
             ]
           },
           {
@@ -2085,39 +1742,11 @@
             "point": [
               32.75,
               -0.8087,
-              53.85
+              53.2833
             ],
             "exit_point": [
               32.6428,
               -0.8087,
-              53.85
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.474,
-            "point": [
-              32.75,
-              -1.1652,
-              53.85
-            ],
-            "exit_point": [
-              32.276,
-              -1.1652,
-              53.85
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.474,
-            "point": [
-              32.75,
-              1.1652,
-              53.2833
-            ],
-            "exit_point": [
-              32.276,
-              1.1652,
               53.2833
             ]
           },
@@ -2147,6 +1776,34 @@
               32.276,
               -1.1652,
               54.4167
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.474,
+            "point": [
+              32.75,
+              1.1652,
+              53.2833
+            ],
+            "exit_point": [
+              32.276,
+              1.1652,
+              53.2833
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.474,
+            "point": [
+              32.75,
+              -1.1652,
+              53.85
+            ],
+            "exit_point": [
+              32.276,
+              -1.1652,
+              53.85
             ]
           }
         ]
@@ -2269,13 +1926,13 @@
             "mesh_thickness_mm": 0.7491,
             "point": [
               -0.1977,
-              -60.4767,
-              136.6057
+              -60.1433,
+              143.3943
             ],
             "exit_point": [
               -0.1541,
-              -60.4767,
-              137.3545
+              -60.1433,
+              142.6455
             ]
           },
           {
@@ -2284,13 +1941,13 @@
             "mesh_thickness_mm": 0.7491,
             "point": [
               -0.1977,
-              -60.1433,
-              143.3943
+              -60.4767,
+              136.6057
             ],
             "exit_point": [
               -0.1541,
-              -60.1433,
-              142.6455
+              -60.4767,
+              137.3545
             ]
           },
           {
@@ -2373,6 +2030,21 @@
             "thickness_mm": 0.75,
             "mesh_thickness_mm": 0.7491,
             "point": [
+              -3.0126,
+              -60.1433,
+              141.5762
+            ],
+            "exit_point": [
+              -2.348,
+              -60.1433,
+              141.2285
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.75,
+            "mesh_thickness_mm": 0.7491,
+            "point": [
               -1.2946,
               -60.1433,
               136.8561
@@ -2381,21 +2053,6 @@
               -1.0091,
               -60.1433,
               137.5496
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.75,
-            "mesh_thickness_mm": 0.7491,
-            "point": [
-              -1.8919,
-              -60.1433,
-              142.825
-            ],
-            "exit_point": [
-              -1.4746,
-              -60.1433,
-              142.2018
             ]
           }
         ]
@@ -2420,7 +2077,7 @@
           "percentiles_mm": {
             "p1": 0.1158,
             "p5": 1.0,
-            "p50": 5.7008
+            "p50": 5.6992
           },
           "triangles": 3484,
           "engine": "trimesh+rtree",
@@ -2701,8 +2358,8 @@
     },
     {
       "id": "wall:stand_box",
-      "status": "pass",
-      "message": "thinnest sampled 2.000 mm >= 0.8 mm",
+      "status": "fail",
+      "message": "thinnest 0.700 mm < 0.8 mm (sampled; see witnesses)",
       "parts": [
         "stand_box"
       ],
@@ -2710,84 +2367,35 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 6432,
+          "rays": 6404,
           "misses": 0,
-          "min_mm": 2.0,
-          "thin_samples": 0,
-          "thin_area_mm2": 0.0,
+          "min_mm": 0.7,
+          "thin_samples": 122,
+          "thin_area_mm2": 25.091,
           "percentiles_mm": {
-            "p1": 2.0,
+            "p1": 0.7,
             "p5": 3.7952,
             "p50": 7.9917
           },
-          "triangles": 6432,
+          "triangles": 6404,
           "engine": "trimesh+rtree",
           "watertight": true,
-          "remeasured": 0,
+          "remeasured": 122,
           "dismissed_as_chord_error": 0,
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 8368,
+          "rays": 8309,
           "misses": 0,
-          "min_mm": 2.0,
-          "thin_samples": 0,
-          "thin_area_mm2": 0.0,
+          "min_mm": 0.7,
+          "thin_samples": 18,
+          "thin_area_mm2": 25.133,
           "percentiles_mm": {
             "p1": 2.0,
             "p5": 3.0,
             "p50": 6.0
           },
-          "faces": 97,
-          "grid": [
-            3,
-            16
-          ],
-          "spacing_mm": 2.0
-        },
-        "witnesses": []
-      }
-    },
-    {
-      "id": "wall:tilt_yoke",
-      "status": "fail",
-      "message": "thinnest 0.155 mm < 0.8 mm (sampled; see witnesses)",
-      "parts": [
-        "tilt_yoke"
-      ],
-      "evidence": {
-        "wall_mm": 0.8,
-        "tol_mm": 0.01,
-        "mesh-ray": {
-          "rays": 7530,
-          "misses": 0,
-          "min_mm": 0.3097,
-          "thin_samples": 3,
-          "thin_area_mm2": 7.065,
-          "percentiles_mm": {
-            "p1": 1.7978,
-            "p5": 2.0,
-            "p50": 9.0729
-          },
-          "triangles": 7530,
-          "engine": "trimesh+rtree",
-          "watertight": true,
-          "remeasured": 3,
-          "dismissed_as_chord_error": 0,
-          "not_remeasured": 0
-        },
-        "brep-ray": {
-          "rays": 5924,
-          "misses": 0,
-          "min_mm": 0.1548,
-          "thin_samples": 12,
-          "thin_area_mm2": 16.519,
-          "percentiles_mm": {
-            "p1": 1.8,
-            "p5": 3.0,
-            "p50": 8.0
-          },
-          "faces": 117,
+          "faces": 93,
           "grid": [
             3,
             16
@@ -2796,146 +2404,353 @@
         },
         "witnesses": [
           {
-            "method": "brep-ray",
-            "thickness_mm": 0.1548,
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
             "point": [
-              -19.8763,
-              -58.31,
-              113.6232
+              -54.2197,
+              16.499,
+              -0.7
             ],
             "exit_point": [
-              -20.0,
-              -58.31,
-              113.7164
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1548,
-            "point": [
-              -19.8763,
-              -59.31,
-              113.6232
-            ],
-            "exit_point": [
-              -20.0,
-              -59.31,
-              113.7164
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1548,
-            "point": [
-              -19.8763,
-              -60.31,
-              113.6232
-            ],
-            "exit_point": [
-              -20.0,
-              -60.31,
-              113.7164
+              -54.2197,
+              16.499,
+              0.0
             ]
           },
           {
             "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.3097,
-            "mesh_thickness_mm": 0.3097,
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
             "point": [
-              -19.7527,
-              -59.81,
-              113.7873
+              -53.7379,
+              15.884,
+              -0.7
             ],
             "exit_point": [
-              -20.0,
-              -59.81,
-              113.9736
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.41,
-            "point": [
-              -0.0,
-              69.4009,
-              153.0
-            ],
-            "exit_point": [
-              -0.0,
-              69.4009,
-              153.41
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.5175,
-            "point": [
-              -8.0354,
-              68.1433,
-              129.7808
-            ],
-            "exit_point": [
-              -8.3553,
-              68.1433,
-              129.374
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.5175,
-            "point": [
-              8.0354,
-              68.1433,
-              129.7808
-            ],
-            "exit_point": [
-              8.3553,
-              68.1433,
-              129.374
+              -53.7379,
+              15.884,
+              0.0
             ]
           },
           {
             "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.5189,
-            "mesh_thickness_mm": 0.5484,
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
             "point": [
-              -19.5767,
-              -59.81,
-              126.1165
+              -55.2232,
+              16.9518,
+              -0.7
             ],
             "exit_point": [
-              -20.0,
-              -59.81,
-              125.8163
+              -55.2232,
+              16.9518,
+              0.0
             ]
           },
           {
             "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.6193,
-            "mesh_thickness_mm": 0.6193,
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
             "point": [
-              -19.5054,
-              -58.81,
-              114.1155
+              -53.5689,
+              14.9395,
+              -0.7
             ],
             "exit_point": [
-              -20.0,
-              -58.81,
-              114.4882
+              -53.5689,
+              14.9395,
+              0.0
             ]
           },
           {
-            "method": "brep-ray",
-            "thickness_mm": 0.7742,
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
             "point": [
-              -19.3817,
-              -58.31,
-              114.2796
+              -57.4317,
+              14.5081,
+              -0.7
             ],
             "exit_point": [
-              -20.0,
-              -58.31,
-              114.7455
+              -57.4317,
+              14.5081,
+              0.0
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
+            "point": [
+              -57.4711,
+              15.2971,
+              -0.7
+            ],
+            "exit_point": [
+              -57.4711,
+              15.2971,
+              0.0
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
+            "point": [
+              -55.1539,
+              13.0369,
+              -0.7
+            ],
+            "exit_point": [
+              -55.1539,
+              13.0369,
+              0.0
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
+            "point": [
+              -55.2265,
+              14.3938,
+              -0.7
+            ],
+            "exit_point": [
+              -55.2265,
+              14.3938,
+              0.0
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
+            "point": [
+              -54.2197,
+              -13.501,
+              -0.7
+            ],
+            "exit_point": [
+              -54.2197,
+              -13.501,
+              0.0
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
+            "point": [
+              -56.819,
+              13.5054,
+              -0.7
+            ],
+            "exit_point": [
+              -56.819,
+              13.5054,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wall:tilt_yoke",
+      "status": "fail",
+      "message": "thinnest 0.018 mm < 0.8 mm (sampled; see witnesses)",
+      "parts": [
+        "tilt_yoke"
+      ],
+      "evidence": {
+        "wall_mm": 0.8,
+        "tol_mm": 0.01,
+        "mesh-ray": {
+          "rays": 9388,
+          "misses": 0,
+          "min_mm": 0.0241,
+          "thin_samples": 93,
+          "thin_area_mm2": 7.832,
+          "percentiles_mm": {
+            "p1": 0.8275,
+            "p5": 2.0,
+            "p50": 10.5
+          },
+          "triangles": 9388,
+          "engine": "trimesh+rtree",
+          "watertight": true,
+          "remeasured": 93,
+          "dismissed_as_chord_error": 2,
+          "not_remeasured": 0
+        },
+        "brep-ray": {
+          "rays": 6031,
+          "misses": 0,
+          "min_mm": 0.1548,
+          "thin_samples": 14,
+          "thin_area_mm2": 16.663,
+          "percentiles_mm": {
+            "p1": 1.8,
+            "p5": 3.0,
+            "p50": 8.0
+          },
+          "faces": 134,
+          "grid": [
+            3,
+            16
+          ],
+          "spacing_mm": 2.0
+        },
+        "witnesses": [
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0175,
+            "mesh_thickness_mm": 0.0241,
+            "point": [
+              20.0,
+              -52.2954,
+              79.8917
+            ],
+            "exit_point": [
+              19.9825,
+              -52.2954,
+              79.8917
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0175,
+            "mesh_thickness_mm": 0.0241,
+            "point": [
+              20.0,
+              -34.3246,
+              79.8917
+            ],
+            "exit_point": [
+              19.9825,
+              -34.3246,
+              79.8917
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0407,
+            "mesh_thickness_mm": 0.0477,
+            "point": [
+              20.0,
+              -52.126,
+              78.7015
+            ],
+            "exit_point": [
+              19.9593,
+              -52.126,
+              78.7015
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0407,
+            "mesh_thickness_mm": 0.0477,
+            "point": [
+              20.0,
+              -34.494,
+              78.7015
+            ],
+            "exit_point": [
+              19.9593,
+              -34.494,
+              78.7015
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0424,
+            "mesh_thickness_mm": 0.0469,
+            "point": [
+              20.0,
+              -51.7581,
+              77.618
+            ],
+            "exit_point": [
+              19.9576,
+              -51.7581,
+              77.618
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0424,
+            "mesh_thickness_mm": 0.0469,
+            "point": [
+              20.0,
+              -34.8619,
+              77.618
+            ],
+            "exit_point": [
+              19.9576,
+              -34.8619,
+              77.618
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.052,
+            "mesh_thickness_mm": 0.0516,
+            "point": [
+              19.9851,
+              -34.903,
+              77.4437
+            ],
+            "exit_point": [
+              20.0,
+              -34.8545,
+              77.4322
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.052,
+            "mesh_thickness_mm": 0.0516,
+            "point": [
+              19.9851,
+              -51.717,
+              77.4437
+            ],
+            "exit_point": [
+              20.0,
+              -51.7655,
+              77.4322
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0625,
+            "mesh_thickness_mm": 0.0705,
+            "point": [
+              19.9967,
+              -34.3256,
+              79.8831
+            ],
+            "exit_point": [
+              20.0,
+              -34.2632,
+              79.8815
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0626,
+            "mesh_thickness_mm": 0.0706,
+            "point": [
+              19.9967,
+              -52.2944,
+              79.8831
+            ],
+            "exit_point": [
+              20.0,
+              -52.3569,
+              79.8815
             ]
           }
         ]
@@ -2954,32 +2769,32 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 19756,
+          "rays": 19722,
           "misses": 0,
           "min_mm": 0.0171,
-          "thin_samples": 310,
-          "thin_area_mm2": 137.659,
+          "thin_samples": 314,
+          "thin_area_mm2": 138.596,
           "percentiles_mm": {
             "p1": 0.5134,
             "p5": 1.4981,
             "p50": 3.5
           },
-          "triangles": 19756,
+          "triangles": 19722,
           "engine": "trimesh+rtree",
           "watertight": true,
-          "remeasured": 310,
+          "remeasured": 314,
           "dismissed_as_chord_error": 3,
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 9915,
+          "rays": 10236,
           "misses": 0,
           "min_mm": 0.0017,
           "thin_samples": 62,
-          "thin_area_mm2": 265.42,
+          "thin_area_mm2": 265.364,
           "percentiles_mm": {
             "p1": 0.85,
-            "p5": 1.6801,
+            "p5": 1.8012,
             "p50": 3.5
           },
           "faces": 283,
@@ -3142,201 +2957,9 @@
       }
     },
     {
-      "id": "wall:compute_shell",
-      "status": "fail",
-      "message": "thinnest 0.100 mm < 0.8 mm (sampled; see witnesses)",
-      "parts": [
-        "compute_shell"
-      ],
-      "evidence": {
-        "wall_mm": 0.8,
-        "tol_mm": 0.01,
-        "mesh-ray": {
-          "rays": 5988,
-          "misses": 0,
-          "min_mm": 0.1008,
-          "thin_samples": 59,
-          "thin_area_mm2": 35.428,
-          "percentiles_mm": {
-            "p1": 0.8471,
-            "p5": 2.4845,
-            "p50": 5.0
-          },
-          "triangles": 5988,
-          "engine": "trimesh+rtree",
-          "watertight": true,
-          "remeasured": 59,
-          "dismissed_as_chord_error": 0,
-          "not_remeasured": 0
-        },
-        "brep-ray": {
-          "rays": 7800,
-          "misses": 0,
-          "min_mm": 0.1,
-          "thin_samples": 105,
-          "thin_area_mm2": 353.411,
-          "percentiles_mm": {
-            "p1": 0.6142,
-            "p5": 2.5,
-            "p50": 4.0
-          },
-          "faces": 162,
-          "grid": [
-            3,
-            16
-          ],
-          "spacing_mm": 2.0
-        },
-        "witnesses": [
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.1,
-            "mesh_thickness_mm": 0.1008,
-            "point": [
-              -69.1411,
-              16.1,
-              -46.0085
-            ],
-            "exit_point": [
-              -69.1411,
-              16.0,
-              -46.0091
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -69.6807,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -69.6807,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -68.508,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -68.508,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -70.8534,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -70.8534,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -66.1626,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -66.1626,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -67.3353,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -67.3353,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -72.0261,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -72.0261,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -73.1988,
-              16.0,
-              -46.0
-            ],
-            "exit_point": [
-              -73.1988,
-              16.1,
-              -46.0
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1,
-            "point": [
-              -65.9525,
-              16.1,
-              -46.0
-            ],
-            "exit_point": [
-              -65.9525,
-              16.0,
-              -46.0
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.1003,
-            "mesh_thickness_mm": 0.1011,
-            "point": [
-              -72.7306,
-              16.1003,
-              -45.9725
-            ],
-            "exit_point": [
-              -72.7306,
-              16.0,
-              -45.9705
-            ]
-          }
-        ]
-      }
-    },
-    {
       "id": "wall:cradle",
       "status": "fail",
-      "message": "thinnest 0.200 mm < 0.8 mm (sampled; see witnesses)",
+      "message": "thinnest 0.003 mm < 0.8 mm (sampled; see witnesses)",
       "parts": [
         "cradle"
       ],
@@ -3344,35 +2967,35 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 3436,
+          "rays": 3424,
           "misses": 0,
-          "min_mm": 0.205,
-          "thin_samples": 19,
-          "thin_area_mm2": 8.145,
+          "min_mm": 0.008,
+          "thin_samples": 38,
+          "thin_area_mm2": 19.67,
           "percentiles_mm": {
-            "p1": 2.2574,
-            "p5": 3.0374,
+            "p1": 0.756,
+            "p5": 3.0035,
             "p50": 8.3
           },
-          "triangles": 3436,
+          "triangles": 3424,
           "engine": "trimesh+rtree",
           "watertight": true,
-          "remeasured": 19,
+          "remeasured": 38,
           "dismissed_as_chord_error": 0,
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 3135,
+          "rays": 3039,
           "misses": 0,
-          "min_mm": 0.2704,
-          "thin_samples": 3,
-          "thin_area_mm2": 16.733,
+          "min_mm": 0.2386,
+          "thin_samples": 10,
+          "thin_area_mm2": 39.494,
           "percentiles_mm": {
-            "p1": 2.7316,
-            "p5": 3.7516,
+            "p1": 2.4816,
+            "p5": 3.3056,
             "p50": 10.0
           },
-          "faces": 61,
+          "faces": 58,
           "grid": [
             3,
             16
@@ -3382,15 +3005,75 @@
         "witnesses": [
           {
             "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0027,
+            "mesh_thickness_mm": 0.008,
+            "point": [
+              47.9973,
+              -43.4735,
+              101.9
+            ],
+            "exit_point": [
+              48.0,
+              -43.4736,
+              101.9
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0107,
+            "mesh_thickness_mm": 0.0161,
+            "point": [
+              47.9893,
+              -43.6371,
+              100.9
+            ],
+            "exit_point": [
+              48.0,
+              -43.6378,
+              100.9
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0677,
+            "mesh_thickness_mm": 0.0729,
+            "point": [
+              47.9332,
+              -44.1245,
+              100.9
+            ],
+            "exit_point": [
+              48.0,
+              -44.1356,
+              100.9
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.1341,
+            "mesh_thickness_mm": 0.14,
+            "point": [
+              47.8694,
+              -44.4453,
+              101.9
+            ],
+            "exit_point": [
+              48.0,
+              -44.4758,
+              101.9
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
             "thickness_mm": 0.2002,
             "mesh_thickness_mm": 0.205,
             "point": [
-              -27.9643,
+              43.0357,
               -39.0101,
               108.5667
             ],
             "exit_point": [
-              -27.9627,
+              43.0373,
               -38.81,
               108.5667
             ]
@@ -3400,12 +3083,12 @@
             "thickness_mm": 0.2039,
             "mesh_thickness_mm": 0.2085,
             "point": [
-              -27.8213,
+              43.1787,
               -39.0137,
               109.2333
             ],
             "exit_point": [
-              -27.8128,
+              43.1872,
               -38.81,
               109.2333
             ]
@@ -3415,14 +3098,14 @@
             "thickness_mm": 0.2076,
             "mesh_thickness_mm": 0.2126,
             "point": [
-              -28.25,
+              42.75,
               -39.0173,
-              108.5667
+              109.2333
             ],
             "exit_point": [
-              -28.262,
+              42.738,
               -38.81,
-              108.5667
+              109.2333
             ]
           },
           {
@@ -3430,102 +3113,42 @@
             "thickness_mm": 0.2189,
             "mesh_thickness_mm": 0.2233,
             "point": [
-              -28.3926,
+              42.6074,
               -39.028,
-              109.2333
+              108.5667
             ],
             "exit_point": [
-              -28.4126,
+              42.5874,
               -38.81,
-              109.2333
+              108.5667
             ]
           },
           {
             "method": "brep-ray",
-            "thickness_mm": 0.2704,
+            "thickness_mm": 0.2386,
             "point": [
-              -27.225,
+              43.575,
               -38.81,
-              109.5875
+              108.9625
             ],
             "exit_point": [
-              -27.225,
-              -39.0804,
-              109.5875
+              43.575,
+              -39.0486,
+              108.9625
             ]
           },
           {
             "method": "brep-ray",
-            "thickness_mm": 0.2704,
+            "thickness_mm": 0.2386,
             "point": [
-              -27.225,
+              43.575,
               -38.81,
-              108.9625
+              109.5875
             ],
             "exit_point": [
-              -27.225,
-              -39.0804,
-              108.9625
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.334,
-            "mesh_thickness_mm": 0.3374,
-            "point": [
-              -26.9736,
-              -39.1343,
-              109.2333
-            ],
-            "exit_point": [
-              -26.8938,
-              -38.81,
-              109.2333
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.3536,
-            "mesh_thickness_mm": 0.36,
-            "point": [
-              -29.0956,
-              -39.1519,
-              109.2333
-            ],
-            "exit_point": [
-              -29.1857,
-              -38.81,
-              109.2333
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.3974,
-            "mesh_thickness_mm": 0.4002,
-            "point": [
-              -29.2333,
-              -39.1907,
-              108.5667
-            ],
-            "exit_point": [
-              -29.3473,
-              -38.81,
-              108.5667
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4215,
-            "mesh_thickness_mm": 0.4285,
-            "point": [
-              -26.6985,
-              -39.2117,
-              108.5667
-            ],
-            "exit_point": [
-              -26.5709,
-              -38.81,
-              108.5667
+              43.575,
+              -39.0486,
+              109.5875
             ]
           }
         ]
@@ -3596,62 +3219,6 @@
             "method": "brep-ray",
             "thickness_mm": 0.6356,
             "point": [
-              -38.0604,
-              1.9771,
-              164.3438
-            ],
-            "exit_point": [
-              -38.3739,
-              1.9147,
-              163.7944
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.6356,
-            "point": [
-              -46.0229,
-              -9.9396,
-              164.3438
-            ],
-            "exit_point": [
-              -46.0853,
-              -9.6261,
-              163.7944
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.6356,
-            "point": [
-              -46.0229,
-              9.9396,
-              164.3438
-            ],
-            "exit_point": [
-              -46.0853,
-              9.6261,
-              163.7944
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.6356,
-            "point": [
-              -38.0604,
-              -1.9771,
-              164.3438
-            ],
-            "exit_point": [
-              -38.3739,
-              -1.9147,
-              163.7944
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.6356,
-            "point": [
               -57.9396,
               1.9771,
               164.3438
@@ -3666,12 +3233,12 @@
             "method": "brep-ray",
             "thickness_mm": 0.6356,
             "point": [
-              -49.9771,
+              -46.0229,
               -9.9396,
               164.3438
             ],
             "exit_point": [
-              -49.9147,
+              -46.0853,
               -9.6261,
               163.7944
             ]
@@ -3687,6 +3254,62 @@
             "exit_point": [
               -49.9147,
               9.6261,
+              163.7944
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.6356,
+            "point": [
+              -46.0229,
+              9.9396,
+              164.3438
+            ],
+            "exit_point": [
+              -46.0853,
+              9.6261,
+              163.7944
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.6356,
+            "point": [
+              -49.9771,
+              -9.9396,
+              164.3438
+            ],
+            "exit_point": [
+              -49.9147,
+              -9.6261,
+              163.7944
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.6356,
+            "point": [
+              -38.0604,
+              1.9771,
+              164.3438
+            ],
+            "exit_point": [
+              -38.3739,
+              1.9147,
+              163.7944
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.6356,
+            "point": [
+              -38.0604,
+              -1.9771,
+              164.3438
+            ],
+            "exit_point": [
+              -38.3739,
+              -1.9147,
               163.7944
             ]
           },
@@ -3734,17 +3357,17 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 2502,
+          "rays": 2626,
           "misses": 0,
           "min_mm": 0.731,
           "thin_samples": 2,
           "thin_area_mm2": 19.959,
           "percentiles_mm": {
-            "p1": 1.5703,
-            "p5": 1.5913,
+            "p1": 1.5721,
+            "p5": 1.5904,
             "p50": 3.0
           },
-          "triangles": 2502,
+          "triangles": 2626,
           "engine": "trimesh+rtree",
           "watertight": true,
           "remeasured": 2,
@@ -3752,17 +3375,17 @@
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 1179,
+          "rays": 1322,
           "misses": 0,
           "min_mm": 0.6167,
           "thin_samples": 2,
           "thin_area_mm2": 70.46,
           "percentiles_mm": {
-            "p1": 1.0147,
+            "p1": 1.049,
             "p5": 1.6,
             "p50": 3.0
           },
-          "faces": 50,
+          "faces": 68,
           "grid": [
             3,
             16
@@ -3775,12 +3398,12 @@
             "thickness_mm": 0.6167,
             "point": [
               -26.3863,
-              -9.5062,
+              9.5063,
               160.0
             ],
             "exit_point": [
               -26.3863,
-              -9.5062,
+              9.5063,
               160.6167
             ]
           },
@@ -3789,12 +3412,12 @@
             "thickness_mm": 0.6167,
             "point": [
               -26.3863,
-              9.5063,
+              -9.5062,
               160.0
             ],
             "exit_point": [
               -26.3863,
-              9.5063,
+              -9.5062,
               160.6167
             ]
           },
@@ -3804,12 +3427,12 @@
             "mesh_thickness_mm": 0.731,
             "point": [
               -21.3904,
-              11.6054,
+              -11.6054,
               160.0
             ],
             "exit_point": [
               -21.3904,
-              11.6054,
+              -11.6054,
               160.731
             ]
           },
@@ -3819,12 +3442,12 @@
             "mesh_thickness_mm": 0.731,
             "point": [
               -21.3904,
-              -11.6054,
+              11.6054,
               160.0
             ],
             "exit_point": [
               -21.3904,
-              -11.6054,
+              11.6054,
               160.731
             ]
           }
@@ -3842,7 +3465,7 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 1802,
+          "rays": 2654,
           "misses": 0,
           "min_mm": 0.7378,
           "thin_samples": 2,
@@ -3850,9 +3473,9 @@
           "percentiles_mm": {
             "p1": 1.0,
             "p5": 1.0,
-            "p50": 2.5822
+            "p50": 3.0
           },
-          "triangles": 1802,
+          "triangles": 2654,
           "engine": "trimesh+rtree",
           "watertight": true,
           "remeasured": 2,
@@ -3860,7 +3483,7 @@
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 2022,
+          "rays": 3887,
           "misses": 0,
           "min_mm": 1.0,
           "thin_samples": 0,
@@ -3870,7 +3493,7 @@
             "p5": 1.0,
             "p50": 2.0
           },
-          "faces": 84,
+          "faces": 144,
           "grid": [
             3,
             16
@@ -3912,206 +3535,6 @@
       }
     },
     {
-      "id": "wall:laser_mount",
-      "status": "fail",
-      "message": "thinnest 0.400 mm < 0.8 mm (sampled; see witnesses)",
-      "parts": [
-        "laser_mount"
-      ],
-      "evidence": {
-        "wall_mm": 0.8,
-        "tol_mm": 0.01,
-        "mesh-ray": {
-          "rays": 3116,
-          "misses": 0,
-          "min_mm": 0.4037,
-          "thin_samples": 38,
-          "thin_area_mm2": 277.672,
-          "percentiles_mm": {
-            "p1": 0.6496,
-            "p5": 1.8986,
-            "p50": 4.8194
-          },
-          "triangles": 3116,
-          "engine": "trimesh+rtree",
-          "watertight": true,
-          "remeasured": 38,
-          "dismissed_as_chord_error": 0,
-          "not_remeasured": 0
-        },
-        "brep-ray": {
-          "rays": 1072,
-          "misses": 0,
-          "min_mm": 0.4637,
-          "thin_samples": 40,
-          "thin_area_mm2": 149.07,
-          "percentiles_mm": {
-            "p1": 0.49,
-            "p5": 1.3767,
-            "p50": 3.5
-          },
-          "faces": 22,
-          "grid": [
-            3,
-            16
-          ],
-          "spacing_mm": 2.0
-        },
-        "witnesses": [
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4001,
-            "mesh_thickness_mm": 0.4037,
-            "point": [
-              60.0257,
-              -12.0999,
-              156.9
-            ],
-            "exit_point": [
-              60.029,
-              -12.5,
-              156.9
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4001,
-            "mesh_thickness_mm": 0.4037,
-            "point": [
-              60.0257,
-              12.0999,
-              156.9
-            ],
-            "exit_point": [
-              60.029,
-              12.5,
-              156.9
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.403,
-            "mesh_thickness_mm": 0.4062,
-            "point": [
-              60.1288,
-              -12.0973,
-              160.2
-            ],
-            "exit_point": [
-              60.1456,
-              -12.5,
-              160.2
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.403,
-            "mesh_thickness_mm": 0.4062,
-            "point": [
-              60.1288,
-              12.0973,
-              160.2
-            ],
-            "exit_point": [
-              60.1456,
-              12.5,
-              160.2
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4059,
-            "mesh_thickness_mm": 0.4098,
-            "point": [
-              59.8198,
-              -12.0948,
-              160.2
-            ],
-            "exit_point": [
-              59.7962,
-              -12.5,
-              160.2
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4059,
-            "mesh_thickness_mm": 0.4098,
-            "point": [
-              59.8198,
-              12.0948,
-              160.2
-            ],
-            "exit_point": [
-              59.7962,
-              12.5,
-              160.2
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4147,
-            "mesh_thickness_mm": 0.4175,
-            "point": [
-              59.7169,
-              12.0871,
-              156.9
-            ],
-            "exit_point": [
-              59.6791,
-              12.5,
-              156.9
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.4147,
-            "mesh_thickness_mm": 0.4175,
-            "point": [
-              59.7169,
-              -12.0871,
-              156.9
-            ],
-            "exit_point": [
-              59.6791,
-              -12.5,
-              156.9
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.418,
-            "mesh_thickness_mm": 0.4214,
-            "point": [
-              60.3333,
-              12.5,
-              158.2
-            ],
-            "exit_point": [
-              60.3333,
-              12.082,
-              158.2
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.418,
-            "mesh_thickness_mm": 0.4214,
-            "point": [
-              60.3333,
-              -12.5,
-              158.2
-            ],
-            "exit_point": [
-              60.3333,
-              -12.082,
-              158.2
-            ]
-          }
-        ]
-      }
-    },
-    {
       "id": "wall:pan_base",
       "status": "fail",
       "message": "thinnest 0.071 mm < 0.8 mm (sampled; see witnesses)",
@@ -4122,25 +3545,25 @@
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 15236,
+          "rays": 14314,
           "misses": 0,
           "min_mm": 0.0066,
-          "thin_samples": 381,
-          "thin_area_mm2": 205.362,
+          "thin_samples": 392,
+          "thin_area_mm2": 215.074,
           "percentiles_mm": {
             "p1": 0.5,
             "p5": 1.0,
             "p50": 5.0
           },
-          "triangles": 15236,
+          "triangles": 14314,
           "engine": "trimesh+rtree",
           "watertight": true,
-          "remeasured": 381,
-          "dismissed_as_chord_error": 19,
+          "remeasured": 392,
+          "dismissed_as_chord_error": 30,
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 10973,
+          "rays": 11093,
           "misses": 0,
           "min_mm": 0.1,
           "thin_samples": 91,
@@ -4148,9 +3571,9 @@
           "percentiles_mm": {
             "p1": 1.0,
             "p5": 1.4,
-            "p50": 5.0
+            "p50": 6.0
           },
-          "faces": 399,
+          "faces": 411,
           "grid": [
             3,
             16
@@ -4209,12 +3632,12 @@
             "point": [
               -42.4,
               7.1,
-              15.7667
+              13.3
             ],
             "exit_point": [
               -42.4,
               7.0,
-              15.7667
+              13.3
             ]
           },
           {
@@ -4223,12 +3646,12 @@
             "point": [
               -42.4,
               7.1,
-              13.3
+              15.7667
             ],
             "exit_point": [
               -42.4,
               7.0,
-              13.3
+              15.7667
             ]
           },
           {
@@ -4293,14 +3716,14 @@
             "thickness_mm": 0.1464,
             "mesh_thickness_mm": 0.1536,
             "point": [
-              -20.9928,
+              20.9928,
               -70.3333,
-              9.4324
+              28.5676
             ],
             "exit_point": [
-              -20.915,
+              20.915,
               -70.3333,
-              9.5564
+              28.4436
             ]
           }
         ]
@@ -4417,12 +3840,12 @@
             "point": [
               32.75,
               0.8087,
-              53.2833
+              53.85
             ],
             "exit_point": [
               32.6428,
               0.8087,
-              53.2833
+              53.85
             ]
           },
           {
@@ -4431,39 +3854,11 @@
             "point": [
               32.75,
               -0.8087,
-              53.85
+              53.2833
             ],
             "exit_point": [
               32.6428,
               -0.8087,
-              53.85
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.474,
-            "point": [
-              32.75,
-              -1.1652,
-              53.85
-            ],
-            "exit_point": [
-              32.276,
-              -1.1652,
-              53.85
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.474,
-            "point": [
-              32.75,
-              1.1652,
-              53.2833
-            ],
-            "exit_point": [
-              32.276,
-              1.1652,
               53.2833
             ]
           },
@@ -4493,6 +3888,34 @@
               32.276,
               -1.1652,
               54.4167
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.474,
+            "point": [
+              32.75,
+              1.1652,
+              53.2833
+            ],
+            "exit_point": [
+              32.276,
+              1.1652,
+              53.2833
+            ]
+          },
+          {
+            "method": "brep-ray",
+            "thickness_mm": 0.474,
+            "point": [
+              32.75,
+              -1.1652,
+              53.85
+            ],
+            "exit_point": [
+              32.276,
+              -1.1652,
+              53.85
             ]
           }
         ]
@@ -4566,13 +3989,13 @@
             "mesh_thickness_mm": 0.7491,
             "point": [
               -0.1977,
-              -60.4767,
-              136.6057
+              -60.1433,
+              143.3943
             ],
             "exit_point": [
               -0.1541,
-              -60.4767,
-              137.3545
+              -60.1433,
+              142.6455
             ]
           },
           {
@@ -4581,13 +4004,13 @@
             "mesh_thickness_mm": 0.7491,
             "point": [
               -0.1977,
-              -60.1433,
-              143.3943
+              -60.4767,
+              136.6057
             ],
             "exit_point": [
               -0.1541,
-              -60.1433,
-              142.6455
+              -60.4767,
+              137.3545
             ]
           },
           {
@@ -4670,6 +4093,21 @@
             "thickness_mm": 0.75,
             "mesh_thickness_mm": 0.7491,
             "point": [
+              -3.0126,
+              -60.1433,
+              141.5762
+            ],
+            "exit_point": [
+              -2.348,
+              -60.1433,
+              141.2285
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.75,
+            "mesh_thickness_mm": 0.7491,
+            "point": [
               -1.2946,
               -60.1433,
               136.8561
@@ -4678,21 +4116,6 @@
               -1.0091,
               -60.1433,
               137.5496
-            ]
-          },
-          {
-            "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.75,
-            "mesh_thickness_mm": 0.7491,
-            "point": [
-              -1.8919,
-              -60.1433,
-              142.825
-            ],
-            "exit_point": [
-              -1.4746,
-              -60.1433,
-              142.2018
             ]
           }
         ]
@@ -4717,7 +4140,7 @@
           "percentiles_mm": {
             "p1": 0.1158,
             "p5": 1.0,
-            "p50": 5.7008
+            "p50": 5.6992
           },
           "triangles": 3484,
           "engine": "trimesh+rtree",
@@ -4899,45 +4322,45 @@
       }
     },
     {
-      "id": "wall:tilt_yoke",
+      "id": "wall:stand_box",
       "status": "fail",
-      "message": "thinnest 0.155 mm < 0.8 mm (sampled; see witnesses)",
+      "message": "thinnest 0.700 mm < 0.8 mm (sampled; see witnesses)",
       "parts": [
-        "tilt_yoke"
+        "stand_box"
       ],
       "evidence": {
         "wall_mm": 0.8,
         "tol_mm": 0.01,
         "mesh-ray": {
-          "rays": 7530,
+          "rays": 6404,
           "misses": 0,
-          "min_mm": 0.3097,
-          "thin_samples": 3,
-          "thin_area_mm2": 7.065,
+          "min_mm": 0.7,
+          "thin_samples": 122,
+          "thin_area_mm2": 25.091,
           "percentiles_mm": {
-            "p1": 1.7978,
-            "p5": 2.0,
-            "p50": 9.0729
+            "p1": 0.7,
+            "p5": 3.7952,
+            "p50": 7.9917
           },
-          "triangles": 7530,
+          "triangles": 6404,
           "engine": "trimesh+rtree",
           "watertight": true,
-          "remeasured": 3,
+          "remeasured": 122,
           "dismissed_as_chord_error": 0,
           "not_remeasured": 0
         },
         "brep-ray": {
-          "rays": 5924,
+          "rays": 8309,
           "misses": 0,
-          "min_mm": 0.1548,
-          "thin_samples": 12,
-          "thin_area_mm2": 16.519,
+          "min_mm": 0.7,
+          "thin_samples": 18,
+          "thin_area_mm2": 25.133,
           "percentiles_mm": {
-            "p1": 1.8,
+            "p1": 2.0,
             "p5": 3.0,
-            "p50": 8.0
+            "p50": 6.0
           },
-          "faces": 117,
+          "faces": 93,
           "grid": [
             3,
             16
@@ -4946,146 +4369,353 @@
         },
         "witnesses": [
           {
-            "method": "brep-ray",
-            "thickness_mm": 0.1548,
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
             "point": [
-              -19.8763,
-              -58.31,
-              113.6232
+              -54.2197,
+              16.499,
+              -0.7
             ],
             "exit_point": [
-              -20.0,
-              -58.31,
-              113.7164
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1548,
-            "point": [
-              -19.8763,
-              -59.31,
-              113.6232
-            ],
-            "exit_point": [
-              -20.0,
-              -59.31,
-              113.7164
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.1548,
-            "point": [
-              -19.8763,
-              -60.31,
-              113.6232
-            ],
-            "exit_point": [
-              -20.0,
-              -60.31,
-              113.7164
+              -54.2197,
+              16.499,
+              0.0
             ]
           },
           {
             "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.3097,
-            "mesh_thickness_mm": 0.3097,
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
             "point": [
-              -19.7527,
-              -59.81,
-              113.7873
+              -53.7379,
+              15.884,
+              -0.7
             ],
             "exit_point": [
-              -20.0,
-              -59.81,
-              113.9736
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.41,
-            "point": [
-              -0.0,
-              69.4009,
-              153.0
-            ],
-            "exit_point": [
-              -0.0,
-              69.4009,
-              153.41
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.5175,
-            "point": [
-              -8.0354,
-              68.1433,
-              129.7808
-            ],
-            "exit_point": [
-              -8.3553,
-              68.1433,
-              129.374
-            ]
-          },
-          {
-            "method": "brep-ray",
-            "thickness_mm": 0.5175,
-            "point": [
-              8.0354,
-              68.1433,
-              129.7808
-            ],
-            "exit_point": [
-              8.3553,
-              68.1433,
-              129.374
+              -53.7379,
+              15.884,
+              0.0
             ]
           },
           {
             "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.5189,
-            "mesh_thickness_mm": 0.5484,
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
             "point": [
-              -19.5767,
-              -59.81,
-              126.1165
+              -55.2232,
+              16.9518,
+              -0.7
             ],
             "exit_point": [
-              -20.0,
-              -59.81,
-              125.8163
+              -55.2232,
+              16.9518,
+              0.0
             ]
           },
           {
             "method": "mesh-ray, B-rep confirmed",
-            "thickness_mm": 0.6193,
-            "mesh_thickness_mm": 0.6193,
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
             "point": [
-              -19.5054,
-              -58.81,
-              114.1155
+              -53.5689,
+              14.9395,
+              -0.7
             ],
             "exit_point": [
-              -20.0,
-              -58.81,
-              114.4882
+              -53.5689,
+              14.9395,
+              0.0
             ]
           },
           {
-            "method": "brep-ray",
-            "thickness_mm": 0.7742,
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
             "point": [
-              -19.3817,
-              -58.31,
-              114.2796
+              -57.4317,
+              14.5081,
+              -0.7
             ],
             "exit_point": [
-              -20.0,
-              -58.31,
-              114.7455
+              -57.4317,
+              14.5081,
+              0.0
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
+            "point": [
+              -57.4711,
+              15.2971,
+              -0.7
+            ],
+            "exit_point": [
+              -57.4711,
+              15.2971,
+              0.0
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
+            "point": [
+              -55.1539,
+              13.0369,
+              -0.7
+            ],
+            "exit_point": [
+              -55.1539,
+              13.0369,
+              0.0
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
+            "point": [
+              -55.2265,
+              14.3938,
+              -0.7
+            ],
+            "exit_point": [
+              -55.2265,
+              14.3938,
+              0.0
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
+            "point": [
+              -54.2197,
+              -13.501,
+              -0.7
+            ],
+            "exit_point": [
+              -54.2197,
+              -13.501,
+              0.0
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.7,
+            "mesh_thickness_mm": 0.7,
+            "point": [
+              -56.819,
+              13.5054,
+              -0.7
+            ],
+            "exit_point": [
+              -56.819,
+              13.5054,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wall:tilt_yoke",
+      "status": "fail",
+      "message": "thinnest 0.018 mm < 0.8 mm (sampled; see witnesses)",
+      "parts": [
+        "tilt_yoke"
+      ],
+      "evidence": {
+        "wall_mm": 0.8,
+        "tol_mm": 0.01,
+        "mesh-ray": {
+          "rays": 9388,
+          "misses": 0,
+          "min_mm": 0.0241,
+          "thin_samples": 93,
+          "thin_area_mm2": 7.832,
+          "percentiles_mm": {
+            "p1": 0.8275,
+            "p5": 2.0,
+            "p50": 10.5
+          },
+          "triangles": 9388,
+          "engine": "trimesh+rtree",
+          "watertight": true,
+          "remeasured": 93,
+          "dismissed_as_chord_error": 2,
+          "not_remeasured": 0
+        },
+        "brep-ray": {
+          "rays": 6031,
+          "misses": 0,
+          "min_mm": 0.1548,
+          "thin_samples": 14,
+          "thin_area_mm2": 16.663,
+          "percentiles_mm": {
+            "p1": 1.8,
+            "p5": 3.0,
+            "p50": 8.0
+          },
+          "faces": 134,
+          "grid": [
+            3,
+            16
+          ],
+          "spacing_mm": 2.0
+        },
+        "witnesses": [
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0175,
+            "mesh_thickness_mm": 0.0241,
+            "point": [
+              20.0,
+              -52.2954,
+              79.8917
+            ],
+            "exit_point": [
+              19.9825,
+              -52.2954,
+              79.8917
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0175,
+            "mesh_thickness_mm": 0.0241,
+            "point": [
+              20.0,
+              -34.3246,
+              79.8917
+            ],
+            "exit_point": [
+              19.9825,
+              -34.3246,
+              79.8917
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0407,
+            "mesh_thickness_mm": 0.0477,
+            "point": [
+              20.0,
+              -52.126,
+              78.7015
+            ],
+            "exit_point": [
+              19.9593,
+              -52.126,
+              78.7015
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0407,
+            "mesh_thickness_mm": 0.0477,
+            "point": [
+              20.0,
+              -34.494,
+              78.7015
+            ],
+            "exit_point": [
+              19.9593,
+              -34.494,
+              78.7015
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0424,
+            "mesh_thickness_mm": 0.0469,
+            "point": [
+              20.0,
+              -51.7581,
+              77.618
+            ],
+            "exit_point": [
+              19.9576,
+              -51.7581,
+              77.618
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0424,
+            "mesh_thickness_mm": 0.0469,
+            "point": [
+              20.0,
+              -34.8619,
+              77.618
+            ],
+            "exit_point": [
+              19.9576,
+              -34.8619,
+              77.618
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.052,
+            "mesh_thickness_mm": 0.0516,
+            "point": [
+              19.9851,
+              -34.903,
+              77.4437
+            ],
+            "exit_point": [
+              20.0,
+              -34.8545,
+              77.4322
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.052,
+            "mesh_thickness_mm": 0.0516,
+            "point": [
+              19.9851,
+              -51.717,
+              77.4437
+            ],
+            "exit_point": [
+              20.0,
+              -51.7655,
+              77.4322
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0625,
+            "mesh_thickness_mm": 0.0705,
+            "point": [
+              19.9967,
+              -34.3256,
+              79.8831
+            ],
+            "exit_point": [
+              20.0,
+              -34.2632,
+              79.8815
+            ]
+          },
+          {
+            "method": "mesh-ray, B-rep confirmed",
+            "thickness_mm": 0.0626,
+            "mesh_thickness_mm": 0.0706,
+            "point": [
+              19.9967,
+              -52.2944,
+              79.8831
+            ],
+            "exit_point": [
+              20.0,
+              -52.3569,
+              79.8815
             ]
           }
         ]
@@ -5105,6 +4735,9 @@
       "barrel": {
         "wall_mm": 0.8
       },
+      "base_board_carrier": {
+        "wall_mm": 1.2
+      },
       "board_bay": {
         "wall_mm": 0.8
       },
@@ -5115,12 +4748,6 @@
         "wall_mm": 0.8
       },
       "cartridge_body": {
-        "wall_mm": 0.8
-      },
-      "compute_shell": {
-        "wall_mm": 0.8
-      },
-      "compute_tray": {
         "wall_mm": 0.8
       },
       "cradle": {
@@ -5198,8 +4825,8 @@
   "physical_fit_verified": false,
   "inputs": {
     "geometry": {
-      "file": "exports/dossier-geometry.json",
-      "digest": "edd7861908ab42802edb28b9c73ed1307458919926b28689727218328f7fe254",
+      "file": "hardware/exports/dossier-geometry.json",
+      "digest": "c6865c4b0d10ce193f8e30f776795601b57b76d767307d79f14011786a663b1f",
       "hashes": {
         "ball#0": "a65216ac687270ac3257d29316de2a648a924d4e4f5291d1cc63901574160ace",
         "ball#1": "03b799fd45df8370f59431ab5068e7b671858a68d009000f07a41f47b7f7923d",
@@ -5231,29 +4858,42 @@
         "ball#7": "a55c4782c355177437b8b067ac8bee84a6b951916da216ef1e15b52dbafd0943",
         "ball#8": "a996235308cccc98bded38b9d14263eec13402be1b913a8a455cf456c394f7ea",
         "ball#9": "fa11222c233c9168ab4a6734aa679d21af8c9d3e6cd5992140930e0ffa5eca3f",
-        "barrel": "ffdc798a409ecf39e33751b2934d98ed2fc711e89476fc7f36dfda50374cc940",
-        "base_board": "c6a7de0e8985518af4e8fe3170a99c622ba0dc8b818031aa4f61e271429feb2c",
-        "board_bay": "fac6f89b4e1affe822af20a1dfb5174bbd7460740bca930039ff2fccc19e3c47",
-        "board_bay_lid": "3f35f0e96a4a1e2874ef33bee1272c49d1e4fec22a3dc3a459cd47b2d4ef3f09",
-        "bumper_ring": "91e6d1c7230c669727e96f0542d43cab7bd264aaccc5f5d6fde45da3b5a42ebc",
+        "barrel": "60700cc5fa5b87d02453bd40ad563f5b3a916b3bed85ffa85a0f70ef1f0e2303",
+        "base_board": "d6e20d2d57010fb6e9044ce189acff4ccf77891b317842bc00c117f29b9875e8",
+        "base_board_carrier": "d9e502d23a00f5684870444070111c3c82a85459a244f7546d40cf007ef5864f",
+        "base_board_inserts#0": "e05bf768b5fdf03dcb3298afeffaf18f2ebcd5f713816f721df6f97d6714ae9b",
+        "base_board_inserts#1": "ff2ff903303c4905d5502a90320bdd570b17990a833cff91e242b75d41dfc12c",
+        "base_board_inserts#2": "50330f0800b321f4ff9d07e8d9b86e76120e8963d68b91760254217e0734c79d",
+        "base_board_inserts#3": "ae3de2d571744b09d3cc985354f448d0b7b3bb78b62456a39d0596b371899aeb",
+        "base_board_screws#0": "e4da1862ad271e487314e0f459d884dd973682e3e6950fbb42ed0dcbfe53845d",
+        "base_board_screws#1": "ff0910c61bdb6d134d69695283b51f31840712f19961f92af933ecf79140abc1",
+        "base_board_screws#2": "b036304fcace0a5f3ce0eb66bcd475eb9c24d4aa381e350badc2a6409fdcf83d",
+        "base_board_screws#3": "004d025953368d9c79df5bd5153af2dd94cc8f9fdeea17a9b398dbcf803b3334",
+        "base_carrier_inserts#0": "2877c49f8f178e46a4458d08a71ee0a3351be263f1c6e81b0471f89cfc9f1596",
+        "base_carrier_inserts#1": "9704fe32f75211467af8239daafb68e214f1a5107cb511be1701f5b247f0fff6",
+        "base_carrier_inserts#2": "a95fc585b963ccae6327234fe6529a8f1e689c5a4dc5ead79ae80cbf9dee0927",
+        "base_carrier_inserts#3": "a48304548a71ca1bb017e0f1559d4efa010465bb27884ab5701c4e540979cab0",
+        "base_carrier_screws#0": "abb8bb518df31eb5758d70c3daa0dfa570f6ecb8ce888e224bb769e31020fb11",
+        "base_carrier_screws#1": "a6a2b04b22e1e2e184c8964a0438ac331566490e0e5d638efc995be46d3c1ae8",
+        "base_carrier_screws#2": "3f3e88dda5384fbc42a9ae77ff3ad00f2cf6feb2bf1a587f587f3c8efa855aa0",
+        "base_carrier_screws#3": "5028aea9a47804952903dd1d105be93d3d5d7d3426ba0d71a028b08749f3b0b8",
+        "board_bay": "9a9dce2f5f2208b1c7c163487648924b8cf8b0574f772f3080bd2e3dffb7d760",
+        "board_bay_lid": "46dc064b16eaed9d61ea3a5178ea6beb2b12407cacda6646905374aa3a6001e7",
+        "bumper_ring": "218e6d979a349993a010fd43281c6e1136f1f26093c6d1f8383bda6c4a67d458",
         "cartridge_board": "76a7fee9501317026fb599f7d6ea77493ac04f19d8fcf083621f59e2abf158c0",
-        "cartridge_body": "83cb0fee3e9ac1311432b62bfc131d8bcf12cb39ddaf18483916d6c5c20e0302",
-        "circlip_50": "4732d3026f49ca83f9a7f37e06851f2f2778306fb7f5d6e0cadce35b92b6ab57",
-        "compute": "19df8bd0dbda8b8c5a2d5561abe550787e39ac0f85789a09dfa9d1e47cc38141",
-        "compute_shell": "345c2945ae2ff0c20ffa748e89ae1797f36a9b81a763b042542bbac8a9d6ea04",
-        "compute_tray": "8cc9d05e5583e83ea2fc9327f8809c737d4975ae429f7207f7b9cc0143932589",
-        "cradle": "d06851e7f6c4499bd281cc3ac92ff2701830d56fe746a7fbd51b1dc16e6538cf",
-        "cradle_plate_l": "ac28d6c0c439676eaf1fc2adb35db7bd45ef1b0966861e4a4c1c975becc0fd56",
-        "cradle_plate_r": "32469157ddfff0bcd9f3b0e18858f613a42c7427149d61a639c8e5f3902c7052",
-        "ct_thumbscrew": "0c671c252d37f8a13364b0d6b3c9fe64c3509b9ed911d6e167f03a6e6c1e5071",
-        "dial": "1bb91abbb7f8c46f22ed7c8899356aeb94c477002eb5f9b0d91071bd71cbfbf8",
-        "dock": "64f8a777930af22cb70a960871f389757c58699efa05b1f6a997155e468c94e9",
+        "cartridge_body": "14ad58d8e8a6116cca08dfa5d9dad4c73dc2059a8de6dd3b608bf18769d1fa22",
+        "circlip_50": "9de6236d8254413942b7c287d953165f1bc4ba3deee7247c46c2a194eb17521a",
+        "cradle": "024283e2b35da85227f82b257801c609480d9a77e56072e1d42b382c461ea616",
+        "cradle_plate_l": "130742b1d305a34fdfc781bfcc9366956f7503f98b5664e1e3bef398897e208a",
+        "cradle_plate_r": "8de0e25ee7b3fea0443781c140a7010bfe74ea8f9f5827a2433edd5913ef7232",
+        "ct_thumbscrew": "c87709b7ee19edc6b77e0bfa2202d72e78bc8c2fe13c3700a058e026843a8b91",
+        "dial": "6f32432d70fc693e1726ea6a4a46c1fec7b8d3ff25329e7b505366fd48702d16",
+        "dock": "db1e1b3c23cc5979853e862eb3a59e499232833ad6f68624e38691aec7d83907",
         "dt_plug": "0b4aa436ed04c60c8c3d867b566521d8331e7b6acba70f1858f3df23cbc6c708",
         "dt_receptacle": "c40f8087351820986a821ead94c8f182aae7333c1ae3f5432e2acb7d5805ce24",
         "esc_l": "512b249bbe269cfac70c84c75567f28984e0b3b68c7c9778450f9811343514c4",
         "esc_r": "c4b5a23106e80e94d3ba93137ff12a5475ebf4b4132c1f64c9245a331d12df5b",
-        "eth_jack": "1cecaac97930297d5b1043a4b907b38ffbb4e8beeb28bd89e5cf17f6d34499af",
-        "feed_motor": "85e7b10529e831292e8ef016f3d48c6f40705e50d8a3f255482645cc6db7a746",
+        "feed_motor": "695bdcdde26c3967285222f5a67da2fe98beb036f4f2d17dcb9717d689063cc8",
         "flywheel": "087f82d6eadf63fd75ac32009574267901c7c1ddac031a9709548adbc6fe68f4",
         "flywheel_m": "1fccfda45e0f1f88794ade29044db983d03a57ebec85a2562b4b9a237913a240",
         "flywheel_motor_l": "adb3422ab73a8db6101d5454d1b3fab6e8e5aa83d836a8b3e486d67bddaeb09b",
@@ -5261,60 +4901,58 @@
         "flywheel_tyre": "9c5dca93473c44737dc003f2695ade7119caa135640d237f8027e2f78ec2d911",
         "flywheel_tyre_m": "45b1129d43e3dc566c9270b6746571e18774107816fa540a8546a6b0e022029f",
         "hall_switch": "29a32ceed8f0166678d1974fc6c87e78d14ca776141137dadb173592dbd531fb",
-        "hopper": "bfc93c60bd5926acbb4898a30326c88cce75a85fcc1d50fb77c49c5e196c1087",
-        "hopper_cavity": "065686cd5c709350ee7b20697adf17e0125faeb6ad00dcacffc18bfc65eabb29",
-        "hopper_flap": "e2a894672535e11447b7d39c5b35030fe6076fe4816e30a793822cc4c794383f",
+        "hopper": "35f5998c7666d0676970c0ba4256137257bb4a25fe17af8f2bd7312ec26be7f8",
+        "hopper_cavity": "e73e9115b47ec75d327c04802f308d8be63db1712f830680f255a765ec889371",
+        "hopper_flap": "75721a1397d031cffff31837be46532638e0dbda7f97dda05ae2846510af70eb",
         "hopper_inserts": "c24c13e0f2422e6983760178a64171984af561cd3c122c45f478b6c1f1139a54",
-        "hopper_lid": "d694d917f175f67060b4f5c6fa92b92f9d5d80eae63f047a91b2230b92885c26",
+        "hopper_lid": "7de82284b72135e79d96e873fb8dcf21841d874e1063cad9f9368b1920214200",
         "hopper_screws#0": "53b5fe777e051c88c7d6521bd9e5d3b134cb9b64f9b6f24e0db16d00a7c6d94c",
         "hopper_screws#1": "0bfc468fd0b58556b346fbf12b7fa86609d4c5b124ccc58f50350f95985901e5",
         "hopper_screws#2": "1438cf69e3399d57a655cde3ac22c0160f1237d800a7a249fa029094d0de4c5d",
-        "horn_boss": "6705056118088b16e66be2eda682010594a755ca7fc2a9c6ec891051dcc70ae7",
-        "index_magnet": "325cc63fa0300a24127b730a1b52c5f736fb73ef5d1575525d734aad8017c590",
-        "input_fuses": "b534b3e5b8aed6645004cbeb8705dc572894318c7baf4da72b4f6871afe8f764",
-        "laser": "695162186a4e2a06a514809cff63624efe4299109be32a31c764187c7972499c",
-        "laser_foot_screws#0": "1f97f888f2c03f371262319233282008f448c738b01eff503b6d086288d2ff3f",
-        "laser_foot_screws#1": "5b54dc9d581be2e9b9410659993816e37c5dac82cf28369ce4e80893c4669480",
-        "laser_inserts": "3af66ecfc890a165f682072cf0566bda26e2819a68d2ec0c0e74d1fc32033fc9",
-        "laser_mount": "934ffd01d50a86b557764968147cd3597e93edff772f7854a72a17d862cbeea9",
-        "laser_screws": "2ac3f2b3f0a6b44373fa2f05017b97b716dd76ed2a0bfca401de7114e97e8baa",
-        "pack": "2696437aeff8ec28495d5088ff88feb6902c75ee46790744a002b0c8ac62aed2",
-        "pan_base": "e3ab8a9a83f46cdf630fbbcefaa90410f82d3a5d574693809731429599a3027d",
-        "pan_bearing": "b3ecd75d87d4786da6a6ad989bb010f3cf73c8e81947e29373431b61379943c8",
-        "pan_bearing_inner": "fa6405bae408a522df79b4f92adcfece1d11d9a272c362a68c6f0ec70f73d5cf",
-        "pan_clamp": "f740503a7e3b5f178b8db7bbf524392bdf2e5d17f672139ed040393d226da80e",
-        "pan_pinion": "f67a4f24a2cb9eb960063acc400866b6fe61792f57a9c11a69577be7e479f40d",
-        "pan_ring": "f6e98b4fb1d08325a8a7026fba95b01576b23cd148a2c35b90aa5bf4e6eb1397",
-        "pan_servo": "33d2ecab1a490de17d78e743ea0acb7f01f67698a324c9b34bd3ae365da3cb14",
-        "pan_spacer": "ac07f0f05892c702b83f4de3c4d10bfebbfedab51fa9c7af6266b083b8a25622",
-        "panel_pendant": "90dd95e773e6c5ffd2b780c940b4a722f848b814d3cb694116398f21a10d7b7e",
-        "panel_switch": "3c11999fa6b562cf6f844cf21ad705da68343306a2b9b190ec0da4346138b6cd",
-        "pivot_spacer": "f32dec7018eb00fb17326fc94c7fc195897dfded7fb60f76d63cbedd457424ff",
-        "ring_carrier": "74127d526bc7ba5fdd4d2ae07b94552d4cd42fde8b3614e20475c3c48b49b008",
-        "ring_coupling": "d6517f3eee6025d83ff8d29a91f0d7916742d032db0671e8ea160387fafd0154",
-        "ring_driver": "ce570693a041534fc0cd02830c7e3aedbc3c622ae526cd00d94f299825e62169",
-        "shoulder_screw": "1fc799385bf1184cb28e4857175675d9380fb92a02fda004961f5ea2f1936d7d",
-        "slip_ring": "f77ab054fa727ff8ad8a2e61e68593dbfdd325fc135ac9443fa5f43cea6d0a29",
-        "slip_ring_rotor": "c616abbe4fd2b61a15769b9393a8af23a50ff906524c7ecfade4d46262ee5694",
-        "stand_bottom": "14afdd1ed648276eb975a7f6e6329b07243e98b62c2f0a9625c52d13798b6658",
-        "stand_box": "3ed1d579d2bc6e4bcb56d64d9ba876ff70545e70c2084ad7fb4d713b138051cc",
-        "stand_foot#0": "765798c4312d1208813b9391bab6f802e632017eda81fa1a214d41354706c4da",
-        "stand_foot#1": "3c94328497e334fe2bab51f825adc96e20678d1586932da30956a42040091c24",
-        "stand_foot#2": "e953da1adfe197721f4be80d0c0031d6fd741a19753e59f4fee9fcad9d96a45f",
-        "stand_foot#3": "91bf952d3d3ec45557ad7c4610bc069cdfa3d2f250769ad8f846d54a3c4d75fb",
-        "stop_lug": "9c4122602635954c8540a91e0d802f9677f98835f62e0638fbfcd3a8170be25b",
-        "terminal_board": "862d5ed8b5dfc05e96d74e7ea9aad012e49d4785b4900b5ea74b6a7f0759534d",
-        "tilt_bearing": "bf9047f7aeccd6e7ec1033ff43613dc29cc4ecc73fa0727383f78f846e648333",
+        "horn_boss": "836e08d68826906b2e7ecef19dfa37ca167d0da02e662071d5b74f7ea2b6de84",
+        "index_magnet": "a88c96da6c52b63c745d6c9701da4fb30158663accd3c442d6bc64cf9b4c01a8",
+        "laser": "100d28c3474820fe84f680953660579093e2facc25eb806a53b05fdf4ed0bf02",
+        "laser_foot_screws#0": "d72930bd1115b4a968846f12c90cfb46099af35780703e72dd48f84e62b0a30c",
+        "laser_foot_screws#1": "7bd614bcedb2bd5558465dd0922fa59356acdd2ba4a579adb4e1d9e413b440d9",
+        "laser_inserts": "3e4bbd77265614ab7c2582df17aa99325ada0abc9f9231709d782af9f8b28836",
+        "laser_mount": "9fdf92296e3fd2dde7fe74ba30959b8d9c9dd79d070c19270fd6f9822dd41358",
+        "laser_screws": "068b9bc9d1bb06c3c5459ecbf85ef86d4a78b575e8eadb5f014a85621b25be8f",
+        "pack": "e4780731f5ccce7225f47f8d871dd53deeac3af2d63007198aa8659ac33f07f0",
+        "pan_base": "e9b24853fae6702a36747d29a472d51edb604dc69a9bd7b3e892d3262c54bf13",
+        "pan_bearing": "23d3f28fd2ac10e8c1e6b0bb04bce6bed117a9c0e73ed2dd985ed613ae559403",
+        "pan_bearing_inner": "ebcf31b6dd7f3387ad60fda575294156ba76e13e5415de7a11de5f322723ad22",
+        "pan_clamp": "dcdbaaca546602c49f8b2c4466ab51a650f2be57ff5b1e8460908ce85207c90b",
+        "pan_pinion": "a95c35b76c6a9d3adabf299f525dd86416f1ad27aa39d08fb695457e56ab5656",
+        "pan_ring": "ef574242a0fa4f39643c5c3b52748b2f36ffe5ae3c2cb943fa9ccd0e676a4214",
+        "pan_servo": "624a95d0c00c383ca7509bfe8b16974f052f789d8ecdf34ece9d740403a88f3e",
+        "pan_spacer": "d03c5aa8bf5cfe4900b033a04631b8409c33bca2ca29510f12475dbaddd617bb",
+        "panel_pendant": "974f9240df6e93fb126a8f359e27811301db7b48866fc4c2efe9cc6d2ab3d83e",
+        "panel_switch": "fd979536389360cae60240d9096c70976019df32495e68b5f5d867bd7ca35810",
+        "pivot_spacer": "dbc06b364b4af331b819de8d5a2a3deea0460ecfd47bd8cf8e183559a8fd3920",
+        "ring_carrier": "2488a441c41dec70969eb98c541d3013dfdaa440ab50d1cd59655850d6f2570c",
+        "ring_coupling": "7364eb295695bc60c1af175531b096b9a196ab59308b53dc1a40ffccebe5c43a",
+        "ring_driver": "8a7deaf022dfd59aacd76d431654fbf3b8bdb7b693d2e15fa8bdb4c391cab105",
+        "shoulder_screw": "6142238f076267023472828dfadfaa8120b8973fc1e7085012ad5a83037d5d6d",
+        "slip_ring": "6c5a4470416ccce962ce134da8f44ac7592492942e6690272a91adcaa2acb4e4",
+        "slip_ring_rotor": "1f412f69f61016cfe62de8f1fddc5784586c6f690f0599322e9e627e99b936c7",
+        "stand_bottom": "cc036f4046b0d07361349b643578637f89c375e2c4e0e1062f981b051e2f27e2",
+        "stand_box": "ce84ace3c5b96fc0c516412247a5034434464e12dbfd46930932c8de1bfe0a94",
+        "stand_foot#0": "0efb8c42dce6a0a0a4135c8c676660d2513ed9e9d39407a4d9f57339d4fe9b44",
+        "stand_foot#1": "5f3abd084a423a0c0196e5d3e795461a20c5c053734e8790b050d6959677d3f5",
+        "stand_foot#2": "9c91dba1c6c54016b5a796ffe000ab3f39566435209d51d82d5d1a2797e35fca",
+        "stand_foot#3": "9043f914668eab83770290414f46b99f7298e61d75967ea3fc9f32a2e2467fa5",
+        "stop_lug": "70d88df3ae77e482414d14494d117c5fffd90fdd6652872a4285bf6e1c2178b8",
+        "terminal_board": "6753cc25899b8489aeb384279dfa74e1c9477f54a96d318c529094090e16da75",
+        "tilt_bearing": "5bdc2c0c886eb86f3ce664a2e069b26f91b16019e977259fd8f1721afbbaf2df",
         "tilt_bearing_inner": "d8e528ff24eaaeb12b27323bc7a1a584f50a920bbd2897880040613cc0a7cf9d",
-        "tilt_servo": "5bb7c0a100f381bb15202d9cc7b57b41faf5e568c374df2dedb2fdb21c758129",
-        "tilt_yoke": "ad7b9c1545c1bbba883d78d1cfed7f9c1bc27d10d4a3e4e51b5d5f3f080bdbfe",
+        "tilt_servo": "f420d21b28a6b22181e11ae4b5971ef9501bb0bee1eec7a80e6e66ea8485e1a0",
+        "tilt_yoke": "eae13f1aa433601ed2522fc54aa6c374083b00fed464b63d7bfc689c508fc679",
         "turret_board": "65c4ebf5b938d79e38cc02ec284512a445dfd48dbbaaad2d9b65766467268016",
-        "usb_can": "84b85b023467dde090a46adce7a6c7d48f3b33046c6d129809c38b10b693ac8f",
-        "xt30_input": "aea2dbf4db68d36634d0ea180dc1dd8d3ede3df562b6c652d3ca2fc750650f95"
+        "usb_can": "46ed0edb6c4b3bcc251222d610c7cb803902bad28025271bf81c29e9d337f92b"
       }
     },
-    "toolkit": "0.3.1",
-    "declarations": "77bdfcaa878f5179df03c1cbc7217315c2b7651b0b3d002cfc8a5651236d0b2e",
+    "toolkit": "0.57.0",
+    "declarations": "fa2a6fecac31d09ab29d08bf580b4ed32433d8038a9eca69d4dc7410a3702906",
     "options": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
   }
 }

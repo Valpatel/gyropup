@@ -177,12 +177,12 @@
   "frame_to_cheek": [
    {
     "side": "left",
-    "overlap_mm3": 44.0,
+    "overlap_mm3": 0.0,
     "gap_mm": 0.0
    },
    {
     "side": "right",
-    "overlap_mm3": 44.0,
+    "overlap_mm3": 0.0,
     "gap_mm": 0.0
    }
   ],
@@ -223,7 +223,7 @@
    "qty": 2,
    "flat_mm": [
     184.0,
-    223.0
+    225.5
    ],
    "bends": 2,
    "bend_spec": {
@@ -241,7 +241,7 @@
    "rule_violations": [],
    "step": "exports/body/sendcutsend/cheek_5052-H32_0.187in_x2.step",
    "dxf": "exports/body/sendcutsend/cheek_5052-H32_0.187in_x2.dxf",
-   "mass_g_each": 491.9,
+   "mass_g_each": 497.8,
    "features": 23,
    "stage": "P1"
   },
@@ -279,20 +279,20 @@
    "qty": 1,
    "flat_mm": [
     320.0,
-    116.0
+    114.0
    ],
    "bends": 0,
    "bend_spec": null,
    "hardware": {
-    "S-M4-0": 16
+    "S-M4-0": 8
    },
    "countersinks": {},
    "note": "flat; the power skid hangs under it (the plate is the VESCs' heat sink)",
    "rule_violations": [],
    "step": "exports/body/sendcutsend/belly_plate_6061-T6_0.100in_x1.step",
    "dxf": "exports/body/sendcutsend/belly_plate_6061-T6_0.100in_x1.dxf",
-   "mass_g_each": 247.4,
-   "features": 25,
+   "mass_g_each": 244.2,
+   "features": 17,
    "stage": "P1"
   },
   "deck": {
@@ -411,58 +411,35 @@
    "features": 7,
    "stage": "P1"
   },
-  "bay_floor": {
+  "end_pack_holder": {
    "material": "5052-H32 aluminium",
-   "thickness_in": 0.063,
-   "thickness_mm": 1.6,
-   "qty": 1,
-   "flat_mm": [
-    310.0,
-    134.0
-   ],
-   "bends": 2,
-   "bend_spec": {
-    "inside_radius_in": 0.035,
-    "k_factor": 0.42,
-    "bend_deduction_in": 0.096
-   },
-   "hardware": {
-    "S-M3-0": 10
-   },
-   "countersinks": {},
-   "note": "the battery bay's floor: flanges up; PEM S-M3-0 pressed from the inside",
-   "rule_violations": [],
-   "step": "exports/body/sendcutsend/bay_floor_5052-H32_0.063in_x1.step",
-   "dxf": "exports/body/sendcutsend/bay_floor_5052-H32_0.063in_x1.dxf",
-   "mass_g_each": 174.1,
-   "features": 11,
-   "stage": "P1"
-  },
-  "bay_side": {
-   "material": "5052-H32 aluminium",
-   "thickness_in": 0.063,
-   "thickness_mm": 1.6,
+   "thickness_in": 0.125,
+   "thickness_mm": 3.175,
    "qty": 2,
    "flat_mm": [
-    310.0,
-    128.6
+    217.4,
+    109.0
    ],
-   "bends": 0,
-   "bend_spec": null,
+   "bends": 1,
+   "bend_spec": {
+    "inside_radius_in": 0.125,
+    "k_factor": 0.44,
+    "bend_deduction_in": 0.216
+   },
    "hardware": {},
    "countersinks": {},
-   "note": "flat; the two sides are the same part",
+   "note": "Conditional WIP one-bend support; Azocek mounting/retention unresolved; verify loads and all clearances",
    "rule_violations": [],
-   "step": "exports/body/sendcutsend/bay_side_5052-H32_0.063in_x2.step",
-   "dxf": "exports/body/sendcutsend/bay_side_5052-H32_0.063in_x2.dxf",
-   "mass_g_each": 108.0,
-   "features": 14,
+   "step": "exports/body/sendcutsend/end_pack_holder_5052-H32_0.125in_x2.step",
+   "dxf": "exports/body/sendcutsend/end_pack_holder_5052-H32_0.125in_x2.dxf",
+   "mass_g_each": 201.4,
+   "features": 4,
    "stage": "P1"
   }
  },
  "print": {
   "too_big": [],
-  "hours": 98.0,
+  "hours": 54.3,
   "parts": {
    "post": {
     "material": "pa6-cf",
@@ -566,133 +543,48 @@
     "infill": "100 %",
     "how": "PA6-CF; two M4 x 12 down into the power plate's flush nuts; the converter on four M3 x 6 into the upright's inserts"
    },
-   "bay_rail_l": {
+   "end_foot_front": {
     "material": "pa6-cf",
     "qty": 1,
     "size_mm": [
-     310,
-     8,
-     10
+     130,
+     106,
+     77
     ],
     "fits": true,
-    "placement": "turned",
-    "grams_each": 26,
-    "grams": 26,
-    "hours": 1.7,
-    "cost_usd": 2.06,
+    "placement": "straight",
+    "grams_each": 158,
+    "grams": 158,
+    "hours": 10.4,
+    "cost_usd": 12.65,
     "infill": "100 %",
-    "how": "PA6-CF; four M4 x 20 up into the belly's nuts, five M3 inserts, two in its ends"
+    "how": "Conditional rigid sit support; no compliance/drop or manufacturing qualification"
    },
-   "bay_rail_r": {
+   "end_foot_rear": {
     "material": "pa6-cf",
     "qty": 1,
     "size_mm": [
-     310,
-     8,
-     10
+     130,
+     106,
+     77
     ],
     "fits": true,
-    "placement": "turned",
-    "grams_each": 26,
-    "grams": 26,
-    "hours": 1.7,
-    "cost_usd": 2.06,
+    "placement": "straight",
+    "grams_each": 158,
+    "grams": 158,
+    "hours": 10.4,
+    "cost_usd": 12.65,
     "infill": "100 %",
-    "how": "PA6-CF; four M4 x 20 up into the belly's nuts, five M3 inserts, two in its ends"
-   },
-   "adapter_plate_front": {
-    "material": "pa6-cf",
-    "qty": 1,
-    "size_mm": [
-     102,
-     72,
-     4
-    ],
-    "fits": true,
-    "placement": "straight",
-    "grams_each": 31,
-    "grams": 31,
-    "hours": 2.1,
-    "cost_usd": 2.51,
-    "infill": "100 %",
-    "how": "PA6-CF; four M4 x 12 up into the belly's nuts; the adapter's screws into inserts set on arrival"
-   },
-   "bay_door_front": {
-    "material": "petg",
-    "qty": 1,
-    "size_mm": [
-     128,
-     102,
-     4
-    ],
-    "fits": true,
-    "placement": "straight",
-    "grams_each": 66,
-    "grams": 66,
-    "hours": 2.6,
-    "cost_usd": 0.92,
-    "infill": "2 mm walls, 40 % gyroid",
-    "how": "PETG; two knurled M3 x 10 thumbscrews into the rails' ends"
-   },
-   "adapter_plate_rear": {
-    "material": "pa6-cf",
-    "qty": 1,
-    "size_mm": [
-     102,
-     72,
-     4
-    ],
-    "fits": true,
-    "placement": "straight",
-    "grams_each": 31,
-    "grams": 31,
-    "hours": 2.1,
-    "cost_usd": 2.51,
-    "infill": "100 %",
-    "how": "PA6-CF; four M4 x 12 up into the belly's nuts; the adapter's screws into inserts set on arrival"
-   },
-   "bay_door_rear": {
-    "material": "petg",
-    "qty": 1,
-    "size_mm": [
-     128,
-     102,
-     4
-    ],
-    "fits": true,
-    "placement": "straight",
-    "grams_each": 66,
-    "grams": 66,
-    "hours": 2.6,
-    "cost_usd": 0.92,
-    "infill": "2 mm walls, 40 % gyroid",
-    "how": "PETG; two knurled M3 x 10 thumbscrews into the rails' ends"
-   },
-   "bay_skid": {
-    "material": "tpu95-gyroid",
-    "qty": 4,
-    "size_mm": [
-     149,
-     30,
-     68
-    ],
-    "fits": true,
-    "placement": "straight",
-    "grams_each": 64,
-    "grams": 256,
-    "hours": 51.7,
-    "cost_usd": 10.75,
-    "infill": "2 mm walls, 40 % gyroid",
-    "how": "crush pad (#19): TPU 95A HF gyroid lattice, 50 mm free, 30 mm stroke, 600 N plateau, on 3M VHB tape, its solid lip under the side plate's two low M3 x 10 (#26); the robot sits on these"
+    "how": "Conditional rigid sit support; no compliance/drop or manufacturing qualification"
    }
   }
  },
  "mass_g": {
   "frame_parts": {
-   "cheek_left": 491.9,
-   "cheek_right": 491.9,
+   "cheek_left": 497.8,
+   "cheek_right": 497.8,
    "floor_tray": 752.6,
-   "belly_plate": 247.4,
+   "belly_plate": 244.2,
    "deck": 649.0,
    "compute_pallet": 228.7,
    "post_1": 43.5,
@@ -716,19 +608,10 @@
    "bus_bar_2": 57.4,
    "bus_insulator_2": 38.1,
    "dcdc_bracket": 61.4,
-   "bay_floor": 174.1,
-   "bay_side_l": 108.0,
-   "bay_rail_l": 25.8,
-   "bay_side_r": 108.0,
-   "bay_rail_r": 25.8,
-   "adapter_plate_front": 31.4,
-   "bay_door_front": 65.5,
-   "adapter_plate_rear": 31.4,
-   "bay_door_rear": 65.5,
-   "bay_skid_1": 64.0,
-   "bay_skid_2": 64.0,
-   "bay_skid_3": 64.0,
-   "bay_skid_4": 64.0,
+   "end_pack_holder_front": 201.4,
+   "end_foot_front": 158.1,
+   "end_pack_holder_rear": 201.4,
+   "end_foot_rear": 158.1,
    "spacers": 0.0,
    "spacer_screws": 0.0,
    "frame_screws_left": 0.0,
@@ -741,12 +624,12 @@
    "shell_side_r_front": 62.6,
    "shell_side_r_rear": 57.1,
    "ear_bracket_r": 34.1,
-   "shell_front": 96.9,
-   "shell_rear": 106.5,
+   "shell_front": 96.7,
+   "shell_rear": 106.4,
    "shell_door": 21.0,
    "shell_hatch": 10.1,
-   "d435_cradle_front": 16.3,
-   "d435_cradle_rear": 16.3,
+   "d435_cradle_front": 13.7,
+   "d435_cradle_rear": 13.7,
    "fan_duct": 9.8,
    "eyes_clip": 4.3,
    "ear_pod_l": 0.0,
@@ -755,7 +638,7 @@
    "d435_rear": 0.0,
    "eyes_board": 0.0
   },
-  "frame_total": 5274.2
+  "frame_total": 5104.8
  },
  "internal_clashes": [],
  "shell": {
@@ -843,18 +726,242 @@
   ],
   "deck_holes_note": "two \u00d85.5 holes for the plate's end screws: drilled by hand in the P1 deck (spot through the plate's PEM nuts with an M5 transfer punch, the plate held on the riser's four screws), cut in a Rev B deck"
  },
- "integrity": {
-  "joints": 75,
-  "screws": 183,
-  "joints_with_problems": [
-   "belly_flange_left",
-   "belly_flange_right"
+ "battery": {
+  "layout": "front-rear-vertical-drop-in",
+  "pack": "DeWalt DCB609 FLEXVOLT 20V/60V MAX 9.0 Ah",
+  "profile": {
+   "name": "DeWalt DCB609 FLEXVOLT 20V/60V MAX 9.0 Ah",
+   "L": 137.0,
+   "W": 97.0,
+   "H": 91.0,
+   "mass_g": 1565.0,
+   "published_mass_g": 1450.0,
+   "ah": 9.0,
+   "wh_rated": 180.0,
+   "profile": "DCB609",
+   "source": "https://device.report/m/ece13665cf944f3420373a08d01f8946493f8ec6b33ccaa41fbd18d8d414dc6d.pdf#page=8",
+   "envelope": true,
+   "interface_measured": false,
+   "physical_fit_verified": false,
+   "blocked_by": "issue #20 / #193: actual pack and Azocek rail, latch, terminals and mounting-hole measurements",
+   "mass_basis": "1.565 kg retained conservative planning mass; AMKUS lists 1.45 kg; actual pack unweighed"
+  },
+  "reference_union_mm": [
+   138.0,
+   97.0,
+   97.0
   ],
+  "reference_union_measured": false,
+  "config": "10S; existing electrical model unchanged",
+  "v_full": 41.0,
+  "v_nominal": 36.0,
+  "v_empty": 30.0,
+  "wh_rated": 360.0,
+  "packs_kg": 3.13,
+  "pack_boxes_mm": {
+   "front": [
+    195.775,
+    286.775,
+    -48.5,
+    48.5,
+    -89.54,
+    47.459999999999994
+   ],
+   "rear": [
+    -286.775,
+    -195.775,
+    -48.5,
+    48.5,
+    -89.54,
+    47.459999999999994
+   ]
+  },
+  "adapter_boxes_mm": {
+   "front": [
+    170.775,
+    195.775,
+    -36.0,
+    36.0,
+    -52.540000000000006,
+    47.459999999999994
+   ],
+   "rear": [
+    -195.775,
+    -170.775,
+    -36.0,
+    36.0,
+    -52.540000000000006,
+    47.459999999999994
+   ]
+  },
+  "removal_offset_mm": [
+   0.0,
+   0.0,
+   188.0
+  ],
+  "removal_volumes_mm": {
+   "front": [
+    195.775,
+    292.775,
+    -48.5,
+    48.5,
+    -90.54,
+    235.45999999999998
+   ],
+   "rear": [
+    -292.775,
+    -195.775,
+    -48.5,
+    48.5,
+    -90.54,
+    235.45999999999998
+   ]
+  },
+  "belly_z_mm": -95.54,
+  "foot_bottom_z_mm": -228.5,
+  "sits_at_leg_mm": 101.5,
+  "clearance_at_lowest_leg_mm": 83.5,
+  "clearance_at_300_mm": 198.5,
+  "adapter": {
+   "name": "Azocek DeWalt 20V adapter",
+   "asin": "B0CDGR4Y8K",
+   "source": "https://www.amazon.com/dp/B0CDGR4Y8K",
+   "interface_measured": false,
+   "mount_holes": null,
+   "rail": null,
+   "latch": null,
+   "electrical_ratings_verified": false,
+   "planning_outline_mm": [
+    100.0,
+    72.0,
+    25.0
+   ],
+   "basis": "CONDITIONAL planning reservation only; selected Azocek is not the old Terrafirma adapter"
+  },
+  "support": {
+   "sit_leg_mm": 101.5,
+   "half_y": 53.0,
+   "flange_t": 4.0,
+   "counterbore_depth": 1.5,
+   "sole_t": 8.0,
+   "rib_t": 10.0,
+   "material": "pa6-cf",
+   "compliance_qualified": false,
+   "force_curve": null,
+   "basis": "Rigid WIP sit support at the existing mechanical leg-stop reference; no inherited crush-pad/drop acceptance"
+  },
+  "limits": [
+   "Pack/adapter fit, latch and retention unmeasured",
+   "New support/camera/leg/removal clearances need native checks",
+   "Old belly-pad fall results do not qualify these rigid end feet"
+  ]
+ },
+ "cad_source_inputs": {
+  "hardware/__init__.py": "d6ddd9ce4ef273b82f43f315f09d11db1224f2b8298c9b0b3ea7dafb97280ba0",
+  "hardware/cad/__init__.py": "d6ddd9ce4ef273b82f43f315f09d11db1224f2b8298c9b0b3ea7dafb97280ba0",
+  "hardware/cad/analysis/studies.py": "41d2807c06b54abfa69c966fb274eaa0933e080ee642f977bae8e1aa1900d349",
+  "hardware/cad/body/body_battery.py": "7c6685e3af4a8b1bc50e1365b1b2d709f28f7b74267d9b897f1e8bc9f7818cf5",
+  "hardware/cad/body/body_bom.py": "416fcf51147ebd87ae8badccfa5bd6c336deeda38e12c16ec330de628ca5c68b",
+  "hardware/cad/body/body_frame.py": "1b9dce3513cbab3f1342803c79a9c5ec681647704e3ac992204adbe7dbd7cc20",
+  "hardware/cad/body/body_fuse_board.py": "5dcb993962fdcfc0a18cea93c43dec7bb04f0ce3f2174228465f2a73e76d20de",
+  "hardware/cad/body/body_guards.py": "488427babff18f5503df518831dcf68f8ce71573c2fd3d517cedf70af116ff57",
+  "hardware/cad/body/body_joints.py": "7befa4b3c9d48fe30be8f3213d39ae64f636c85cd5adc9dc21806203ed892e62",
+  "hardware/cad/body/body_layout.py": "5363ddd056e6ae1df7b3ceebf3799078106867d9ce0b6d51fa70def86f775241",
+  "hardware/cad/body/body_legloads.py": "3a5726ef7c7adf58d2183dd2c55156e1a9f6a55e1c181b3344c777b10d2ce136",
+  "hardware/cad/body/body_params.py": "7065ecc475db15918d299cccd5037527741703727a8a78fe8aaa0a1ccfd3ccc7",
+  "hardware/cad/body/body_sections.py": "da0fcc91fd2417817413b4dcfd5624d9d763569dbcd526152957d56c5c35af4c",
+  "hardware/cad/body/body_sheet.py": "d695fa0d8f3cf1d8c0f9b71fe08a52cb6e701f4d0ed895bf3053cd2325f56459",
+  "hardware/cad/body/body_shell.py": "2f984f05bacb1ccc3d356e5a1686a1433a5326b05ef40195f297dc16ef530188",
+  "hardware/cad/body/body_studies.py": "90ab82dd1e2452c91181f2b66a0ead15afc32195ed7b0ee1311c4683a24950d0",
+  "hardware/cad/body/body_thermal.py": "d0aa1a5e8fc31cd9e4fa8ac1bf1600b374611546233cab1db9fe8f884f32b104",
+  "hardware/cad/body/body_views.py": "a609dc09d960cafc4155bc4a0364bf312432a2c664aef573509a72008a062ceb",
+  "hardware/cad/body/body_wiring.py": "7ae4a6e9684fe852cc22f5efe6cef377be53da3cd1a9dd28b6b1a6a8c69fb1d9",
+  "hardware/cad/builders/build.py": "83b7342f3e1b6fba2555649668d51814ec814258b2e018372b127ef046d0fcec",
+  "hardware/cad/builders/build_body.py": "63b5aa04efbabc20126fa2a3c9af8c7a69a4fd82f85cc9839ef76d76ebcf3ed0",
+  "hardware/cad/builders/build_leg.py": "b2ed60b0da4f38390f8798124e01b0f64c1005fd860204beb944cb17ae80c1ed",
+  "hardware/cad/builders/build_rig.py": "619c6cfd0ad666dbe52fe75e732515bfeefa14a2ab6694c29f91aec4c9ea8779",
+  "hardware/cad/builders/build_turret.py": "1ff62e01fb86b8de8159c7e75dbec2c502aebde457d528f53dedcda4b7a15915",
+  "hardware/cad/builders/build_turret_box.py": "1c9c3bc4297b572c6619df53e565568818469abd23796e0370671a1923837100",
+  "hardware/cad/legs/fivebar.py": "79aa5ae2f902c9a87323a7c9d40edbe71a5f04da8ed228907bddf2dc100a4d17",
+  "hardware/cad/legs/leg.py": "f8cf486e8056b55b024b83d87223429c1d2d163443d3734115e36e2e0f16f1eb",
+  "hardware/cad/legs/leg_studies.py": "a89b96dae120a0d56430eabc8fba5eb7a69f75fc4685087eff106cd496dc9c4a",
+  "hardware/cad/legs/rs04_lug_checks.py": "c5751f8ef30f1b7ea804494e818667419dcfd05f5ac200a03f5936ae3a78d823",
+  "hardware/cad/legs/wheel_fit.py": "ab2141bab7743d89ee330401906ec182e59448188f67e1bce7afb32970badcfc",
+  "hardware/cad/locations.py": "ce87f089e519134d47a041a933b9bf862b91917ddf03e073152d132e845c130e",
+  "hardware/cad/manufacturing/bom_media.py": "785b9c60608980cff01b03fa054159e50230df6a7f223c0edb9172292e9314cb",
+  "hardware/cad/manufacturing/print_provenance.py": "10ab9d0688273573e7d4647b1f2abea23efcfe43a1d89a0ff11330fb04cf558a",
+  "hardware/cad/manufacturing/print_slicing.py": "61c6d39b363efec49e8d111c234c53dfbd9f2c60752bfb0cbe3d253906be1704",
+  "hardware/cad/manufacturing/printplan.py": "3bff04439c3a60ec89a1263b44f6a16c0eb42afe18b514d1207b59d8bfc294d0",
+  "hardware/cad/rig/rig_assembly.py": "13382c222d6bf56363f494279507f761381aa882d95a27409114b1bcb959f9be",
+  "hardware/cad/rig/rig_bench.py": "70c545bbc7fe5fee3d022fa219acb8e25dc074c6534fb19e7ee5c75ca64a9fca",
+  "hardware/cad/rig/rig_hardware.py": "5fa85d0973dc3fff49a4b6ddf7765c01fba193e70fcf102ae11dd58036d983fe",
+  "hardware/cad/rig/rig_integrity.py": "c361c7323b3c2fe461fd5d9c0af9edbee8a4dedfee3fd8ed0fe622e9013365ad",
+  "hardware/cad/rig/rig_parts.py": "4fb51ecb263971c06712696617e59c3bef59280db8bb3bff12ee906e8bd70143",
+  "hardware/cad/rig/rig_views.py": "de912fbdad7616f61c965786add7b296e830e60ae04b134a448cbc9182500709",
+  "hardware/cad/robot/assembly.py": "8da70c67e060884544d1b44c69153480a8a5e541f0f7caa3ea8aec87b0991e1a",
+  "hardware/cad/robot/assembly_checks.py": "33ee6454e3477586e2a2dc7af2901e60678ca61a567152d5d7e987bfde104122",
+  "hardware/cad/robot/cables.py": "26ff1e464439bfe776fa0a30fb511b36d8bbee56fdb92980fde49f82105da75a",
+  "hardware/cad/robot/electronics.py": "e3d322ee903366af22caa191dbc1aab80546a1c90aac886d1d87b7905af93daa",
+  "hardware/cad/robot/gmi.py": "13ee0da5ad9cc1399d6be16d661775633ae16b4ef872907d7c52ff3dc9b45269",
+  "hardware/cad/robot/interfaces.json": "a4842a317dd2e64e9b4e11d34376bc36c26e1ddf8435a4b16a85dae3cd730b73",
+  "hardware/cad/robot/parameters.json": "92cfeaa792a2466594852afeef08af70fe74335ce60f458bd976f62ec0a39e13",
+  "hardware/cad/turret/check_base_board_interfaces.py": "e66019c5d03b14239535af20eaf7aa6ca9db7884a72f01a39fe4182fdd7dc02e",
+  "hardware/cad/turret/check_base_board_print.py": "cdabcfec32a17ab901880ce6fa94f74398923fd0237758a2b6ee5b8d6deb8aeb",
+  "hardware/cad/turret/check_base_board_service.py": "56f07bb65cb5c103948b41e2d5e971a809401b3e7cf793da48317c8000050dc2",
+  "hardware/cad/turret/turret.py": "bba2ddcadb453fc99ad548aa3d3f912d0bf66b2d43eb4af59077b34873c04808",
+  "hardware/cad/turret/turret_assembly.py": "bd581546115d97277ccb320e122afc126a40ec494c8766eb8b0a64bb0a043a43",
+  "hardware/cad/turret/turret_base_board.py": "68fa770daf4d6568f253c103d8f89225c90eadb2a5a523e7afbf3e689fbd395e",
+  "hardware/cad/turret/turret_boards.py": "a10736535be770721bbd3ca59579d5854655026bbd3f4670a96d360b8f8deb71",
+  "hardware/cad/turret/turret_box.py": "9d3f6a82712f1449e03edafe78383fa0916ac0efa1740d0ea9dc6ed03a7ddafe",
+  "hardware/cad/turret/turret_carrier_interfaces.py": "d43e7f968fc16e51447bcbdc515cb4e6043ca8b169b406da4820785cf97eb04f",
+  "hardware/cad/turret/turret_carrier_support.py": "6ce4f816778c10a4d2e91c64b58ca8583c70f6ad443cd34fff9f36cf37b6438a",
+  "hardware/cad/turret/turret_dossier.py": "6b270d3dfc51a63b4acde60be01708d95fba39fbb69f0f4379f53e40605fae05",
+  "hardware/cad/turret/turret_gates.py": "d994b3a737cffc1dfbbb5b3b6a2a6d06dfaf906fe139c42d96e613d29257545f",
+  "hardware/cad/turret/turret_lidar.py": "1f892cc50a2508d7a79e2d8411dbd6d42a1e4b60951355400eee979879af235c",
+  "hardware/cad/turret/turret_limits.py": "a725c29197ef2908f00bac4e6d8b14815c3449196c4d0d15483719f0276b6b6e",
+  "hardware/cad/turret/turret_motion.py": "f3d40ab565a1121dcd46e32e8d4b907f44732f203aa67faa44bf359b8132ac9c",
+  "hardware/cad/turret/turret_mount.py": "19e6b657b4b29baf5937bc0e5814726a67cfa0c499311b65233c33824a20acef",
+  "hardware/cad/turret/turret_orders.py": "d8654ac8d7bc1ccc92a897741f336115e2065b39a45e2a94e5ce05cb36568ae7",
+  "hardware/cad/turret/turret_print.py": "7482db25ad8334a60ec4ee15e8606c20ef5a15e025c0310e1e64a831334cd54f",
+  "hardware/cad/turret/turret_snaps.py": "9dd5ed2fffeed0c8798e11836866725003fe3265e2bc2f915b56a543d98ad0c1",
+  "hardware/cad/turret/turret_stand.py": "5fb158d98b56c7273056a95c10238b05af2766e17ddcde8a7c684847983d3562",
+  "hardware/cad/turret/turret_studies.py": "faf8a0900752a39fdd38fdb8cccc20dc3cdd1ff82679d93d47886680ba9701ac",
+  "hardware/cad/turret/turret_tilt_range.py": "1852dedd5edb5a67b8198dc2bac888d10f505e96c399769f7a9e0aac84a94885",
+  "hardware/catalog/alternates.json": "9d5da650878fefa12654cdedae841d2daf22c1101c7f038018a75b8921d5ee3b",
+  "hardware/catalog/body.json": "2b0f3a5ef9313bead13b9bfdb1de4b15a7159bccfd1910b029608bceb8c4616f",
+  "hardware/catalog/designed-media-validation.json": "b31f669c36e93dc2d5e701f161fbd74374688688b21a8bacf6f93227e808a435",
+  "hardware/catalog/hardware.json": "af0f7f3bdce4ee93649e278106d00a93fe2ebea3569c057f1d2a04fe4b360015",
+  "hardware/catalog/images.json": "918f8c682e95ae0210f732197c0d9bd58d27c066a9cffc0037bee4284b795e73",
+  "hardware/catalog/index.json": "5e77d00c8ab4961f5da0bb2d5692a23170b9f4143e05d850d7b33fe36d70f334",
+  "hardware/catalog/interfaces.json": "3889bc34503444f389e7951d74944f37b7e57b0b2b3be68ed596b959e83a46af",
+  "hardware/catalog/leg_actuators.json": "b8ed3125cca22e9936b929fa1529395b1dead7a9585c21c63995bb294fa31bc5",
+  "hardware/catalog/lights.json": "7f8a4a2ebf819141ba8929257bce17a3868d5420fd34a4ee137e7d8b2ee51f78",
+  "hardware/catalog/materials.json": "f699e8ea644aeb4f66227f5e021a2a7996b477ef1a41d6048b7f638364ba5d1f",
+  "hardware/catalog/motor_drivers.json": "4b4d83c2ba6ded0127992de1fb01982e96d831a79864af73ff49ecad102704e3",
+  "hardware/catalog/power_electronics.json": "896ad5da63cb4cf56ebb38607e012343395e220d3c4a8d0a2275e9a614012c97",
+  "hardware/catalog/rig.json": "87b982f76287ec4141cdb043de880e985373ca8305a8cf30ed15d378f25879b5",
+  "hardware/catalog/sensors_compute.json": "7ba205b22b43195db0dcff85976a18f0a8405f782c3437e675122dbbc549f47a",
+  "hardware/catalog/sourcing.json": "a002bac6b795357a717ed0528ea6e2a561d774a7e608c35fee64fd8231370a12",
+  "hardware/catalog/turret.json": "4e0ab8a62f75e4da60e50e84dcddc85d2e462ffc0949bacdcdf60d7f4aade9f7",
+  "hardware/catalog/vendor-media-verification.json": "3025ca6b68918b33986078c8a8087f036a653f17c230accf665127fa3d72d733",
+  "hardware/catalog/wheel_motors.json": "e92baa60e433e177d87450145943c32bd6b60bebb97e1c1746354aa00f2dbc99",
+  "hardware/designs/default.json": "3dc7d04d0d6eeec81decefa360f3904b093f19515d6944910c2cb20c976db211",
+  "tests/hardware/body/test_body.py": "0d2a10e0a2876f2bdae7ce393eab4ce8414775a6a3e74d98217859d757418fd0",
+  "tests/hardware/legs/test_leg_loads.py": "f05c09f4719541fa8880dbee28ce01e4314ae5dba7a599e7eecb6240d94341a4",
+  "tests/hardware/turret/test_turret_gate_sources.py": "fb85a82ab0a322debc60b6b93a3b8018227949e80fb7d5bcc453171b0f397732",
+  "tests/hardware/turret/test_turret_snaps.py": "96afedabae5991a7d99eab3af5f324ae901589d7e92e45b2a36f32bc7a709fd6",
+  "tests/hardware/turret/test_turret_solids.py": "d03677019224ad4e95f8775f374010c450299daf67fd729f546a1ea458e87a31",
+  "tools/engineering/robot/robot_view.py": "2008d1b935203110c5218bb1fa8e660a94c7100ee3ef4a20622d6fc23920e40f"
+ },
+ "integrity": {
+  "joints": 61,
+  "screws": 151,
+  "joints_with_problems": [],
   "floating": {},
   "connectivity_pass": {
-   "P1": false,
-   "P2": false,
-   "P3": false
+   "P1": true,
+   "P2": true,
+   "P3": true
   },
   "clashes": 0
  },
@@ -862,21 +969,45 @@
   "poses_checked": [
    [
     102.0,
-    0.0
+    -0.0
+   ],
+   [
+    110.0,
+    -2.0
    ],
    [
     110.0,
     0.0
    ],
    [
+    110.0,
+    2.0
+   ],
+   [
+    130.0,
+    -6.0
+   ],
+   [
     130.0,
     0.0
+   ],
+   [
+    130.0,
+    6.0
+   ],
+   [
+    160.0,
+    -12.0
    ],
    [
     160.0,
     0.0
    ],
    [
+    160.0,
+    12.0
+   ],
+   [
     200.0,
     -20.0
    ],
@@ -890,7 +1021,7 @@
    ],
    [
     240.0,
-    -20.0
+    -27.0
    ],
    [
     240.0,
@@ -898,11 +1029,11 @@
    ],
    [
     240.0,
-    20.0
+    27.0
    ],
    [
     280.0,
-    -20.0
+    -33.0
    ],
    [
     280.0,
@@ -910,11 +1041,11 @@
    ],
    [
     280.0,
-    20.0
+    33.0
    ],
    [
     300.0,
-    -20.0
+    -35.0
    ],
    [
     300.0,
@@ -922,11 +1053,11 @@
    ],
    [
     300.0,
-    20.0
+    35.0
    ],
    [
     320.0,
-    -20.0
+    -29.0
    ],
    [
     320.0,
@@ -934,74 +1065,71 @@
    ],
    [
     320.0,
-    20.0
+    29.0
+   ],
+   [
+    350.0,
+    -19.0
    ],
    [
     350.0,
     0.0
    ],
    [
+    350.0,
+    19.0
+   ],
+   [
+    380.0,
+    -6.0
+   ],
+   [
     380.0,
     0.0
    ],
    [
+    380.0,
+    6.0
+   ],
+   [
     392.0,
-    0.0
+    -0.0
    ]
   ],
   "poses_past_a_stop": [],
-  "clashes": [
-   [
-    "L.hip_frame",
-    "cheek_left",
-    44.0,
-    [
-     102.0,
-     0.0
-    ]
-   ],
-   [
-    "L.hip_frame",
-    "cheek_nuts_left",
-    89.0,
-    [
-     102.0,
-     0.0
-    ]
-   ],
-   [
-    "R.hip_frame",
-    "cheek_right",
-    44.0,
-    [
-     102.0,
-     0.0
-    ]
-   ],
-   [
-    "R.hip_frame",
-    "cheek_nuts_right",
-    89.0,
-    [
-     102.0,
-     0.0
-    ]
-   ]
-  ],
+  "clashes": [],
   "nearest_moving_mm": [
    [
-    "upper_link_front",
-    "belly_plate",
-    25.06,
+    "knee_pin_front",
+    "end_pack_holder_front",
+    26.09,
     [
      280.0,
      0.0
     ]
    ],
    [
-    "upper_link_rear",
-    "belly_plate",
-    25.06,
+    "knee_pin_front",
+    "end_pack_holder_rear",
+    26.09,
+    [
+     280.0,
+     0.0
+    ]
+   ],
+   [
+    "knee_pin_rear",
+    "end_pack_holder_rear",
+    26.09,
+    [
+     280.0,
+     0.0
+    ]
+   ],
+   [
+    "knee_pin_rear",
+    "end_pack_holder_front",
+    26.09,
     [
      280.0,
      0.0
@@ -1010,73 +1138,55 @@
    [
     "knee_pin_front",
     "belly_plate",
-    28.36,
+    27.83,
     [
-     280.0,
-     0.0
+     200.0,
+     -20.0
     ]
    ],
    [
     "knee_pin_rear",
     "belly_plate",
-    28.36,
+    27.83,
     [
-     280.0,
-     0.0
-    ]
-   ],
-   [
-    "knee_nut_upper_front",
-    "belly_plate",
-    28.79,
-    [
-     280.0,
-     0.0
-    ]
-   ],
-   [
-    "knee_nut_upper_rear",
-    "belly_plate",
-    28.79,
-    [
-     280.0,
-     0.0
+     200.0,
+     20.0
     ]
    ],
    [
     "upper_link_front",
     "shell_front",
-    38.42,
+    38.29,
     [
-     102.0,
-     0.0
+     240.0,
+     27.0
     ]
    ],
    [
     "upper_link_front",
     "shell_rear",
-    38.42,
+    38.29,
     [
-     102.0,
-     0.0
+     240.0,
+     27.0
     ]
    ],
    [
     "upper_link_rear",
     "shell_rear",
-    38.42,
+    38.29,
     [
-     102.0,
-     0.0
+     240.0,
+     -27.0
     ]
    ],
    [
     "upper_link_rear",
     "shell_front",
-    38.42,
+    38.29,
     [
-     102.0,
-     0.0
+     240.0,
+     -27.0
     ]
    ],
    [
@@ -1085,7 +1195,7 @@
     63.65,
     [
      102.0,
-     0.0
+     -0.0
     ]
    ],
    [
@@ -1094,25 +1204,43 @@
     63.65,
     [
      102.0,
-     0.0
+     -0.0
     ]
    ],
    [
     "wheel_link",
     "shell_rear",
-    69.21,
+    68.94,
     [
-     102.0,
-     0.0
+     240.0,
+     -27.0
     ]
    ],
    [
     "wheel_link",
     "shell_front",
-    69.21,
+    68.94,
     [
-     102.0,
-     0.0
+     240.0,
+     -27.0
+    ]
+   ],
+   [
+    "screws_outputs",
+    "end_pack_holder_front",
+    74.18,
+    [
+     130.0,
+     -6.0
+    ]
+   ],
+   [
+    "screws_outputs",
+    "end_pack_holder_rear",
+    74.18,
+    [
+     130.0,
+     -6.0
     ]
    ]
   ],
@@ -1817,7 +1945,7 @@
      246.0,
      446.0
     ],
-    "mass_g": 1756.8,
+    "mass_g": 1756.6,
     "basis": "exports/turret/mount.json (the budget when larger); 1.757 kg, its centre 100.0 mm above the TM face (turret.json: 1.757 kg with 30 balls)",
     "group": "deck",
     "stage": "P2",
@@ -1828,114 +1956,96 @@
    {
     "name": "battery_front",
     "box": [
-     15.0,
-     153.0,
-     -43.5,
-     43.5,
-     -219.04,
-     -122.04
+     195.78,
+     286.77,
+     -48.5,
+     48.5,
+     -89.54,
+     47.46
     ],
     "mass_g": 1565.0,
-    "basis": "ENVELOPE, blocked on issue #20 (measure a real pack): a box from the DeWalt DCB547-XJ datasheet (138 x 87 x 97 mm incl. the rail tower); DeWalt US 3.45 lb = 1565 g (the conservative of 1.46-1.57 kg). No rail, latch, button or terminal is modelled and none is guessed",
+    "basis": "ENVELOPE: https://device.report/m/ece13665cf944f3420373a08d01f8946493f8ec6b33ccaa41fbd18d8d414dc6d.pdf#page=8; 1.565 kg retained conservative planning mass; AMKUS lists 1.45 kg; actual pack unweighed",
     "group": "battery",
     "stage": "P0",
     "catalog": "dewalt-dcb609",
-    "note": "DeWalt DCB609 FLEXVOLT 20V/60V MAX 9.0 Ah (20 V mode: 5S3P): slides out of the front door",
+    "note": "DeWalt DCB609 FLEXVOLT 20V/60V MAX 9.0 Ah: conditional +Z removal/-Z insertion; actual rail/latch/retention unmeasured",
     "keepout": false
    },
    {
     "name": "battery_rear",
     "box": [
-     -153.0,
-     -15.0,
-     -43.5,
-     43.5,
-     -219.04,
-     -122.04
+     -286.77,
+     -195.78,
+     -48.5,
+     48.5,
+     -89.54,
+     47.46
     ],
     "mass_g": 1565.0,
-    "basis": "ENVELOPE, blocked on issue #20 (measure a real pack): a box from the DeWalt DCB547-XJ datasheet (138 x 87 x 97 mm incl. the rail tower); DeWalt US 3.45 lb = 1565 g (the conservative of 1.46-1.57 kg). No rail, latch, button or terminal is modelled and none is guessed",
+    "basis": "ENVELOPE: https://device.report/m/ece13665cf944f3420373a08d01f8946493f8ec6b33ccaa41fbd18d8d414dc6d.pdf#page=8; 1.565 kg retained conservative planning mass; AMKUS lists 1.45 kg; actual pack unweighed",
     "group": "battery",
     "stage": "P0",
     "catalog": "dewalt-dcb609",
-    "note": "DeWalt DCB609 FLEXVOLT 20V/60V MAX 9.0 Ah (20 V mode: 5S3P): slides out of the rear door",
+    "note": "DeWalt DCB609 FLEXVOLT 20V/60V MAX 9.0 Ah: conditional +Z removal/-Z insertion; actual rail/latch/retention unmeasured",
     "keepout": false
    },
    {
     "name": "battery_adapter_front",
     "box": [
-     53.0,
-     153.0,
+     170.78,
+     195.78,
      -36.0,
      36.0,
-     -122.04,
-     -97.04
+     -52.54,
+     47.46
     ],
-    "mass_g": 70.0,
-    "basis": "ENVELOPE, blocked on issue #20 (measure a real adapter): a guessed box; Terrafirma publishes no drawing, so its rail, catch, holes and lead exit are not modelled",
+    "mass_g": 150.0,
+    "basis": "ENVELOPE: unmeasured Azocek B0CDGR4Y8K; 100x72x25 mm reservation and 150 g assumed mass, not a specification",
     "group": "battery",
     "stage": "P0",
-    "catalog": "terrafirma-dewalt-20v-adapter-10awg",
-    "note": "the front pack's rail adapter (10 AWG leads, 30 A), screwed to its printed plate",
+    "catalog": "azocek-dewalt-adapter-b0cdgr4y8k",
+    "note": "front Azocek adapter reservation; mounting holes, latch and ratings unverified",
     "keepout": false
    },
    {
     "name": "battery_adapter_rear",
     "box": [
-     -153.0,
-     -53.0,
+     -195.78,
+     -170.78,
      -36.0,
      36.0,
-     -122.04,
-     -97.04
+     -52.54,
+     47.46
     ],
-    "mass_g": 70.0,
-    "basis": "ENVELOPE, blocked on issue #20 (measure a real adapter): a guessed box; Terrafirma publishes no drawing, so its rail, catch, holes and lead exit are not modelled",
+    "mass_g": 150.0,
+    "basis": "ENVELOPE: unmeasured Azocek B0CDGR4Y8K; 100x72x25 mm reservation and 150 g assumed mass, not a specification",
     "group": "battery",
     "stage": "P0",
-    "catalog": "terrafirma-dewalt-20v-adapter-10awg",
-    "note": "the rear pack's rail adapter (10 AWG leads, 30 A), screwed to its printed plate",
+    "catalog": "azocek-dewalt-adapter-b0cdgr4y8k",
+    "note": "rear Azocek adapter reservation; mounting holes, latch and ratings unverified",
     "keepout": false
-   },
-   {
-    "name": "battery_bay",
-    "box": [
-     -159.0,
-     159.0,
-     -51.2,
-     51.2,
-     -271.64,
-     -93.04
-    ],
-    "mass_g": 0,
-    "basis": "",
-    "group": "frame",
-    "stage": "P1",
-    "catalog": "",
-    "note": "the bay (floor, sides, rails, doors, skids)",
-    "keepout": true
    }
   ]
  },
  "mass": {
   "P1": {
    "stage": "P1",
-   "total_kg": 35.31,
+   "total_kg": 35.25,
    "com_mm": [
     3.2,
     -1.1,
-    -77.2
+    -60.6
    ],
    "groups_kg": {
     "legs": 23.034,
-    "frame": 4.921,
+    "frame": 4.703,
     "compute": 1.513,
     "power": 1.739,
     "deck": 0.83,
-    "battery": 3.27
+    "battery": 3.43
    },
    "legs_kg": 23.03,
-   "body_and_head_kg": 12.27,
+   "body_and_head_kg": 12.22,
    "design": {
     "design_mass_kg": 37.5,
     "design_half_mass_kg": 18.75,
@@ -2129,23 +2239,23 @@
   },
   "P3": {
    "stage": "P3",
-   "total_kg": 38.31,
+   "total_kg": 38.24,
    "com_mm": [
     1.3,
     -1.0,
-    -50.7
+    -35.0
    ],
    "groups_kg": {
     "legs": 23.034,
-    "frame": 5.056,
-    "shell": 1.11,
+    "frame": 4.837,
+    "shell": 1.104,
     "compute": 1.513,
     "power": 1.739,
     "deck": 2.587,
-    "battery": 3.27
+    "battery": 3.43
    },
    "legs_kg": 23.03,
-   "body_and_head_kg": 15.27,
+   "body_and_head_kg": 15.21,
    "design": {
     "design_mass_kg": 37.5,
     "design_half_mass_kg": 18.75,
@@ -2337,29 +2447,5 @@
     }
    ]
   }
- },
- "pictures": [
-  "body-p1-iso.png",
-  "body-p1-front.png",
-  "body-p1-side.png",
-  "body-p1-rear.png",
-  "body-frame-iso.png",
-  "body-spine-iso.png",
-  "body-p3-iso.png",
-  "body-p3-front.png",
-  "body-p3-rear.png",
-  "body-p3-side.png",
-  "body-p1-crouch-side.png",
-  "body-p1-tall-side.png",
-  "flat-cheek.png",
-  "flat-floor_tray.png",
-  "flat-belly_plate.png",
-  "flat-deck.png",
-  "flat-compute_pallet.png",
-  "flat-turret_plate.png",
-  "flat-power_plate.png",
-  "flat-bus_bar.png",
-  "flat-bay_floor.png",
-  "flat-bay_side.png"
- ]
+ }
 }

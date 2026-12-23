@@ -1,14 +1,2231 @@
 {
   "schema": "cadagent.gate/1",
   "gate": "fasteners",
-  "pass": true,
-  "status": "pass",
+  "pass": false,
+  "status": "fail",
   "counts": {
-    "pass": 35,
-    "warn": 0,
-    "fail": 0
+    "pass": 85,
+    "warn": 2,
+    "fail": 4
   },
   "checks": [
+    {
+      "id": "fastener:base_board_screws#0:seat",
+      "status": "pass",
+      "message": "the head bears on base_board all round",
+      "parts": [
+        "base_board",
+        "base_board_screws#0"
+      ],
+      "evidence": {
+        "first_hit": [
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          }
+        ],
+        "seat_gap_mm": [
+          0.0,
+          0.0
+        ],
+        "head": {
+          "r_mm": 2.75,
+          "h_mm": 3.0,
+          "source": "solid"
+        }
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#0:stack",
+      "status": "pass",
+      "message": "base_board clamped in contact, grip 1.60 mm",
+      "parts": [
+        "base_board",
+        "base_board_screws#0"
+      ],
+      "evidence": {
+        "angles": [
+          {
+            "angle": 0,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 1,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 2,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 3,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 4,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 5,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 6,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 7,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          }
+        ],
+        "grip_mm": 1.6
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#0:holes",
+      "status": "pass",
+      "message": "clearance holes on the axis through base_board",
+      "parts": [
+        "base_board_screws#0"
+      ],
+      "evidence": {
+        "holes": {
+          "base_board": {
+            "radius_mm": 1.6,
+            "point": [
+              46.56,
+              -20.8,
+              9.0
+            ],
+            "open_to_mm": 3.75
+          }
+        }
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#0:engagement",
+      "status": "pass",
+      "message": "4.40 mm engaged in base_board_inserts (8.8 threads), minimum 2.40",
+      "parts": [
+        "base_board_inserts#0",
+        "base_board_screws#0"
+      ],
+      "evidence": {
+        "thread_start_mm": 1.6,
+        "thread_end_mm": 7.34,
+        "engagement_mm": 4.4,
+        "thread_stretches": [
+          [
+            1.6,
+            7.34
+          ]
+        ],
+        "bridge_mm": 0.75,
+        "min_engagement_mm": 2.4,
+        "min_source": "default 0.8 d",
+        "pitch_mm": 0.5,
+        "probe_radius_mm": 1.38,
+        "threads": 8.8
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#0:tip",
+      "status": "pass",
+      "message": "tip clear: 2.10 mm to base_board_carrier",
+      "parts": [
+        "base_board_screws#0"
+      ],
+      "evidence": {
+        "next_solid": {
+          "part": "base_board_carrier",
+          "t_mm": 8.1
+        },
+        "tip_t_mm": 6.0,
+        "tip_clearance_mm": 2.1,
+        "min_tip_clearance_mm": 0.5,
+        "probe_end_t_mm": 16.0
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#0:length",
+      "status": "pass",
+      "message": "6 mm fits the stack (4.00..7.60)",
+      "parts": [
+        "base_board_screws#0"
+      ],
+      "evidence": {
+        "fits_mm": [
+          4.0,
+          7.6
+        ],
+        "limited_by": "base_board_carrier",
+        "stock_that_fits_mm": [
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ],
+        "length_mm": 6.0,
+        "record_length_mm": 6.0,
+        "thread_depth_required_mm": 4.4
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#0:tool",
+      "status": "fail",
+      "message": "the base driver envelope hits slip_ring 32.55 mm from the head (93.631 mm\u00b3) (at step 54)",
+      "parts": [
+        "base_board_screws#0",
+        "slip_ring"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 54,
+        "step_fit": "base_board",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [
+          {
+            "part": "slip_ring",
+            "state": "overlapping",
+            "overlap_mm3": 93.630534,
+            "from_head_mm": 32.5528
+          }
+        ],
+        "service_blocked": [
+          {
+            "part": "pan_base",
+            "state": "overlapping",
+            "overlap_mm3": 7993.338395,
+            "from_head_mm": 13.6697
+          },
+          {
+            "part": "bumper_ring",
+            "state": "overlapping",
+            "overlap_mm3": 1353.842356,
+            "from_head_mm": 115.384
+          },
+          {
+            "part": "ring_carrier",
+            "state": "overlapping",
+            "overlap_mm3": 2644.070931,
+            "from_head_mm": 17.6376
+          },
+          {
+            "part": "stand_box",
+            "state": "overlapping",
+            "overlap_mm3": 3335.46281,
+            "from_head_mm": 60.0
+          }
+        ],
+        "clear": false,
+        "present_count": 95
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#1:seat",
+      "status": "pass",
+      "message": "the head bears on base_board all round",
+      "parts": [
+        "base_board",
+        "base_board_screws#1"
+      ],
+      "evidence": {
+        "first_hit": [
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          }
+        ],
+        "seat_gap_mm": [
+          0.0,
+          0.0
+        ],
+        "head": {
+          "r_mm": 2.75,
+          "h_mm": 3.0,
+          "source": "solid"
+        }
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#1:stack",
+      "status": "pass",
+      "message": "base_board clamped in contact, grip 1.60 mm",
+      "parts": [
+        "base_board",
+        "base_board_screws#1"
+      ],
+      "evidence": {
+        "angles": [
+          {
+            "angle": 0,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 1,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 2,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 3,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 4,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 5,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 6,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 7,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          }
+        ],
+        "grip_mm": 1.6
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#1:holes",
+      "status": "pass",
+      "message": "clearance holes on the axis through base_board",
+      "parts": [
+        "base_board_screws#1"
+      ],
+      "evidence": {
+        "holes": {
+          "base_board": {
+            "radius_mm": 1.6,
+            "point": [
+              46.56,
+              -20.8,
+              33.0
+            ],
+            "open_to_mm": 3.75
+          }
+        }
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#1:engagement",
+      "status": "pass",
+      "message": "4.40 mm engaged in base_board_inserts (8.8 threads), minimum 2.40",
+      "parts": [
+        "base_board_inserts#1",
+        "base_board_screws#1"
+      ],
+      "evidence": {
+        "thread_start_mm": 1.6,
+        "thread_end_mm": 7.34,
+        "engagement_mm": 4.4,
+        "thread_stretches": [
+          [
+            1.6,
+            7.34
+          ]
+        ],
+        "bridge_mm": 0.75,
+        "min_engagement_mm": 2.4,
+        "min_source": "default 0.8 d",
+        "pitch_mm": 0.5,
+        "probe_radius_mm": 1.38,
+        "threads": 8.8
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#1:tip",
+      "status": "pass",
+      "message": "tip clear: 2.10 mm to base_board_carrier",
+      "parts": [
+        "base_board_screws#1"
+      ],
+      "evidence": {
+        "next_solid": {
+          "part": "base_board_carrier",
+          "t_mm": 8.1
+        },
+        "tip_t_mm": 6.0,
+        "tip_clearance_mm": 2.1,
+        "min_tip_clearance_mm": 0.5,
+        "probe_end_t_mm": 16.0
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#1:length",
+      "status": "pass",
+      "message": "6 mm fits the stack (4.00..7.60)",
+      "parts": [
+        "base_board_screws#1"
+      ],
+      "evidence": {
+        "fits_mm": [
+          4.0,
+          7.6
+        ],
+        "limited_by": "base_board_carrier",
+        "stock_that_fits_mm": [
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ],
+        "length_mm": 6.0,
+        "record_length_mm": 6.0,
+        "thread_depth_required_mm": 4.4
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#1:tool",
+      "status": "fail",
+      "message": "the base driver envelope hits pan_ring 27.63 mm from the head (862.834 mm\u00b3); the base driver envelope hits pan_spacer 60.00 mm from the head (193.155 mm\u00b3); the base driver envelope hits pan_servo 83.70 mm from the head (15.807 mm\u00b3); the base driver envelope hits pan_bearing 60.00 mm from the head (397.456 mm\u00b3); the base driver envelope hits pan_bearing_inner 60.00 mm from the head (51.070 mm\u00b3); the base driver envelope hits circlip_50 22.55 mm from the head (306.148 mm\u00b3) (at step 54)",
+      "parts": [
+        "base_board_screws#1",
+        "circlip_50",
+        "pan_bearing",
+        "pan_bearing_inner",
+        "pan_ring",
+        "pan_servo",
+        "pan_spacer"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 54,
+        "step_fit": "base_board",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [
+          {
+            "part": "pan_ring",
+            "state": "overlapping",
+            "overlap_mm3": 862.833766,
+            "from_head_mm": 27.6317
+          },
+          {
+            "part": "pan_spacer",
+            "state": "overlapping",
+            "overlap_mm3": 193.155022,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "pan_servo",
+            "state": "overlapping",
+            "overlap_mm3": 15.806553,
+            "from_head_mm": 83.7
+          },
+          {
+            "part": "pan_bearing",
+            "state": "overlapping",
+            "overlap_mm3": 397.456261,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "pan_bearing_inner",
+            "state": "overlapping",
+            "overlap_mm3": 51.069895,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "circlip_50",
+            "state": "overlapping",
+            "overlap_mm3": 306.147951,
+            "from_head_mm": 22.5454
+          }
+        ],
+        "service_blocked": [
+          {
+            "part": "pan_base",
+            "state": "overlapping",
+            "overlap_mm3": 3486.353143,
+            "from_head_mm": 13.6697
+          }
+        ],
+        "clear": false,
+        "present_count": 95
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#2:seat",
+      "status": "pass",
+      "message": "the head bears on base_board all round",
+      "parts": [
+        "base_board",
+        "base_board_screws#2"
+      ],
+      "evidence": {
+        "first_hit": [
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          }
+        ],
+        "seat_gap_mm": [
+          0.0,
+          0.0
+        ],
+        "head": {
+          "r_mm": 2.75,
+          "h_mm": 3.0,
+          "source": "solid"
+        }
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#2:stack",
+      "status": "pass",
+      "message": "base_board clamped in contact, grip 1.60 mm",
+      "parts": [
+        "base_board",
+        "base_board_screws#2"
+      ],
+      "evidence": {
+        "angles": [
+          {
+            "angle": 0,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 1,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 2,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 3,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 4,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 5,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 6,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 7,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          }
+        ],
+        "grip_mm": 1.6
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#2:holes",
+      "status": "pass",
+      "message": "clearance holes on the axis through base_board",
+      "parts": [
+        "base_board_screws#2"
+      ],
+      "evidence": {
+        "holes": {
+          "base_board": {
+            "radius_mm": 1.6,
+            "point": [
+              46.56,
+              24.0,
+              9.0
+            ],
+            "open_to_mm": 3.75
+          }
+        }
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#2:engagement",
+      "status": "pass",
+      "message": "4.40 mm engaged in base_board_inserts (8.8 threads), minimum 2.40",
+      "parts": [
+        "base_board_inserts#2",
+        "base_board_screws#2"
+      ],
+      "evidence": {
+        "thread_start_mm": 1.6,
+        "thread_end_mm": 7.34,
+        "engagement_mm": 4.4,
+        "thread_stretches": [
+          [
+            1.6,
+            7.34
+          ]
+        ],
+        "bridge_mm": 0.75,
+        "min_engagement_mm": 2.4,
+        "min_source": "default 0.8 d",
+        "pitch_mm": 0.5,
+        "probe_radius_mm": 1.38,
+        "threads": 8.8
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#2:tip",
+      "status": "pass",
+      "message": "tip clear: 2.10 mm to base_board_carrier",
+      "parts": [
+        "base_board_screws#2"
+      ],
+      "evidence": {
+        "next_solid": {
+          "part": "base_board_carrier",
+          "t_mm": 8.1
+        },
+        "tip_t_mm": 6.0,
+        "tip_clearance_mm": 2.1,
+        "min_tip_clearance_mm": 0.5,
+        "probe_end_t_mm": 16.0
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#2:length",
+      "status": "pass",
+      "message": "6 mm fits the stack (4.00..7.60)",
+      "parts": [
+        "base_board_screws#2"
+      ],
+      "evidence": {
+        "fits_mm": [
+          4.0,
+          7.6
+        ],
+        "limited_by": "base_board_carrier",
+        "stock_that_fits_mm": [
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ],
+        "length_mm": 6.0,
+        "record_length_mm": 6.0,
+        "thread_depth_required_mm": 4.4
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#2:tool",
+      "status": "fail",
+      "message": "the base driver envelope hits pan_servo 83.70 mm from the head (4087.813 mm\u00b3); the base driver envelope hits slip_ring 32.55 mm from the head (93.631 mm\u00b3) (at step 54)",
+      "parts": [
+        "base_board_screws#2",
+        "pan_servo",
+        "slip_ring"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 54,
+        "step_fit": "base_board",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [
+          {
+            "part": "pan_servo",
+            "state": "overlapping",
+            "overlap_mm3": 4087.812964,
+            "from_head_mm": 83.7
+          },
+          {
+            "part": "slip_ring",
+            "state": "overlapping",
+            "overlap_mm3": 93.630533,
+            "from_head_mm": 32.5528
+          }
+        ],
+        "service_blocked": [
+          {
+            "part": "pan_base",
+            "state": "overlapping",
+            "overlap_mm3": 10660.983234,
+            "from_head_mm": 13.6697
+          },
+          {
+            "part": "bumper_ring",
+            "state": "overlapping",
+            "overlap_mm3": 1353.842336,
+            "from_head_mm": 115.384
+          },
+          {
+            "part": "ring_carrier",
+            "state": "overlapping",
+            "overlap_mm3": 3026.719872,
+            "from_head_mm": 17.6376
+          },
+          {
+            "part": "stand_box",
+            "state": "overlapping",
+            "overlap_mm3": 3335.462809,
+            "from_head_mm": 60.0
+          }
+        ],
+        "clear": false,
+        "present_count": 95
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#3:seat",
+      "status": "pass",
+      "message": "the head bears on base_board all round",
+      "parts": [
+        "base_board",
+        "base_board_screws#3"
+      ],
+      "evidence": {
+        "first_hit": [
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board",
+            "t_mm": 0.0
+          }
+        ],
+        "seat_gap_mm": [
+          0.0,
+          0.0
+        ],
+        "head": {
+          "r_mm": 2.75,
+          "h_mm": 3.0,
+          "source": "solid"
+        }
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#3:stack",
+      "status": "pass",
+      "message": "base_board clamped in contact, grip 1.60 mm",
+      "parts": [
+        "base_board",
+        "base_board_screws#3"
+      ],
+      "evidence": {
+        "angles": [
+          {
+            "angle": 0,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 1,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 2,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 3,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 4,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 5,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 6,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          },
+          {
+            "angle": 7,
+            "ok": true,
+            "order": [
+              "base_board"
+            ],
+            "grip_mm": 1.6
+          }
+        ],
+        "grip_mm": 1.6
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#3:holes",
+      "status": "pass",
+      "message": "clearance holes on the axis through base_board",
+      "parts": [
+        "base_board_screws#3"
+      ],
+      "evidence": {
+        "holes": {
+          "base_board": {
+            "radius_mm": 1.6,
+            "point": [
+              46.56,
+              24.0,
+              33.0
+            ],
+            "open_to_mm": 3.75
+          }
+        }
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#3:engagement",
+      "status": "pass",
+      "message": "4.40 mm engaged in base_board_inserts (8.8 threads), minimum 2.40",
+      "parts": [
+        "base_board_inserts#3",
+        "base_board_screws#3"
+      ],
+      "evidence": {
+        "thread_start_mm": 1.6,
+        "thread_end_mm": 7.34,
+        "engagement_mm": 4.4,
+        "thread_stretches": [
+          [
+            1.6,
+            7.34
+          ]
+        ],
+        "bridge_mm": 0.75,
+        "min_engagement_mm": 2.4,
+        "min_source": "default 0.8 d",
+        "pitch_mm": 0.5,
+        "probe_radius_mm": 1.38,
+        "threads": 8.8
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#3:tip",
+      "status": "pass",
+      "message": "tip clear: 2.10 mm to base_board_carrier",
+      "parts": [
+        "base_board_screws#3"
+      ],
+      "evidence": {
+        "next_solid": {
+          "part": "base_board_carrier",
+          "t_mm": 8.1
+        },
+        "tip_t_mm": 6.0,
+        "tip_clearance_mm": 2.1,
+        "min_tip_clearance_mm": 0.5,
+        "probe_end_t_mm": 16.0
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#3:length",
+      "status": "pass",
+      "message": "6 mm fits the stack (4.00..7.60)",
+      "parts": [
+        "base_board_screws#3"
+      ],
+      "evidence": {
+        "fits_mm": [
+          4.0,
+          7.6
+        ],
+        "limited_by": "base_board_carrier",
+        "stock_that_fits_mm": [
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ],
+        "length_mm": 6.0,
+        "record_length_mm": 6.0,
+        "thread_depth_required_mm": 4.4
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#3:tool",
+      "status": "fail",
+      "message": "the base driver envelope hits pan_ring 27.63 mm from the head (862.834 mm\u00b3); the base driver envelope hits pan_spacer 60.00 mm from the head (193.155 mm\u00b3); the base driver envelope hits pan_servo 83.70 mm from the head (12124.584 mm\u00b3); the base driver envelope hits pan_bearing 60.00 mm from the head (397.456 mm\u00b3); the base driver envelope hits pan_bearing_inner 60.00 mm from the head (51.070 mm\u00b3); the base driver envelope hits circlip_50 22.55 mm from the head (306.196 mm\u00b3) (at step 54)",
+      "parts": [
+        "base_board_screws#3",
+        "circlip_50",
+        "pan_bearing",
+        "pan_bearing_inner",
+        "pan_ring",
+        "pan_servo",
+        "pan_spacer"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 54,
+        "step_fit": "base_board",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [
+          {
+            "part": "pan_ring",
+            "state": "overlapping",
+            "overlap_mm3": 862.833779,
+            "from_head_mm": 27.6317
+          },
+          {
+            "part": "pan_spacer",
+            "state": "overlapping",
+            "overlap_mm3": 193.155022,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "pan_servo",
+            "state": "overlapping",
+            "overlap_mm3": 12124.584147,
+            "from_head_mm": 83.7
+          },
+          {
+            "part": "pan_bearing",
+            "state": "overlapping",
+            "overlap_mm3": 397.456263,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "pan_bearing_inner",
+            "state": "overlapping",
+            "overlap_mm3": 51.069895,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "circlip_50",
+            "state": "overlapping",
+            "overlap_mm3": 306.196252,
+            "from_head_mm": 22.5454
+          }
+        ],
+        "service_blocked": [
+          {
+            "part": "pan_base",
+            "state": "overlapping",
+            "overlap_mm3": 7264.326255,
+            "from_head_mm": 13.6697
+          }
+        ],
+        "clear": false,
+        "present_count": 95
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#0:seat",
+      "status": "pass",
+      "message": "the head bears on base_board_carrier all round",
+      "parts": [
+        "base_board_carrier",
+        "base_carrier_screws#0"
+      ],
+      "evidence": {
+        "first_hit": [
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          }
+        ],
+        "seat_gap_mm": [
+          0.0,
+          0.0
+        ],
+        "head": {
+          "r_mm": 2.75,
+          "h_mm": 3.0,
+          "source": "solid"
+        }
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#0:stack",
+      "status": "pass",
+      "message": "base_board_carrier clamped in contact, grip 3.00 mm",
+      "parts": [
+        "base_board_carrier",
+        "base_carrier_screws#0"
+      ],
+      "evidence": {
+        "angles": [
+          {
+            "angle": 0,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 1,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 2,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 3,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 4,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 5,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 6,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 7,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          }
+        ],
+        "grip_mm": 3.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#0:holes",
+      "status": "pass",
+      "message": "clearance holes on the axis through base_board_carrier",
+      "parts": [
+        "base_carrier_screws#0"
+      ],
+      "evidence": {
+        "holes": {
+          "base_board_carrier": {
+            "radius_mm": 1.7,
+            "point": [
+              55.7,
+              -29.3,
+              9.0
+            ],
+            "open_to_mm": 3.75
+          }
+        }
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#0:engagement",
+      "status": "pass",
+      "message": "5.00 mm engaged in base_carrier_inserts (10.0 threads), minimum 2.40",
+      "parts": [
+        "base_carrier_inserts#0",
+        "base_carrier_screws#0"
+      ],
+      "evidence": {
+        "thread_start_mm": 3.0,
+        "thread_end_mm": 8.74,
+        "engagement_mm": 5.0,
+        "thread_stretches": [
+          [
+            3.0,
+            8.74
+          ]
+        ],
+        "bridge_mm": 0.75,
+        "min_engagement_mm": 2.4,
+        "min_source": "default 0.8 d",
+        "pitch_mm": 0.5,
+        "probe_radius_mm": 1.38,
+        "threads": 10.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#0:tip",
+      "status": "pass",
+      "message": "tip clear: 1.50 mm to pan_base",
+      "parts": [
+        "base_carrier_screws#0"
+      ],
+      "evidence": {
+        "next_solid": {
+          "part": "pan_base",
+          "t_mm": 9.5
+        },
+        "tip_t_mm": 8.0,
+        "tip_clearance_mm": 1.5,
+        "min_tip_clearance_mm": 0.5,
+        "probe_end_t_mm": 18.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#0:length",
+      "status": "pass",
+      "message": "8 mm fits the stack (5.40..9.00)",
+      "parts": [
+        "base_carrier_screws#0"
+      ],
+      "evidence": {
+        "fits_mm": [
+          5.4,
+          9.0
+        ],
+        "limited_by": "pan_base",
+        "stock_that_fits_mm": [
+          6.0,
+          7.0,
+          8.0
+        ],
+        "length_mm": 8.0,
+        "record_length_mm": 8.0,
+        "thread_depth_required_mm": 5.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#0:tool",
+      "status": "warn",
+      "message": "the base driver reaches the head at step 56, but bumper_ring (fitted later) must come off before it can be removed",
+      "parts": [
+        "base_carrier_screws#0",
+        "bumper_ring"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 56,
+        "step_fit": "base_carrier_inserts",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [],
+        "service_blocked": [
+          {
+            "part": "bumper_ring",
+            "state": "overlapping",
+            "overlap_mm3": 144.578791,
+            "from_head_mm": 13.4129
+          }
+        ],
+        "clear": true,
+        "present_count": 104
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#1:seat",
+      "status": "pass",
+      "message": "the head bears on base_board_carrier all round",
+      "parts": [
+        "base_board_carrier",
+        "base_carrier_screws#1"
+      ],
+      "evidence": {
+        "first_hit": [
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          }
+        ],
+        "seat_gap_mm": [
+          0.0,
+          0.0
+        ],
+        "head": {
+          "r_mm": 2.75,
+          "h_mm": 3.0,
+          "source": "solid"
+        }
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#1:stack",
+      "status": "pass",
+      "message": "base_board_carrier clamped in contact, grip 3.00 mm",
+      "parts": [
+        "base_board_carrier",
+        "base_carrier_screws#1"
+      ],
+      "evidence": {
+        "angles": [
+          {
+            "angle": 0,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 1,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 2,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 3,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 4,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 5,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 6,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 7,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          }
+        ],
+        "grip_mm": 3.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#1:holes",
+      "status": "pass",
+      "message": "clearance holes on the axis through base_board_carrier",
+      "parts": [
+        "base_carrier_screws#1"
+      ],
+      "evidence": {
+        "holes": {
+          "base_board_carrier": {
+            "radius_mm": 1.7,
+            "point": [
+              55.7,
+              -29.3,
+              33.0
+            ],
+            "open_to_mm": 3.75
+          }
+        }
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#1:engagement",
+      "status": "pass",
+      "message": "5.00 mm engaged in base_carrier_inserts (10.0 threads), minimum 2.40",
+      "parts": [
+        "base_carrier_inserts#1",
+        "base_carrier_screws#1"
+      ],
+      "evidence": {
+        "thread_start_mm": 3.0,
+        "thread_end_mm": 8.74,
+        "engagement_mm": 5.0,
+        "thread_stretches": [
+          [
+            3.0,
+            8.74
+          ]
+        ],
+        "bridge_mm": 0.75,
+        "min_engagement_mm": 2.4,
+        "min_source": "default 0.8 d",
+        "pitch_mm": 0.5,
+        "probe_radius_mm": 1.38,
+        "threads": 10.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#1:tip",
+      "status": "pass",
+      "message": "tip clear: 1.50 mm to pan_base",
+      "parts": [
+        "base_carrier_screws#1"
+      ],
+      "evidence": {
+        "next_solid": {
+          "part": "pan_base",
+          "t_mm": 9.5
+        },
+        "tip_t_mm": 8.0,
+        "tip_clearance_mm": 1.5,
+        "min_tip_clearance_mm": 0.5,
+        "probe_end_t_mm": 18.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#1:length",
+      "status": "pass",
+      "message": "8 mm fits the stack (5.40..9.00)",
+      "parts": [
+        "base_carrier_screws#1"
+      ],
+      "evidence": {
+        "fits_mm": [
+          5.4,
+          9.0
+        ],
+        "limited_by": "pan_base",
+        "stock_that_fits_mm": [
+          6.0,
+          7.0,
+          8.0
+        ],
+        "length_mm": 8.0,
+        "record_length_mm": 8.0,
+        "thread_depth_required_mm": 5.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#1:tool",
+      "status": "pass",
+      "message": "the base driver reaches the head at step 56",
+      "parts": [
+        "base_carrier_screws#1"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 56,
+        "step_fit": "base_carrier_inserts",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [],
+        "service_blocked": [],
+        "clear": true,
+        "present_count": 104
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#2:seat",
+      "status": "pass",
+      "message": "the head bears on base_board_carrier all round",
+      "parts": [
+        "base_board_carrier",
+        "base_carrier_screws#2"
+      ],
+      "evidence": {
+        "first_hit": [
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          }
+        ],
+        "seat_gap_mm": [
+          0.0,
+          0.0
+        ],
+        "head": {
+          "r_mm": 2.75,
+          "h_mm": 3.0,
+          "source": "solid"
+        }
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#2:stack",
+      "status": "pass",
+      "message": "base_board_carrier clamped in contact, grip 3.00 mm",
+      "parts": [
+        "base_board_carrier",
+        "base_carrier_screws#2"
+      ],
+      "evidence": {
+        "angles": [
+          {
+            "angle": 0,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 1,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 2,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 3,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 4,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 5,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 6,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 7,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          }
+        ],
+        "grip_mm": 3.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#2:holes",
+      "status": "pass",
+      "message": "clearance holes on the axis through base_board_carrier",
+      "parts": [
+        "base_carrier_screws#2"
+      ],
+      "evidence": {
+        "holes": {
+          "base_board_carrier": {
+            "radius_mm": 1.7,
+            "point": [
+              55.7,
+              32.7,
+              9.0
+            ],
+            "open_to_mm": 3.75
+          }
+        }
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#2:engagement",
+      "status": "pass",
+      "message": "5.00 mm engaged in base_carrier_inserts (10.0 threads), minimum 2.40",
+      "parts": [
+        "base_carrier_inserts#2",
+        "base_carrier_screws#2"
+      ],
+      "evidence": {
+        "thread_start_mm": 3.0,
+        "thread_end_mm": 8.74,
+        "engagement_mm": 5.0,
+        "thread_stretches": [
+          [
+            3.0,
+            8.74
+          ]
+        ],
+        "bridge_mm": 0.75,
+        "min_engagement_mm": 2.4,
+        "min_source": "default 0.8 d",
+        "pitch_mm": 0.5,
+        "probe_radius_mm": 1.38,
+        "threads": 10.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#2:tip",
+      "status": "pass",
+      "message": "tip clear: 1.50 mm to pan_base",
+      "parts": [
+        "base_carrier_screws#2"
+      ],
+      "evidence": {
+        "next_solid": {
+          "part": "pan_base",
+          "t_mm": 9.5
+        },
+        "tip_t_mm": 8.0,
+        "tip_clearance_mm": 1.5,
+        "min_tip_clearance_mm": 0.5,
+        "probe_end_t_mm": 18.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#2:length",
+      "status": "pass",
+      "message": "8 mm fits the stack (5.40..9.00)",
+      "parts": [
+        "base_carrier_screws#2"
+      ],
+      "evidence": {
+        "fits_mm": [
+          5.4,
+          9.0
+        ],
+        "limited_by": "pan_base",
+        "stock_that_fits_mm": [
+          6.0,
+          7.0,
+          8.0
+        ],
+        "length_mm": 8.0,
+        "record_length_mm": 8.0,
+        "thread_depth_required_mm": 5.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#2:tool",
+      "status": "warn",
+      "message": "the base driver reaches the head at step 56, but bumper_ring (fitted later) must come off before it can be removed",
+      "parts": [
+        "base_carrier_screws#2",
+        "bumper_ring"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 56,
+        "step_fit": "base_carrier_inserts",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [],
+        "service_blocked": [
+          {
+            "part": "bumper_ring",
+            "state": "overlapping",
+            "overlap_mm3": 144.578791,
+            "from_head_mm": 13.4129
+          }
+        ],
+        "clear": true,
+        "present_count": 104
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#3:seat",
+      "status": "pass",
+      "message": "the head bears on base_board_carrier all round",
+      "parts": [
+        "base_board_carrier",
+        "base_carrier_screws#3"
+      ],
+      "evidence": {
+        "first_hit": [
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          },
+          {
+            "part": "base_board_carrier",
+            "t_mm": 0.0
+          }
+        ],
+        "seat_gap_mm": [
+          0.0,
+          0.0
+        ],
+        "head": {
+          "r_mm": 2.75,
+          "h_mm": 3.0,
+          "source": "solid"
+        }
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#3:stack",
+      "status": "pass",
+      "message": "base_board_carrier clamped in contact, grip 3.00 mm",
+      "parts": [
+        "base_board_carrier",
+        "base_carrier_screws#3"
+      ],
+      "evidence": {
+        "angles": [
+          {
+            "angle": 0,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 1,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 2,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 3,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 4,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 5,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 6,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          },
+          {
+            "angle": 7,
+            "ok": true,
+            "order": [
+              "base_board_carrier"
+            ],
+            "grip_mm": 3.0
+          }
+        ],
+        "grip_mm": 3.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#3:holes",
+      "status": "pass",
+      "message": "clearance holes on the axis through base_board_carrier",
+      "parts": [
+        "base_carrier_screws#3"
+      ],
+      "evidence": {
+        "holes": {
+          "base_board_carrier": {
+            "radius_mm": 1.7,
+            "point": [
+              55.7,
+              32.7,
+              33.0
+            ],
+            "open_to_mm": 3.75
+          }
+        }
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#3:engagement",
+      "status": "pass",
+      "message": "5.00 mm engaged in base_carrier_inserts (10.0 threads), minimum 2.40",
+      "parts": [
+        "base_carrier_inserts#3",
+        "base_carrier_screws#3"
+      ],
+      "evidence": {
+        "thread_start_mm": 3.0,
+        "thread_end_mm": 8.74,
+        "engagement_mm": 5.0,
+        "thread_stretches": [
+          [
+            3.0,
+            8.74
+          ]
+        ],
+        "bridge_mm": 0.75,
+        "min_engagement_mm": 2.4,
+        "min_source": "default 0.8 d",
+        "pitch_mm": 0.5,
+        "probe_radius_mm": 1.38,
+        "threads": 10.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#3:tip",
+      "status": "pass",
+      "message": "tip clear: 1.50 mm to pan_base",
+      "parts": [
+        "base_carrier_screws#3"
+      ],
+      "evidence": {
+        "next_solid": {
+          "part": "pan_base",
+          "t_mm": 9.5
+        },
+        "tip_t_mm": 8.0,
+        "tip_clearance_mm": 1.5,
+        "min_tip_clearance_mm": 0.5,
+        "probe_end_t_mm": 18.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#3:length",
+      "status": "pass",
+      "message": "8 mm fits the stack (5.40..9.00)",
+      "parts": [
+        "base_carrier_screws#3"
+      ],
+      "evidence": {
+        "fits_mm": [
+          5.4,
+          9.0
+        ],
+        "limited_by": "pan_base",
+        "stock_that_fits_mm": [
+          6.0,
+          7.0,
+          8.0
+        ],
+        "length_mm": 8.0,
+        "record_length_mm": 8.0,
+        "thread_depth_required_mm": 5.0
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#3:tool",
+      "status": "pass",
+      "message": "the base driver reaches the head at step 56",
+      "parts": [
+        "base_carrier_screws#3"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 56,
+        "step_fit": "base_carrier_inserts",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [],
+        "service_blocked": [],
+        "clear": true,
+        "present_count": 104
+      }
+    },
     {
       "id": "fastener:hopper_screws#0:seat",
       "status": "pass",
@@ -901,7 +3118,7 @@
             "radius_mm": 1.7,
             "point": [
               61.7,
-              9.0,
+              9.5,
               153.0
             ],
             "open_to_mm": 3.75
@@ -978,13 +3195,13 @@
     {
       "id": "fastener:laser_foot_screws#0:tool",
       "status": "pass",
-      "message": "the hex 2.5 reaches the head at step 17",
+      "message": "the hex 2.5 reaches the head at step 15",
       "parts": [
         "laser_foot_screws#0"
       ],
       "evidence": {
         "tool": "hex 2.5",
-        "step": 17,
+        "step": 15,
         "step_fit": "laser_mount",
         "envelope": {
           "segments": [
@@ -1001,7 +3218,7 @@
         "blocked": [],
         "service_blocked": [],
         "clear": true,
-        "present_count": 51
+        "present_count": 49
       }
     },
     {
@@ -1149,7 +3366,7 @@
             "radius_mm": 1.7,
             "point": [
               61.7,
-              -9.0,
+              -9.5,
               153.0
             ],
             "open_to_mm": 3.75
@@ -1226,13 +3443,13 @@
     {
       "id": "fastener:laser_foot_screws#1:tool",
       "status": "pass",
-      "message": "the hex 2.5 reaches the head at step 17",
+      "message": "the hex 2.5 reaches the head at step 15",
       "parts": [
         "laser_foot_screws#1"
       ],
       "evidence": {
         "tool": "hex 2.5",
-        "step": 17,
+        "step": 15,
         "step_fit": "laser_mount",
         "envelope": {
           "segments": [
@@ -1249,14 +3466,570 @@
         "blocked": [],
         "service_blocked": [],
         "clear": true,
-        "present_count": 51
+        "present_count": 49
       }
     }
   ],
-  "findings": [],
+  "findings": [
+    {
+      "id": "fastener:base_board_screws#0:tool",
+      "status": "fail",
+      "message": "the base driver envelope hits slip_ring 32.55 mm from the head (93.631 mm\u00b3) (at step 54)",
+      "parts": [
+        "base_board_screws#0",
+        "slip_ring"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 54,
+        "step_fit": "base_board",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [
+          {
+            "part": "slip_ring",
+            "state": "overlapping",
+            "overlap_mm3": 93.630534,
+            "from_head_mm": 32.5528
+          }
+        ],
+        "service_blocked": [
+          {
+            "part": "pan_base",
+            "state": "overlapping",
+            "overlap_mm3": 7993.338395,
+            "from_head_mm": 13.6697
+          },
+          {
+            "part": "bumper_ring",
+            "state": "overlapping",
+            "overlap_mm3": 1353.842356,
+            "from_head_mm": 115.384
+          },
+          {
+            "part": "ring_carrier",
+            "state": "overlapping",
+            "overlap_mm3": 2644.070931,
+            "from_head_mm": 17.6376
+          },
+          {
+            "part": "stand_box",
+            "state": "overlapping",
+            "overlap_mm3": 3335.46281,
+            "from_head_mm": 60.0
+          }
+        ],
+        "clear": false,
+        "present_count": 95
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#1:tool",
+      "status": "fail",
+      "message": "the base driver envelope hits pan_ring 27.63 mm from the head (862.834 mm\u00b3); the base driver envelope hits pan_spacer 60.00 mm from the head (193.155 mm\u00b3); the base driver envelope hits pan_servo 83.70 mm from the head (15.807 mm\u00b3); the base driver envelope hits pan_bearing 60.00 mm from the head (397.456 mm\u00b3); the base driver envelope hits pan_bearing_inner 60.00 mm from the head (51.070 mm\u00b3); the base driver envelope hits circlip_50 22.55 mm from the head (306.148 mm\u00b3) (at step 54)",
+      "parts": [
+        "base_board_screws#1",
+        "circlip_50",
+        "pan_bearing",
+        "pan_bearing_inner",
+        "pan_ring",
+        "pan_servo",
+        "pan_spacer"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 54,
+        "step_fit": "base_board",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [
+          {
+            "part": "pan_ring",
+            "state": "overlapping",
+            "overlap_mm3": 862.833766,
+            "from_head_mm": 27.6317
+          },
+          {
+            "part": "pan_spacer",
+            "state": "overlapping",
+            "overlap_mm3": 193.155022,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "pan_servo",
+            "state": "overlapping",
+            "overlap_mm3": 15.806553,
+            "from_head_mm": 83.7
+          },
+          {
+            "part": "pan_bearing",
+            "state": "overlapping",
+            "overlap_mm3": 397.456261,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "pan_bearing_inner",
+            "state": "overlapping",
+            "overlap_mm3": 51.069895,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "circlip_50",
+            "state": "overlapping",
+            "overlap_mm3": 306.147951,
+            "from_head_mm": 22.5454
+          }
+        ],
+        "service_blocked": [
+          {
+            "part": "pan_base",
+            "state": "overlapping",
+            "overlap_mm3": 3486.353143,
+            "from_head_mm": 13.6697
+          }
+        ],
+        "clear": false,
+        "present_count": 95
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#2:tool",
+      "status": "fail",
+      "message": "the base driver envelope hits pan_servo 83.70 mm from the head (4087.813 mm\u00b3); the base driver envelope hits slip_ring 32.55 mm from the head (93.631 mm\u00b3) (at step 54)",
+      "parts": [
+        "base_board_screws#2",
+        "pan_servo",
+        "slip_ring"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 54,
+        "step_fit": "base_board",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [
+          {
+            "part": "pan_servo",
+            "state": "overlapping",
+            "overlap_mm3": 4087.812964,
+            "from_head_mm": 83.7
+          },
+          {
+            "part": "slip_ring",
+            "state": "overlapping",
+            "overlap_mm3": 93.630533,
+            "from_head_mm": 32.5528
+          }
+        ],
+        "service_blocked": [
+          {
+            "part": "pan_base",
+            "state": "overlapping",
+            "overlap_mm3": 10660.983234,
+            "from_head_mm": 13.6697
+          },
+          {
+            "part": "bumper_ring",
+            "state": "overlapping",
+            "overlap_mm3": 1353.842336,
+            "from_head_mm": 115.384
+          },
+          {
+            "part": "ring_carrier",
+            "state": "overlapping",
+            "overlap_mm3": 3026.719872,
+            "from_head_mm": 17.6376
+          },
+          {
+            "part": "stand_box",
+            "state": "overlapping",
+            "overlap_mm3": 3335.462809,
+            "from_head_mm": 60.0
+          }
+        ],
+        "clear": false,
+        "present_count": 95
+      }
+    },
+    {
+      "id": "fastener:base_board_screws#3:tool",
+      "status": "fail",
+      "message": "the base driver envelope hits pan_ring 27.63 mm from the head (862.834 mm\u00b3); the base driver envelope hits pan_spacer 60.00 mm from the head (193.155 mm\u00b3); the base driver envelope hits pan_servo 83.70 mm from the head (12124.584 mm\u00b3); the base driver envelope hits pan_bearing 60.00 mm from the head (397.456 mm\u00b3); the base driver envelope hits pan_bearing_inner 60.00 mm from the head (51.070 mm\u00b3); the base driver envelope hits circlip_50 22.55 mm from the head (306.196 mm\u00b3) (at step 54)",
+      "parts": [
+        "base_board_screws#3",
+        "circlip_50",
+        "pan_bearing",
+        "pan_bearing_inner",
+        "pan_ring",
+        "pan_servo",
+        "pan_spacer"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 54,
+        "step_fit": "base_board",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [
+          {
+            "part": "pan_ring",
+            "state": "overlapping",
+            "overlap_mm3": 862.833779,
+            "from_head_mm": 27.6317
+          },
+          {
+            "part": "pan_spacer",
+            "state": "overlapping",
+            "overlap_mm3": 193.155022,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "pan_servo",
+            "state": "overlapping",
+            "overlap_mm3": 12124.584147,
+            "from_head_mm": 83.7
+          },
+          {
+            "part": "pan_bearing",
+            "state": "overlapping",
+            "overlap_mm3": 397.456263,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "pan_bearing_inner",
+            "state": "overlapping",
+            "overlap_mm3": 51.069895,
+            "from_head_mm": 60.0
+          },
+          {
+            "part": "circlip_50",
+            "state": "overlapping",
+            "overlap_mm3": 306.196252,
+            "from_head_mm": 22.5454
+          }
+        ],
+        "service_blocked": [
+          {
+            "part": "pan_base",
+            "state": "overlapping",
+            "overlap_mm3": 7264.326255,
+            "from_head_mm": 13.6697
+          }
+        ],
+        "clear": false,
+        "present_count": 95
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#0:tool",
+      "status": "warn",
+      "message": "the base driver reaches the head at step 56, but bumper_ring (fitted later) must come off before it can be removed",
+      "parts": [
+        "base_carrier_screws#0",
+        "bumper_ring"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 56,
+        "step_fit": "base_carrier_inserts",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [],
+        "service_blocked": [
+          {
+            "part": "bumper_ring",
+            "state": "overlapping",
+            "overlap_mm3": 144.578791,
+            "from_head_mm": 13.4129
+          }
+        ],
+        "clear": true,
+        "present_count": 104
+      }
+    },
+    {
+      "id": "fastener:base_carrier_screws#2:tool",
+      "status": "warn",
+      "message": "the base driver reaches the head at step 56, but bumper_ring (fitted later) must come off before it can be removed",
+      "parts": [
+        "base_carrier_screws#2",
+        "bumper_ring"
+      ],
+      "evidence": {
+        "tool": "base driver",
+        "step": 56,
+        "step_fit": "base_carrier_inserts",
+        "envelope": {
+          "segments": [
+            {
+              "d": 6.0,
+              "length": 60.0
+            },
+            {
+              "d": 25.0,
+              "length": 80.0
+            }
+          ],
+          "start": "head",
+          "offset_mm": 0.0,
+          "swing": null
+        },
+        "start_t_mm": -3.0,
+        "blocked": [],
+        "service_blocked": [
+          {
+            "part": "bumper_ring",
+            "state": "overlapping",
+            "overlap_mm3": 144.578791,
+            "from_head_mm": 13.4129
+          }
+        ],
+        "clear": true,
+        "present_count": 104
+      }
+    }
+  ],
   "exclusions": [
     {
       "parts": [
+        "base_board_screws#0",
+        "base_board_screws#2"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_board_screws#0",
+        "base_board_screws#1"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_board_screws#0",
+        "base_board_screws#3"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_board_screws#1",
+        "base_board_screws#2"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_board_screws#1",
+        "base_board_screws#0"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_board_screws#1",
+        "base_board_screws#3"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_board_screws#2",
+        "base_board_screws#0"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_board_screws#2",
+        "base_board_screws#1"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_board_screws#2",
+        "base_board_screws#3"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_board_screws#3",
+        "base_board_screws#2"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_board_screws#3",
+        "base_board_screws#0"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_board_screws#3",
+        "base_board_screws#1"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#0",
+        "base_carrier_screws#1"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#0",
+        "base_carrier_screws#3"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#0",
+        "base_carrier_screws#2"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#1",
+        "base_carrier_screws#3"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#1",
+        "base_carrier_screws#0"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#1",
+        "base_carrier_screws#2"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#2",
+        "base_carrier_screws#1"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#2",
+        "base_carrier_screws#3"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#2",
+        "base_carrier_screws#0"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#3",
+        "base_carrier_screws#1"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#3",
+        "base_carrier_screws#0"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
+        "base_carrier_screws#3",
+        "base_carrier_screws#2"
+      ],
+      "reason": "Nominal screw thread overlaps the insert minor diameter; the isolated fastener gate checks engagement."
+    },
+    {
+      "parts": [
         "hopper_screws#0",
         "hopper_screws#1"
       ],
@@ -1286,14 +4059,14 @@
     {
       "parts": [
         "hopper_screws#2",
-        "hopper_screws#1"
+        "hopper_screws#0"
       ],
       "reason": "thread envelope: the M3 screw's nominal \u00d83 in the insert's \u00d82.5 minor diameter, by design"
     },
     {
       "parts": [
         "hopper_screws#2",
-        "hopper_screws#0"
+        "hopper_screws#1"
       ],
       "reason": "thread envelope: the M3 screw's nominal \u00d83 in the insert's \u00d82.5 minor diameter, by design"
     },
@@ -1337,6 +4110,382 @@
   ],
   "physical_fit_verified": false,
   "table": [
+    {
+      "fastener": "base_board_screws#0",
+      "name": "base_board_screws",
+      "key": "screw_m3x6",
+      "clamps": "base_board",
+      "stack": [
+        "base_board"
+      ],
+      "into": "base_board_inserts",
+      "seat": [
+        46.4,
+        -22.4,
+        9.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "thread_start": [
+        48.0,
+        -22.4,
+        9.0
+      ],
+      "grip_mm": 1.6,
+      "thread_start_mm": 1.6,
+      "thread_start_record_mm": 1.6,
+      "thread_depth_mm": 5.74,
+      "engagement_mm": 4.4,
+      "engagement_threads": 8.8,
+      "min_engagement_mm": 2.4,
+      "length_mm": 6.0,
+      "stock": true,
+      "fits_mm": [
+        4.0,
+        7.6
+      ],
+      "thread_depth_required_mm": 4.4,
+      "tip_clearance_mm": 2.1,
+      "tool": "base driver",
+      "step": 54,
+      "tool_clear": false,
+      "status": "fail",
+      "failed": [
+        "tool"
+      ],
+      "body": "base_board_screws#0"
+    },
+    {
+      "fastener": "base_board_screws#1",
+      "name": "base_board_screws",
+      "key": "screw_m3x6",
+      "clamps": "base_board",
+      "stack": [
+        "base_board"
+      ],
+      "into": "base_board_inserts",
+      "seat": [
+        46.4,
+        -22.4,
+        33.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "thread_start": [
+        48.0,
+        -22.4,
+        33.0
+      ],
+      "grip_mm": 1.6,
+      "thread_start_mm": 1.6,
+      "thread_start_record_mm": 1.6,
+      "thread_depth_mm": 5.74,
+      "engagement_mm": 4.4,
+      "engagement_threads": 8.8,
+      "min_engagement_mm": 2.4,
+      "length_mm": 6.0,
+      "stock": true,
+      "fits_mm": [
+        4.0,
+        7.6
+      ],
+      "thread_depth_required_mm": 4.4,
+      "tip_clearance_mm": 2.1,
+      "tool": "base driver",
+      "step": 54,
+      "tool_clear": false,
+      "status": "fail",
+      "failed": [
+        "tool"
+      ],
+      "body": "base_board_screws#1"
+    },
+    {
+      "fastener": "base_board_screws#2",
+      "name": "base_board_screws",
+      "key": "screw_m3x6",
+      "clamps": "base_board",
+      "stack": [
+        "base_board"
+      ],
+      "into": "base_board_inserts",
+      "seat": [
+        46.4,
+        22.4,
+        9.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "thread_start": [
+        48.0,
+        22.4,
+        9.0
+      ],
+      "grip_mm": 1.6,
+      "thread_start_mm": 1.6,
+      "thread_start_record_mm": 1.6,
+      "thread_depth_mm": 5.74,
+      "engagement_mm": 4.4,
+      "engagement_threads": 8.8,
+      "min_engagement_mm": 2.4,
+      "length_mm": 6.0,
+      "stock": true,
+      "fits_mm": [
+        4.0,
+        7.6
+      ],
+      "thread_depth_required_mm": 4.4,
+      "tip_clearance_mm": 2.1,
+      "tool": "base driver",
+      "step": 54,
+      "tool_clear": false,
+      "status": "fail",
+      "failed": [
+        "tool"
+      ],
+      "body": "base_board_screws#2"
+    },
+    {
+      "fastener": "base_board_screws#3",
+      "name": "base_board_screws",
+      "key": "screw_m3x6",
+      "clamps": "base_board",
+      "stack": [
+        "base_board"
+      ],
+      "into": "base_board_inserts",
+      "seat": [
+        46.4,
+        22.4,
+        33.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "thread_start": [
+        48.0,
+        22.4,
+        33.0
+      ],
+      "grip_mm": 1.6,
+      "thread_start_mm": 1.6,
+      "thread_start_record_mm": 1.6,
+      "thread_depth_mm": 5.74,
+      "engagement_mm": 4.4,
+      "engagement_threads": 8.8,
+      "min_engagement_mm": 2.4,
+      "length_mm": 6.0,
+      "stock": true,
+      "fits_mm": [
+        4.0,
+        7.6
+      ],
+      "thread_depth_required_mm": 4.4,
+      "tip_clearance_mm": 2.1,
+      "tool": "base driver",
+      "step": 54,
+      "tool_clear": false,
+      "status": "fail",
+      "failed": [
+        "tool"
+      ],
+      "body": "base_board_screws#3"
+    },
+    {
+      "fastener": "base_carrier_screws#0",
+      "name": "base_carrier_screws",
+      "key": "turret_screw_m3x8",
+      "clamps": "base_board_carrier",
+      "stack": [
+        "base_board_carrier"
+      ],
+      "into": "base_carrier_inserts",
+      "seat": [
+        56.0,
+        -31.0,
+        9.0
+      ],
+      "direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "thread_start": [
+        53.0,
+        -31.0,
+        9.0
+      ],
+      "grip_mm": 3.0,
+      "thread_start_mm": 3.0,
+      "thread_start_record_mm": 3.0,
+      "thread_depth_mm": 5.74,
+      "engagement_mm": 5.0,
+      "engagement_threads": 10.0,
+      "min_engagement_mm": 2.4,
+      "length_mm": 8.0,
+      "stock": true,
+      "fits_mm": [
+        5.4,
+        9.0
+      ],
+      "thread_depth_required_mm": 5.0,
+      "tip_clearance_mm": 1.5,
+      "tool": "base driver",
+      "step": 56,
+      "tool_clear": true,
+      "status": "warn",
+      "failed": [],
+      "body": "base_carrier_screws#0"
+    },
+    {
+      "fastener": "base_carrier_screws#1",
+      "name": "base_carrier_screws",
+      "key": "turret_screw_m3x8",
+      "clamps": "base_board_carrier",
+      "stack": [
+        "base_board_carrier"
+      ],
+      "into": "base_carrier_inserts",
+      "seat": [
+        56.0,
+        -31.0,
+        33.0
+      ],
+      "direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "thread_start": [
+        53.0,
+        -31.0,
+        33.0
+      ],
+      "grip_mm": 3.0,
+      "thread_start_mm": 3.0,
+      "thread_start_record_mm": 3.0,
+      "thread_depth_mm": 5.74,
+      "engagement_mm": 5.0,
+      "engagement_threads": 10.0,
+      "min_engagement_mm": 2.4,
+      "length_mm": 8.0,
+      "stock": true,
+      "fits_mm": [
+        5.4,
+        9.0
+      ],
+      "thread_depth_required_mm": 5.0,
+      "tip_clearance_mm": 1.5,
+      "tool": "base driver",
+      "step": 56,
+      "tool_clear": true,
+      "status": "pass",
+      "failed": [],
+      "body": "base_carrier_screws#1"
+    },
+    {
+      "fastener": "base_carrier_screws#2",
+      "name": "base_carrier_screws",
+      "key": "turret_screw_m3x8",
+      "clamps": "base_board_carrier",
+      "stack": [
+        "base_board_carrier"
+      ],
+      "into": "base_carrier_inserts",
+      "seat": [
+        56.0,
+        31.0,
+        9.0
+      ],
+      "direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "thread_start": [
+        53.0,
+        31.0,
+        9.0
+      ],
+      "grip_mm": 3.0,
+      "thread_start_mm": 3.0,
+      "thread_start_record_mm": 3.0,
+      "thread_depth_mm": 5.74,
+      "engagement_mm": 5.0,
+      "engagement_threads": 10.0,
+      "min_engagement_mm": 2.4,
+      "length_mm": 8.0,
+      "stock": true,
+      "fits_mm": [
+        5.4,
+        9.0
+      ],
+      "thread_depth_required_mm": 5.0,
+      "tip_clearance_mm": 1.5,
+      "tool": "base driver",
+      "step": 56,
+      "tool_clear": true,
+      "status": "warn",
+      "failed": [],
+      "body": "base_carrier_screws#2"
+    },
+    {
+      "fastener": "base_carrier_screws#3",
+      "name": "base_carrier_screws",
+      "key": "turret_screw_m3x8",
+      "clamps": "base_board_carrier",
+      "stack": [
+        "base_board_carrier"
+      ],
+      "into": "base_carrier_inserts",
+      "seat": [
+        56.0,
+        31.0,
+        33.0
+      ],
+      "direction": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "thread_start": [
+        53.0,
+        31.0,
+        33.0
+      ],
+      "grip_mm": 3.0,
+      "thread_start_mm": 3.0,
+      "thread_start_record_mm": 3.0,
+      "thread_depth_mm": 5.74,
+      "engagement_mm": 5.0,
+      "engagement_threads": 10.0,
+      "min_engagement_mm": 2.4,
+      "length_mm": 8.0,
+      "stock": true,
+      "fits_mm": [
+        5.4,
+        9.0
+      ],
+      "thread_depth_required_mm": 5.0,
+      "tip_clearance_mm": 1.5,
+      "tool": "base driver",
+      "step": 56,
+      "tool_clear": true,
+      "status": "pass",
+      "failed": [],
+      "body": "base_carrier_screws#3"
+    },
     {
       "fastener": "hopper_screws#0",
       "name": "hopper_screws",
@@ -1486,7 +4635,7 @@
       "into": "laser_inserts",
       "seat": [
         60.0,
-        9.0,
+        9.5,
         153.6
       ],
       "direction": [
@@ -1496,7 +4645,7 @@
       ],
       "thread_start": [
         60.0,
-        9.0,
+        9.5,
         147.6
       ],
       "grip_mm": 6.0,
@@ -1515,7 +4664,7 @@
       "thread_depth_required_mm": 4.0,
       "tip_clearance_mm": 2.5,
       "tool": "hex 2.5",
-      "step": 17,
+      "step": 15,
       "tool_clear": true,
       "status": "pass",
       "failed": [],
@@ -1532,7 +4681,7 @@
       "into": "laser_inserts",
       "seat": [
         60.0,
-        -9.0,
+        -9.5,
         153.6
       ],
       "direction": [
@@ -1542,7 +4691,7 @@
       ],
       "thread_start": [
         60.0,
-        -9.0,
+        -9.5,
         147.6
       ],
       "grip_mm": 6.0,
@@ -1561,7 +4710,7 @@
       "thread_depth_required_mm": 4.0,
       "tip_clearance_mm": 2.5,
       "tool": "hex 2.5",
-      "step": 17,
+      "step": 15,
       "tool_clear": true,
       "status": "pass",
       "failed": [],
@@ -1569,23 +4718,35 @@
     }
   ],
   "tools": {
+    "base driver": {
+      "segments": [
+        {
+          "d": 6,
+          "length": 60
+        },
+        {
+          "d": 25,
+          "length": 80
+        }
+      ]
+    },
     "hex 2.5": {
       "envelope_d": 3.0,
       "length": 60.0
     }
   },
   "relation_stats": {
-    "parts": 109,
-    "pairs": 5886,
-    "candidates": 21,
-    "kernel_queries": 17,
-    "cache_hits": 4,
-    "broad_phase_s": 0.0787,
-    "narrow_phase_s": 1.1045,
+    "parts": 120,
+    "pairs": 7140,
+    "candidates": 53,
+    "kernel_queries": 5,
+    "cache_hits": 48,
+    "broad_phase_s": 0.1801,
+    "narrow_phase_s": 2.6361,
     "states": {
-      "apart": 11,
-      "touching": 5,
-      "overlapping": 5,
+      "apart": 27,
+      "touching": 13,
+      "overlapping": 13,
       "contains": 0,
       "unknown": 0,
       "unchecked": 0
@@ -1593,8 +4754,8 @@
   },
   "inputs": {
     "geometry": {
-      "file": "exports/dossier-geometry.json",
-      "digest": "edd7861908ab42802edb28b9c73ed1307458919926b28689727218328f7fe254",
+      "file": "hardware/exports/dossier-geometry.json",
+      "digest": "c6865c4b0d10ce193f8e30f776795601b57b76d767307d79f14011786a663b1f",
       "hashes": {
         "ball#0": "a65216ac687270ac3257d29316de2a648a924d4e4f5291d1cc63901574160ace",
         "ball#1": "03b799fd45df8370f59431ab5068e7b671858a68d009000f07a41f47b7f7923d",
@@ -1626,29 +4787,42 @@
         "ball#7": "a55c4782c355177437b8b067ac8bee84a6b951916da216ef1e15b52dbafd0943",
         "ball#8": "a996235308cccc98bded38b9d14263eec13402be1b913a8a455cf456c394f7ea",
         "ball#9": "fa11222c233c9168ab4a6734aa679d21af8c9d3e6cd5992140930e0ffa5eca3f",
-        "barrel": "ffdc798a409ecf39e33751b2934d98ed2fc711e89476fc7f36dfda50374cc940",
-        "base_board": "c6a7de0e8985518af4e8fe3170a99c622ba0dc8b818031aa4f61e271429feb2c",
-        "board_bay": "fac6f89b4e1affe822af20a1dfb5174bbd7460740bca930039ff2fccc19e3c47",
-        "board_bay_lid": "3f35f0e96a4a1e2874ef33bee1272c49d1e4fec22a3dc3a459cd47b2d4ef3f09",
-        "bumper_ring": "91e6d1c7230c669727e96f0542d43cab7bd264aaccc5f5d6fde45da3b5a42ebc",
+        "barrel": "60700cc5fa5b87d02453bd40ad563f5b3a916b3bed85ffa85a0f70ef1f0e2303",
+        "base_board": "d6e20d2d57010fb6e9044ce189acff4ccf77891b317842bc00c117f29b9875e8",
+        "base_board_carrier": "d9e502d23a00f5684870444070111c3c82a85459a244f7546d40cf007ef5864f",
+        "base_board_inserts#0": "e05bf768b5fdf03dcb3298afeffaf18f2ebcd5f713816f721df6f97d6714ae9b",
+        "base_board_inserts#1": "ff2ff903303c4905d5502a90320bdd570b17990a833cff91e242b75d41dfc12c",
+        "base_board_inserts#2": "50330f0800b321f4ff9d07e8d9b86e76120e8963d68b91760254217e0734c79d",
+        "base_board_inserts#3": "ae3de2d571744b09d3cc985354f448d0b7b3bb78b62456a39d0596b371899aeb",
+        "base_board_screws#0": "e4da1862ad271e487314e0f459d884dd973682e3e6950fbb42ed0dcbfe53845d",
+        "base_board_screws#1": "ff0910c61bdb6d134d69695283b51f31840712f19961f92af933ecf79140abc1",
+        "base_board_screws#2": "b036304fcace0a5f3ce0eb66bcd475eb9c24d4aa381e350badc2a6409fdcf83d",
+        "base_board_screws#3": "004d025953368d9c79df5bd5153af2dd94cc8f9fdeea17a9b398dbcf803b3334",
+        "base_carrier_inserts#0": "2877c49f8f178e46a4458d08a71ee0a3351be263f1c6e81b0471f89cfc9f1596",
+        "base_carrier_inserts#1": "9704fe32f75211467af8239daafb68e214f1a5107cb511be1701f5b247f0fff6",
+        "base_carrier_inserts#2": "a95fc585b963ccae6327234fe6529a8f1e689c5a4dc5ead79ae80cbf9dee0927",
+        "base_carrier_inserts#3": "a48304548a71ca1bb017e0f1559d4efa010465bb27884ab5701c4e540979cab0",
+        "base_carrier_screws#0": "abb8bb518df31eb5758d70c3daa0dfa570f6ecb8ce888e224bb769e31020fb11",
+        "base_carrier_screws#1": "a6a2b04b22e1e2e184c8964a0438ac331566490e0e5d638efc995be46d3c1ae8",
+        "base_carrier_screws#2": "3f3e88dda5384fbc42a9ae77ff3ad00f2cf6feb2bf1a587f587f3c8efa855aa0",
+        "base_carrier_screws#3": "5028aea9a47804952903dd1d105be93d3d5d7d3426ba0d71a028b08749f3b0b8",
+        "board_bay": "9a9dce2f5f2208b1c7c163487648924b8cf8b0574f772f3080bd2e3dffb7d760",
+        "board_bay_lid": "46dc064b16eaed9d61ea3a5178ea6beb2b12407cacda6646905374aa3a6001e7",
+        "bumper_ring": "218e6d979a349993a010fd43281c6e1136f1f26093c6d1f8383bda6c4a67d458",
         "cartridge_board": "76a7fee9501317026fb599f7d6ea77493ac04f19d8fcf083621f59e2abf158c0",
-        "cartridge_body": "83cb0fee3e9ac1311432b62bfc131d8bcf12cb39ddaf18483916d6c5c20e0302",
-        "circlip_50": "4732d3026f49ca83f9a7f37e06851f2f2778306fb7f5d6e0cadce35b92b6ab57",
-        "compute": "19df8bd0dbda8b8c5a2d5561abe550787e39ac0f85789a09dfa9d1e47cc38141",
-        "compute_shell": "345c2945ae2ff0c20ffa748e89ae1797f36a9b81a763b042542bbac8a9d6ea04",
-        "compute_tray": "8cc9d05e5583e83ea2fc9327f8809c737d4975ae429f7207f7b9cc0143932589",
-        "cradle": "d06851e7f6c4499bd281cc3ac92ff2701830d56fe746a7fbd51b1dc16e6538cf",
-        "cradle_plate_l": "ac28d6c0c439676eaf1fc2adb35db7bd45ef1b0966861e4a4c1c975becc0fd56",
-        "cradle_plate_r": "32469157ddfff0bcd9f3b0e18858f613a42c7427149d61a639c8e5f3902c7052",
-        "ct_thumbscrew": "0c671c252d37f8a13364b0d6b3c9fe64c3509b9ed911d6e167f03a6e6c1e5071",
-        "dial": "1bb91abbb7f8c46f22ed7c8899356aeb94c477002eb5f9b0d91071bd71cbfbf8",
-        "dock": "64f8a777930af22cb70a960871f389757c58699efa05b1f6a997155e468c94e9",
+        "cartridge_body": "14ad58d8e8a6116cca08dfa5d9dad4c73dc2059a8de6dd3b608bf18769d1fa22",
+        "circlip_50": "9de6236d8254413942b7c287d953165f1bc4ba3deee7247c46c2a194eb17521a",
+        "cradle": "024283e2b35da85227f82b257801c609480d9a77e56072e1d42b382c461ea616",
+        "cradle_plate_l": "130742b1d305a34fdfc781bfcc9366956f7503f98b5664e1e3bef398897e208a",
+        "cradle_plate_r": "8de0e25ee7b3fea0443781c140a7010bfe74ea8f9f5827a2433edd5913ef7232",
+        "ct_thumbscrew": "c87709b7ee19edc6b77e0bfa2202d72e78bc8c2fe13c3700a058e026843a8b91",
+        "dial": "6f32432d70fc693e1726ea6a4a46c1fec7b8d3ff25329e7b505366fd48702d16",
+        "dock": "db1e1b3c23cc5979853e862eb3a59e499232833ad6f68624e38691aec7d83907",
         "dt_plug": "0b4aa436ed04c60c8c3d867b566521d8331e7b6acba70f1858f3df23cbc6c708",
         "dt_receptacle": "c40f8087351820986a821ead94c8f182aae7333c1ae3f5432e2acb7d5805ce24",
         "esc_l": "512b249bbe269cfac70c84c75567f28984e0b3b68c7c9778450f9811343514c4",
         "esc_r": "c4b5a23106e80e94d3ba93137ff12a5475ebf4b4132c1f64c9245a331d12df5b",
-        "eth_jack": "1cecaac97930297d5b1043a4b907b38ffbb4e8beeb28bd89e5cf17f6d34499af",
-        "feed_motor": "85e7b10529e831292e8ef016f3d48c6f40705e50d8a3f255482645cc6db7a746",
+        "feed_motor": "695bdcdde26c3967285222f5a67da2fe98beb036f4f2d17dcb9717d689063cc8",
         "flywheel": "087f82d6eadf63fd75ac32009574267901c7c1ddac031a9709548adbc6fe68f4",
         "flywheel_m": "1fccfda45e0f1f88794ade29044db983d03a57ebec85a2562b4b9a237913a240",
         "flywheel_motor_l": "adb3422ab73a8db6101d5454d1b3fab6e8e5aa83d836a8b3e486d67bddaeb09b",
@@ -1656,60 +4830,58 @@
         "flywheel_tyre": "9c5dca93473c44737dc003f2695ade7119caa135640d237f8027e2f78ec2d911",
         "flywheel_tyre_m": "45b1129d43e3dc566c9270b6746571e18774107816fa540a8546a6b0e022029f",
         "hall_switch": "29a32ceed8f0166678d1974fc6c87e78d14ca776141137dadb173592dbd531fb",
-        "hopper": "bfc93c60bd5926acbb4898a30326c88cce75a85fcc1d50fb77c49c5e196c1087",
-        "hopper_cavity": "065686cd5c709350ee7b20697adf17e0125faeb6ad00dcacffc18bfc65eabb29",
-        "hopper_flap": "e2a894672535e11447b7d39c5b35030fe6076fe4816e30a793822cc4c794383f",
+        "hopper": "35f5998c7666d0676970c0ba4256137257bb4a25fe17af8f2bd7312ec26be7f8",
+        "hopper_cavity": "e73e9115b47ec75d327c04802f308d8be63db1712f830680f255a765ec889371",
+        "hopper_flap": "75721a1397d031cffff31837be46532638e0dbda7f97dda05ae2846510af70eb",
         "hopper_inserts": "c24c13e0f2422e6983760178a64171984af561cd3c122c45f478b6c1f1139a54",
-        "hopper_lid": "d694d917f175f67060b4f5c6fa92b92f9d5d80eae63f047a91b2230b92885c26",
+        "hopper_lid": "7de82284b72135e79d96e873fb8dcf21841d874e1063cad9f9368b1920214200",
         "hopper_screws#0": "53b5fe777e051c88c7d6521bd9e5d3b134cb9b64f9b6f24e0db16d00a7c6d94c",
         "hopper_screws#1": "0bfc468fd0b58556b346fbf12b7fa86609d4c5b124ccc58f50350f95985901e5",
         "hopper_screws#2": "1438cf69e3399d57a655cde3ac22c0160f1237d800a7a249fa029094d0de4c5d",
-        "horn_boss": "6705056118088b16e66be2eda682010594a755ca7fc2a9c6ec891051dcc70ae7",
-        "index_magnet": "325cc63fa0300a24127b730a1b52c5f736fb73ef5d1575525d734aad8017c590",
-        "input_fuses": "b534b3e5b8aed6645004cbeb8705dc572894318c7baf4da72b4f6871afe8f764",
-        "laser": "695162186a4e2a06a514809cff63624efe4299109be32a31c764187c7972499c",
-        "laser_foot_screws#0": "1f97f888f2c03f371262319233282008f448c738b01eff503b6d086288d2ff3f",
-        "laser_foot_screws#1": "5b54dc9d581be2e9b9410659993816e37c5dac82cf28369ce4e80893c4669480",
-        "laser_inserts": "3af66ecfc890a165f682072cf0566bda26e2819a68d2ec0c0e74d1fc32033fc9",
-        "laser_mount": "934ffd01d50a86b557764968147cd3597e93edff772f7854a72a17d862cbeea9",
-        "laser_screws": "2ac3f2b3f0a6b44373fa2f05017b97b716dd76ed2a0bfca401de7114e97e8baa",
-        "pack": "2696437aeff8ec28495d5088ff88feb6902c75ee46790744a002b0c8ac62aed2",
-        "pan_base": "e3ab8a9a83f46cdf630fbbcefaa90410f82d3a5d574693809731429599a3027d",
-        "pan_bearing": "b3ecd75d87d4786da6a6ad989bb010f3cf73c8e81947e29373431b61379943c8",
-        "pan_bearing_inner": "fa6405bae408a522df79b4f92adcfece1d11d9a272c362a68c6f0ec70f73d5cf",
-        "pan_clamp": "f740503a7e3b5f178b8db7bbf524392bdf2e5d17f672139ed040393d226da80e",
-        "pan_pinion": "f67a4f24a2cb9eb960063acc400866b6fe61792f57a9c11a69577be7e479f40d",
-        "pan_ring": "f6e98b4fb1d08325a8a7026fba95b01576b23cd148a2c35b90aa5bf4e6eb1397",
-        "pan_servo": "33d2ecab1a490de17d78e743ea0acb7f01f67698a324c9b34bd3ae365da3cb14",
-        "pan_spacer": "ac07f0f05892c702b83f4de3c4d10bfebbfedab51fa9c7af6266b083b8a25622",
-        "panel_pendant": "90dd95e773e6c5ffd2b780c940b4a722f848b814d3cb694116398f21a10d7b7e",
-        "panel_switch": "3c11999fa6b562cf6f844cf21ad705da68343306a2b9b190ec0da4346138b6cd",
-        "pivot_spacer": "f32dec7018eb00fb17326fc94c7fc195897dfded7fb60f76d63cbedd457424ff",
-        "ring_carrier": "74127d526bc7ba5fdd4d2ae07b94552d4cd42fde8b3614e20475c3c48b49b008",
-        "ring_coupling": "d6517f3eee6025d83ff8d29a91f0d7916742d032db0671e8ea160387fafd0154",
-        "ring_driver": "ce570693a041534fc0cd02830c7e3aedbc3c622ae526cd00d94f299825e62169",
-        "shoulder_screw": "1fc799385bf1184cb28e4857175675d9380fb92a02fda004961f5ea2f1936d7d",
-        "slip_ring": "f77ab054fa727ff8ad8a2e61e68593dbfdd325fc135ac9443fa5f43cea6d0a29",
-        "slip_ring_rotor": "c616abbe4fd2b61a15769b9393a8af23a50ff906524c7ecfade4d46262ee5694",
-        "stand_bottom": "14afdd1ed648276eb975a7f6e6329b07243e98b62c2f0a9625c52d13798b6658",
-        "stand_box": "3ed1d579d2bc6e4bcb56d64d9ba876ff70545e70c2084ad7fb4d713b138051cc",
-        "stand_foot#0": "765798c4312d1208813b9391bab6f802e632017eda81fa1a214d41354706c4da",
-        "stand_foot#1": "3c94328497e334fe2bab51f825adc96e20678d1586932da30956a42040091c24",
-        "stand_foot#2": "e953da1adfe197721f4be80d0c0031d6fd741a19753e59f4fee9fcad9d96a45f",
-        "stand_foot#3": "91bf952d3d3ec45557ad7c4610bc069cdfa3d2f250769ad8f846d54a3c4d75fb",
-        "stop_lug": "9c4122602635954c8540a91e0d802f9677f98835f62e0638fbfcd3a8170be25b",
-        "terminal_board": "862d5ed8b5dfc05e96d74e7ea9aad012e49d4785b4900b5ea74b6a7f0759534d",
-        "tilt_bearing": "bf9047f7aeccd6e7ec1033ff43613dc29cc4ecc73fa0727383f78f846e648333",
+        "horn_boss": "836e08d68826906b2e7ecef19dfa37ca167d0da02e662071d5b74f7ea2b6de84",
+        "index_magnet": "a88c96da6c52b63c745d6c9701da4fb30158663accd3c442d6bc64cf9b4c01a8",
+        "laser": "100d28c3474820fe84f680953660579093e2facc25eb806a53b05fdf4ed0bf02",
+        "laser_foot_screws#0": "d72930bd1115b4a968846f12c90cfb46099af35780703e72dd48f84e62b0a30c",
+        "laser_foot_screws#1": "7bd614bcedb2bd5558465dd0922fa59356acdd2ba4a579adb4e1d9e413b440d9",
+        "laser_inserts": "3e4bbd77265614ab7c2582df17aa99325ada0abc9f9231709d782af9f8b28836",
+        "laser_mount": "9fdf92296e3fd2dde7fe74ba30959b8d9c9dd79d070c19270fd6f9822dd41358",
+        "laser_screws": "068b9bc9d1bb06c3c5459ecbf85ef86d4a78b575e8eadb5f014a85621b25be8f",
+        "pack": "e4780731f5ccce7225f47f8d871dd53deeac3af2d63007198aa8659ac33f07f0",
+        "pan_base": "e9b24853fae6702a36747d29a472d51edb604dc69a9bd7b3e892d3262c54bf13",
+        "pan_bearing": "23d3f28fd2ac10e8c1e6b0bb04bce6bed117a9c0e73ed2dd985ed613ae559403",
+        "pan_bearing_inner": "ebcf31b6dd7f3387ad60fda575294156ba76e13e5415de7a11de5f322723ad22",
+        "pan_clamp": "dcdbaaca546602c49f8b2c4466ab51a650f2be57ff5b1e8460908ce85207c90b",
+        "pan_pinion": "a95c35b76c6a9d3adabf299f525dd86416f1ad27aa39d08fb695457e56ab5656",
+        "pan_ring": "ef574242a0fa4f39643c5c3b52748b2f36ffe5ae3c2cb943fa9ccd0e676a4214",
+        "pan_servo": "624a95d0c00c383ca7509bfe8b16974f052f789d8ecdf34ece9d740403a88f3e",
+        "pan_spacer": "d03c5aa8bf5cfe4900b033a04631b8409c33bca2ca29510f12475dbaddd617bb",
+        "panel_pendant": "974f9240df6e93fb126a8f359e27811301db7b48866fc4c2efe9cc6d2ab3d83e",
+        "panel_switch": "fd979536389360cae60240d9096c70976019df32495e68b5f5d867bd7ca35810",
+        "pivot_spacer": "dbc06b364b4af331b819de8d5a2a3deea0460ecfd47bd8cf8e183559a8fd3920",
+        "ring_carrier": "2488a441c41dec70969eb98c541d3013dfdaa440ab50d1cd59655850d6f2570c",
+        "ring_coupling": "7364eb295695bc60c1af175531b096b9a196ab59308b53dc1a40ffccebe5c43a",
+        "ring_driver": "8a7deaf022dfd59aacd76d431654fbf3b8bdb7b693d2e15fa8bdb4c391cab105",
+        "shoulder_screw": "6142238f076267023472828dfadfaa8120b8973fc1e7085012ad5a83037d5d6d",
+        "slip_ring": "6c5a4470416ccce962ce134da8f44ac7592492942e6690272a91adcaa2acb4e4",
+        "slip_ring_rotor": "1f412f69f61016cfe62de8f1fddc5784586c6f690f0599322e9e627e99b936c7",
+        "stand_bottom": "cc036f4046b0d07361349b643578637f89c375e2c4e0e1062f981b051e2f27e2",
+        "stand_box": "ce84ace3c5b96fc0c516412247a5034434464e12dbfd46930932c8de1bfe0a94",
+        "stand_foot#0": "0efb8c42dce6a0a0a4135c8c676660d2513ed9e9d39407a4d9f57339d4fe9b44",
+        "stand_foot#1": "5f3abd084a423a0c0196e5d3e795461a20c5c053734e8790b050d6959677d3f5",
+        "stand_foot#2": "9c91dba1c6c54016b5a796ffe000ab3f39566435209d51d82d5d1a2797e35fca",
+        "stand_foot#3": "9043f914668eab83770290414f46b99f7298e61d75967ea3fc9f32a2e2467fa5",
+        "stop_lug": "70d88df3ae77e482414d14494d117c5fffd90fdd6652872a4285bf6e1c2178b8",
+        "terminal_board": "6753cc25899b8489aeb384279dfa74e1c9477f54a96d318c529094090e16da75",
+        "tilt_bearing": "5bdc2c0c886eb86f3ce664a2e069b26f91b16019e977259fd8f1721afbbaf2df",
         "tilt_bearing_inner": "d8e528ff24eaaeb12b27323bc7a1a584f50a920bbd2897880040613cc0a7cf9d",
-        "tilt_servo": "5bb7c0a100f381bb15202d9cc7b57b41faf5e568c374df2dedb2fdb21c758129",
-        "tilt_yoke": "ad7b9c1545c1bbba883d78d1cfed7f9c1bc27d10d4a3e4e51b5d5f3f080bdbfe",
+        "tilt_servo": "f420d21b28a6b22181e11ae4b5971ef9501bb0bee1eec7a80e6e66ea8485e1a0",
+        "tilt_yoke": "eae13f1aa433601ed2522fc54aa6c374083b00fed464b63d7bfc689c508fc679",
         "turret_board": "65c4ebf5b938d79e38cc02ec284512a445dfd48dbbaaad2d9b65766467268016",
-        "usb_can": "84b85b023467dde090a46adce7a6c7d48f3b33046c6d129809c38b10b693ac8f",
-        "xt30_input": "aea2dbf4db68d36634d0ea180dc1dd8d3ede3df562b6c652d3ca2fc750650f95"
+        "usb_can": "46ed0edb6c4b3bcc251222d610c7cb803902bad28025271bf81c29e9d337f92b"
       }
     },
-    "toolkit": "0.3.1",
-    "declarations": "77bdfcaa878f5179df03c1cbc7217315c2b7651b0b3d002cfc8a5651236d0b2e",
+    "toolkit": "0.57.0",
+    "declarations": "fa2a6fecac31d09ab29d08bf580b4ed32433d8038a9eca69d4dc7410a3702906",
     "options": "f1a6bc0d9718415367a577ba1fec5d889e1a2ac396096de72d89e459c4f3c9ec"
   }
 }

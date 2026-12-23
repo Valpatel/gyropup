@@ -1,16 +1,15 @@
 # Gate: connectivity
 
-**FAIL** · 139 checks: 136 pass, 1 warn, 2 fail · a check of the CAD model against its declarations; physical fit not verified
+**WARN** · 140 checks: 138 pass, 2 warn, 0 fail · a check of the CAD model against its declarations; physical fit not verified
 
-Geometry: `exports/dossier-geometry.json` digest `edd7861908ab4280`, 110 shapes
+Geometry: `hardware/exports/dossier-geometry.json` digest `c6865c4b0d10ce19`, 121 shapes
 
 ## Findings
 
 | Check | Status | Parts | Message |
 |---|---|---|---|
-| `connect:body:flywheel_m` | fail | flywheel_m, flywheel_tyre_m | 1 floating island(s): [flywheel_m, flywheel_tyre_m] (nearest grounded part flywheel_motor_r at 0.000 mm; touches flywheel_motor_r only across bodies; joint I-wheel-r does not hold flywheel_m (3.517 mm from cartridge_body)) |
-| `joint:I-wheel-r` | fail | cartridge_body, flywheel_m | revolute joint I-wheel-r: flywheel_m is 3.517 mm from cartridge_body, needs <= 1.5 mm (declared clearance) |
 | `contact:index_magnet\|pan_clamp` | warn | index_magnet, pan_clamp | index_magnet and pan_clamp are in contact (touching) but no interface, joint, fastener, contains or intended overlap declares it |
+| `contact:ring_carrier\|stand_box` | warn | ring_carrier, stand_box | ring_carrier and stand_box are in contact (touching, 2.65e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it |
 
 ## Exclusions (declared)
 
