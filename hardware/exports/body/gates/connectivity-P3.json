@@ -1,12 +1,12 @@
 {
   "schema": "cadagent.gate/1",
   "gate": "connectivity",
-  "pass": true,
-  "status": "warn",
+  "pass": false,
+  "status": "fail",
   "counts": {
-    "pass": 100,
-    "warn": 24,
-    "fail": 0
+    "pass": 120,
+    "warn": 32,
+    "fail": 4
   },
   "checks": [
     {
@@ -21,19 +21,259 @@
     {
       "id": "connect:static",
       "status": "pass",
-      "message": "84 part(s) reach ground through cheek_left, cheek_right",
+      "message": "93 part(s) reach ground through cheek_left, cheek_right",
       "evidence": {
         "anchors": [
           "cheek_left",
           "cheek_right"
         ],
-        "part_count": 84
+        "part_count": 93
+      }
+    },
+    {
+      "id": "fastener:adapter_plate_front:adapter_plate_front",
+      "status": "pass",
+      "message": "fastener adapter_plate_front:adapter_plate_front has no solid; its axis reaches adapter_plate_front and belly_plate over its length",
+      "parts": [
+        "adapter_plate_front",
+        "belly_plate"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:adapter_plate_rear:adapter_plate_rear",
+      "status": "pass",
+      "message": "fastener adapter_plate_rear:adapter_plate_rear has no solid; its axis reaches adapter_plate_rear and belly_plate over its length",
+      "parts": [
+        "adapter_plate_rear",
+        "belly_plate"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_door_front_l:bay_door_front",
+      "status": "pass",
+      "message": "fastener bay_door_front_l:bay_door_front has no solid; its axis reaches bay_door_front and bay_rail_l over its length",
+      "parts": [
+        "bay_door_front",
+        "bay_rail_l"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_door_front_r:bay_door_front",
+      "status": "pass",
+      "message": "fastener bay_door_front_r:bay_door_front has no solid; its axis reaches bay_door_front and bay_rail_r over its length",
+      "parts": [
+        "bay_door_front",
+        "bay_rail_r"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_door_rear_l:bay_door_rear",
+      "status": "pass",
+      "message": "fastener bay_door_rear_l:bay_door_rear has no solid; its axis reaches bay_door_rear and bay_rail_l over its length",
+      "parts": [
+        "bay_door_rear",
+        "bay_rail_l"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_door_rear_r:bay_door_rear",
+      "status": "pass",
+      "message": "fastener bay_door_rear_r:bay_door_rear has no solid; its axis reaches bay_door_rear and bay_rail_r over its length",
+      "parts": [
+        "bay_door_rear",
+        "bay_rail_r"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_pad_1:bay_side_l",
+      "status": "pass",
+      "message": "fastener bay_pad_1:bay_side_l has no solid; its axis reaches bay_side_l and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_side_l"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_pad_1:bay_skid_1",
+      "status": "pass",
+      "message": "fastener bay_pad_1:bay_skid_1 has no solid; its axis reaches bay_skid_1 and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_skid_1"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_pad_2:bay_side_l",
+      "status": "pass",
+      "message": "fastener bay_pad_2:bay_side_l has no solid; its axis reaches bay_side_l and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_side_l"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_pad_2:bay_skid_2",
+      "status": "pass",
+      "message": "fastener bay_pad_2:bay_skid_2 has no solid; its axis reaches bay_skid_2 and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_skid_2"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_pad_3:bay_side_r",
+      "status": "pass",
+      "message": "fastener bay_pad_3:bay_side_r has no solid; its axis reaches bay_side_r and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_side_r"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_pad_3:bay_skid_3",
+      "status": "pass",
+      "message": "fastener bay_pad_3:bay_skid_3 has no solid; its axis reaches bay_skid_3 and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_skid_3"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_pad_4:bay_side_r",
+      "status": "pass",
+      "message": "fastener bay_pad_4:bay_side_r has no solid; its axis reaches bay_side_r and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_side_r"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_pad_4:bay_skid_4",
+      "status": "pass",
+      "message": "fastener bay_pad_4:bay_skid_4 has no solid; its axis reaches bay_skid_4 and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_skid_4"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_rail_l:bay_rail_l",
+      "status": "pass",
+      "message": "fastener bay_rail_l:bay_rail_l has no solid; its axis reaches bay_rail_l and belly_plate over its length",
+      "parts": [
+        "bay_rail_l",
+        "belly_plate"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_rail_r:bay_rail_r",
+      "status": "pass",
+      "message": "fastener bay_rail_r:bay_rail_r has no solid; its axis reaches bay_rail_r and belly_plate over its length",
+      "parts": [
+        "bay_rail_r",
+        "belly_plate"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_side_l_high:bay_side_l",
+      "status": "pass",
+      "message": "fastener bay_side_l_high:bay_side_l has no solid; its axis reaches bay_side_l and bay_rail_l over its length",
+      "parts": [
+        "bay_rail_l",
+        "bay_side_l"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_side_l_low:bay_side_l",
+      "status": "pass",
+      "message": "fastener bay_side_l_low:bay_side_l has no solid; its axis reaches bay_side_l and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_side_l"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_side_r_high:bay_side_r",
+      "status": "pass",
+      "message": "fastener bay_side_r_high:bay_side_r has no solid; its axis reaches bay_side_r and bay_rail_r over its length",
+      "parts": [
+        "bay_rail_r",
+        "bay_side_r"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:bay_side_r_low:bay_side_r",
+      "status": "pass",
+      "message": "fastener bay_side_r_low:bay_side_r has no solid; its axis reaches bay_side_r and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_side_r"
+      ],
+      "evidence": {
+        "axes": []
       }
     },
     {
       "id": "fastener:belly_flange_left:belly_plate",
-      "status": "pass",
-      "message": "fastener belly_flange_left:belly_plate has no solid; its axis reaches belly_plate and cheek_left over its length",
+      "status": "fail",
+      "message": "fastener belly_flange_left:belly_plate has no solid, and its axis over its length does not reach both belly_plate and cheek_left (cad/body_joints.py: the tip hits leg.left_hip_frame at 11.5 mm (x4))",
       "parts": [
         "belly_plate",
         "cheek_left"
@@ -44,8 +284,8 @@
     },
     {
       "id": "fastener:belly_flange_left:cheek_nuts_left",
-      "status": "pass",
-      "message": "fastener belly_flange_left:cheek_nuts_left has no solid; its axis reaches cheek_nuts_left and cheek_left over its length",
+      "status": "fail",
+      "message": "fastener belly_flange_left:cheek_nuts_left has no solid, and its axis over its length does not reach both cheek_nuts_left and cheek_left (cad/body_joints.py: the tip hits leg.left_hip_frame at 11.5 mm (x4))",
       "parts": [
         "cheek_left",
         "cheek_nuts_left"
@@ -56,8 +296,8 @@
     },
     {
       "id": "fastener:belly_flange_right:belly_plate",
-      "status": "pass",
-      "message": "fastener belly_flange_right:belly_plate has no solid; its axis reaches belly_plate and cheek_right over its length",
+      "status": "fail",
+      "message": "fastener belly_flange_right:belly_plate has no solid, and its axis over its length does not reach both belly_plate and cheek_right (cad/body_joints.py: the tip hits leg.right_hip_frame at 11.5 mm (x4))",
       "parts": [
         "belly_plate",
         "cheek_right"
@@ -68,8 +308,8 @@
     },
     {
       "id": "fastener:belly_flange_right:cheek_nuts_right",
-      "status": "pass",
-      "message": "fastener belly_flange_right:cheek_nuts_right has no solid; its axis reaches cheek_nuts_right and cheek_right over its length",
+      "status": "fail",
+      "message": "fastener belly_flange_right:cheek_nuts_right has no solid, and its axis over its length does not reach both cheek_nuts_right and cheek_right (cad/body_joints.py: the tip hits leg.right_hip_frame at 11.5 mm (x4))",
       "parts": [
         "cheek_nuts_right",
         "cheek_right"
@@ -211,54 +451,6 @@
       }
     },
     {
-      "id": "fastener:end_pack_support_front:end_foot_front",
-      "status": "pass",
-      "message": "fastener end_pack_support_front:end_foot_front has no solid; its axis reaches end_foot_front and belly_plate over its length",
-      "parts": [
-        "belly_plate",
-        "end_foot_front"
-      ],
-      "evidence": {
-        "axes": []
-      }
-    },
-    {
-      "id": "fastener:end_pack_support_front:end_pack_holder_front",
-      "status": "pass",
-      "message": "fastener end_pack_support_front:end_pack_holder_front has no solid; its axis reaches end_pack_holder_front and belly_plate over its length",
-      "parts": [
-        "belly_plate",
-        "end_pack_holder_front"
-      ],
-      "evidence": {
-        "axes": []
-      }
-    },
-    {
-      "id": "fastener:end_pack_support_rear:end_foot_rear",
-      "status": "pass",
-      "message": "fastener end_pack_support_rear:end_foot_rear has no solid; its axis reaches end_foot_rear and belly_plate over its length",
-      "parts": [
-        "belly_plate",
-        "end_foot_rear"
-      ],
-      "evidence": {
-        "axes": []
-      }
-    },
-    {
-      "id": "fastener:end_pack_support_rear:end_pack_holder_rear",
-      "status": "pass",
-      "message": "fastener end_pack_support_rear:end_pack_holder_rear has no solid; its axis reaches end_pack_holder_rear and belly_plate over its length",
-      "parts": [
-        "belly_plate",
-        "end_pack_holder_rear"
-      ],
-      "evidence": {
-        "axes": []
-      }
-    },
-    {
       "id": "fastener:eyes_clip:eyes_clip",
       "status": "pass",
       "message": "fastener eyes_clip:eyes_clip has no solid; its axis reaches eyes_clip and shell_front over its length",
@@ -325,6 +517,54 @@
       "parts": [
         "frame_screws_right",
         "leg.right_hip_frame"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:hold:bay_skid_1|bay_floor",
+      "status": "pass",
+      "message": "fastener hold:bay_skid_1|bay_floor has no solid; its axis reaches bay_skid_1 and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_skid_1"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:hold:bay_skid_2|bay_floor",
+      "status": "pass",
+      "message": "fastener hold:bay_skid_2|bay_floor has no solid; its axis reaches bay_skid_2 and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_skid_2"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:hold:bay_skid_3|bay_floor",
+      "status": "pass",
+      "message": "fastener hold:bay_skid_3|bay_floor has no solid; its axis reaches bay_skid_3 and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_skid_3"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:hold:bay_skid_4|bay_floor",
+      "status": "pass",
+      "message": "fastener hold:bay_skid_4|bay_floor has no solid; its axis reaches bay_skid_4 and bay_floor over its length",
+      "parts": [
+        "bay_floor",
+        "bay_skid_4"
       ],
       "evidence": {
         "axes": []
@@ -433,6 +673,54 @@
       "parts": [
         "item.agx_module",
         "item.agx_spreader"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:hold:item.battery_adapter_front|adapter_plate_front",
+      "status": "pass",
+      "message": "fastener hold:item.battery_adapter_front|adapter_plate_front has no solid; its axis reaches item.battery_adapter_front and adapter_plate_front over its length",
+      "parts": [
+        "adapter_plate_front",
+        "item.battery_adapter_front"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:hold:item.battery_adapter_rear|adapter_plate_rear",
+      "status": "pass",
+      "message": "fastener hold:item.battery_adapter_rear|adapter_plate_rear has no solid; its axis reaches item.battery_adapter_rear and adapter_plate_rear over its length",
+      "parts": [
+        "adapter_plate_rear",
+        "item.battery_adapter_rear"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:hold:item.battery_front|item.battery_adapter_front",
+      "status": "pass",
+      "message": "fastener hold:item.battery_front|item.battery_adapter_front has no solid; its axis reaches item.battery_front and item.battery_adapter_front over its length",
+      "parts": [
+        "item.battery_adapter_front",
+        "item.battery_front"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:hold:item.battery_rear|item.battery_adapter_rear",
+      "status": "pass",
+      "message": "fastener hold:item.battery_rear|item.battery_adapter_rear has no solid; its axis reaches item.battery_rear and item.battery_adapter_rear over its length",
+      "parts": [
+        "item.battery_adapter_rear",
+        "item.battery_rear"
       ],
       "evidence": {
         "axes": []
@@ -1207,6 +1495,378 @@
       }
     },
     {
+      "id": "contact:bay_door_front|bay_floor",
+      "status": "warn",
+      "message": "bay_door_front and bay_floor are in contact (touching, 215 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_front",
+        "bay_floor"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 215.146993,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            155.0,
+            -47.061,
+            -221.6402
+          ],
+          "point_b": [
+            155.0,
+            -47.061,
+            -221.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_door_front|bay_side_l",
+      "status": "warn",
+      "message": "bay_door_front and bay_side_l are in contact (touching, 201 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_front",
+        "bay_side_l"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            155.0,
+            51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            155.0,
+            51.2004,
+            -218.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_door_front|bay_side_r",
+      "status": "warn",
+      "message": "bay_door_front and bay_side_r are in contact (touching, 201 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_front",
+        "bay_side_r"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            155.0,
+            -51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            155.0,
+            -51.2004,
+            -218.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_door_rear|bay_floor",
+      "status": "warn",
+      "message": "bay_door_rear and bay_floor are in contact (touching, 215 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_rear",
+        "bay_floor"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 215.146993,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            -47.061,
+            -221.6402
+          ],
+          "point_b": [
+            -155.0,
+            -47.061,
+            -221.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_door_rear|bay_side_l",
+      "status": "warn",
+      "message": "bay_door_rear and bay_side_l are in contact (touching, 201 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_rear",
+        "bay_side_l"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            -155.0,
+            51.2004,
+            -218.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_door_rear|bay_side_r",
+      "status": "warn",
+      "message": "bay_door_rear and bay_side_r are in contact (touching, 201 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_rear",
+        "bay_side_r"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            -51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            -155.0,
+            -51.2004,
+            -218.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_l|bay_skid_1",
+      "status": "warn",
+      "message": "bay_side_l and bay_skid_1 are in contact (touching, 2.85e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_l",
+        "bay_skid_1"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.854875466409359e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -123.3,
+            51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            -123.3,
+            51.2004,
+            -209.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_l|bay_skid_2",
+      "status": "warn",
+      "message": "bay_side_l and bay_skid_2 are in contact (touching, 2.85e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_l",
+        "bay_skid_2"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "point_a": [
+            61.7,
+            51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            61.7,
+            51.2004,
+            -209.6402
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.852033829683543e-08,
+            "max_refinement_delta_mm3": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_l|belly_plate",
+      "status": "warn",
+      "message": "bay_side_l and belly_plate are in contact (touching, 496 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_l",
+        "belly_plate"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 496.062,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.777461335920525e-07,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            49.6002,
+            -93.04
+          ],
+          "point_b": [
+            -155.0,
+            49.6002,
+            -93.04
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_r|bay_skid_3",
+      "status": "warn",
+      "message": "bay_side_r and bay_skid_3 are in contact (touching, 2.85e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_r",
+        "bay_skid_3"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.856192756163084e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -123.3,
+            -51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            -123.3,
+            -51.2004,
+            -209.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_r|bay_skid_4",
+      "status": "warn",
+      "message": "bay_side_r and bay_skid_4 are in contact (touching, 2.85e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_r",
+        "bay_skid_4"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "point_a": [
+            61.7,
+            -51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            61.7,
+            -51.2004,
+            -209.6402
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.854753079201138e-08,
+            "max_refinement_delta_mm3": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_r|belly_plate",
+      "status": "warn",
+      "message": "bay_side_r and belly_plate are in contact (touching, 496 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_r",
+        "belly_plate"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 496.062,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.777461335920525e-07,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            -49.6002,
+            -93.04
+          ],
+          "point_b": [
+            -155.0,
+            -49.6002,
+            -93.04
+          ]
+        }
+      }
+    },
+    {
       "id": "contact:cheek_left|frame_screws_left",
       "status": "warn",
       "message": "cheek_left and frame_screws_left are in contact (touching, 283 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
@@ -1221,7 +1881,7 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.9869332305857078e-05,
+            "max_estimated_error_mm3": 2.9506279330597462e-05,
             "max_refinement_delta_mm3": 4.547473508864641e-13
           },
           "point_a": [
@@ -1238,6 +1898,82 @@
       }
     },
     {
+      "id": "contact:cheek_nuts_left|leg.left_hip_frame",
+      "status": "warn",
+      "message": "cheek_nuts_left and leg.left_hip_frame are in contact (overlapping, 89.01 mm3 shared) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "cheek_nuts_left",
+        "leg.left_hip_frame"
+      ],
+      "evidence": {
+        "state": "overlapping",
+        "overlap_mm3": 89.013258,
+        "witness": {
+          "overlap_centroid_estimate": {
+            "method": "Gauss centroid refinements 1e-6 and 1e-8; approximate witness only",
+            "refinement_delta_mm": 2.4890544661464206e-14
+          },
+          "overlap_centroid": [
+            0.0,
+            37.04,
+            -81.3251
+          ],
+          "overlap_box": [
+            -66.5,
+            32.54,
+            -81.5,
+            66.5,
+            41.54,
+            -81.1502
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.0012655024832210838,
+            "max_refinement_delta_mm3": 9.094947017729282e-13
+          }
+        }
+      }
+    },
+    {
+      "id": "contact:cheek_nuts_right|leg.right_hip_frame",
+      "status": "warn",
+      "message": "cheek_nuts_right and leg.right_hip_frame are in contact (overlapping, 89.01 mm3 shared) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "cheek_nuts_right",
+        "leg.right_hip_frame"
+      ],
+      "evidence": {
+        "state": "overlapping",
+        "overlap_mm3": 89.013258,
+        "witness": {
+          "overlap_centroid_estimate": {
+            "method": "Gauss centroid refinements 1e-6 and 1e-8; approximate witness only",
+            "refinement_delta_mm": 2.3446199438002816e-14
+          },
+          "overlap_centroid": [
+            -0.0,
+            -37.04,
+            -81.3251
+          ],
+          "overlap_box": [
+            -66.5,
+            -41.54,
+            -81.5,
+            66.5,
+            -32.54,
+            -81.1502
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.001265502631320403,
+            "max_refinement_delta_mm3": 4.547473508864641e-13
+          }
+        }
+      }
+    },
+    {
       "id": "contact:cheek_right|frame_screws_right",
       "status": "warn",
       "message": "cheek_right and frame_screws_right are in contact (touching, 283 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
@@ -1249,12 +1985,6 @@
         "state": "touching",
         "contact_area_mm2": 282.743339,
         "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.9877072064844827e-05,
-            "max_refinement_delta_mm3": 4.547473508864641e-13
-          },
           "point_a": [
             -80.25,
             -15.5,
@@ -1264,7 +1994,13 @@
             -80.25,
             -15.5,
             -70.0
-          ]
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 2.9514005875484905e-05,
+            "max_refinement_delta_mm3": 4.547473508864641e-13
+          }
         }
       }
     },
@@ -1486,130 +2222,6 @@
       }
     },
     {
-      "id": "contact:end_foot_front|end_pack_holder_front",
-      "status": "warn",
-      "message": "end_foot_front and end_pack_holder_front are in contact (touching, 7.4e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "end_foot_front",
-        "end_pack_holder_front"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7401.432749,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.4155581908919236e-05,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            104.25,
-            -30.0,
-            -98.715
-          ],
-          "point_b": [
-            104.25,
-            -30.0,
-            -98.715
-          ]
-        }
-      }
-    },
-    {
-      "id": "contact:end_foot_rear|end_pack_holder_rear",
-      "status": "warn",
-      "message": "end_foot_rear and end_pack_holder_rear are in contact (touching, 7.4e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "end_foot_rear",
-        "end_pack_holder_rear"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7401.432749,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.4155577881781025e-05,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            -104.25,
-            30.0,
-            -98.715
-          ],
-          "point_b": [
-            -104.25,
-            30.0,
-            -98.715
-          ]
-        }
-      }
-    },
-    {
-      "id": "contact:end_pack_holder_front|item.battery_adapter_front",
-      "status": "warn",
-      "message": "end_pack_holder_front and item.battery_adapter_front are in contact (touching, 7.2e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "end_pack_holder_front",
-        "item.battery_adapter_front"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7200.0,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.0157253566730741e-06,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            170.775,
-            -36.0,
-            47.46
-          ],
-          "point_b": [
-            170.775,
-            -36.0,
-            47.46
-          ]
-        }
-      }
-    },
-    {
-      "id": "contact:end_pack_holder_rear|item.battery_adapter_rear",
-      "status": "warn",
-      "message": "end_pack_holder_rear and item.battery_adapter_rear are in contact (touching, 7.2e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "end_pack_holder_rear",
-        "item.battery_adapter_rear"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7200.0,
-        "witness": {
-          "point_a": [
-            -170.775,
-            -36.0,
-            47.46
-          ],
-          "point_b": [
-            -170.775,
-            -36.0,
-            47.46
-          ],
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.0156956902123055e-06,
-            "max_refinement_delta_mm3": 0.0
-          }
-        }
-      }
-    },
-    {
       "id": "contact:eyes_board|shell_front",
       "status": "warn",
       "message": "eyes_board and shell_front are in contact (touching, 114 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
@@ -1624,8 +2236,8 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 3.894831210126134e-06,
-            "max_refinement_delta_mm3": 0.0
+            "max_estimated_error_mm3": 3.913945793837076e-06,
+            "max_refinement_delta_mm3": 1.4551915228366852e-11
           },
           "point_a": [
             160.6,
@@ -1667,68 +2279,6 @@
             -109.5,
             53.5,
             144.108
-          ]
-        }
-      }
-    },
-    {
-      "id": "contact:item.battery_adapter_front|item.battery_front",
-      "status": "warn",
-      "message": "item.battery_adapter_front and item.battery_front are in contact (touching, 7.2e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "item.battery_adapter_front",
-        "item.battery_front"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7200.0,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 9.155579997847476e-10,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            195.775,
-            -36.0,
-            47.46
-          ],
-          "point_b": [
-            195.775,
-            -36.0,
-            47.46
-          ]
-        }
-      }
-    },
-    {
-      "id": "contact:item.battery_adapter_rear|item.battery_rear",
-      "status": "warn",
-      "message": "item.battery_adapter_rear and item.battery_rear are in contact (touching, 7.2e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "item.battery_adapter_rear",
-        "item.battery_rear"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7200.0,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 9.231371222995221e-10,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            -195.775,
-            -36.0,
-            47.46
-          ],
-          "point_b": [
-            -195.775,
-            -36.0,
-            47.46
           ]
         }
       }
@@ -1953,6 +2503,426 @@
   ],
   "findings": [
     {
+      "id": "fastener:belly_flange_left:belly_plate",
+      "status": "fail",
+      "message": "fastener belly_flange_left:belly_plate has no solid, and its axis over its length does not reach both belly_plate and cheek_left (cad/body_joints.py: the tip hits leg.left_hip_frame at 11.5 mm (x4))",
+      "parts": [
+        "belly_plate",
+        "cheek_left"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:belly_flange_left:cheek_nuts_left",
+      "status": "fail",
+      "message": "fastener belly_flange_left:cheek_nuts_left has no solid, and its axis over its length does not reach both cheek_nuts_left and cheek_left (cad/body_joints.py: the tip hits leg.left_hip_frame at 11.5 mm (x4))",
+      "parts": [
+        "cheek_left",
+        "cheek_nuts_left"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:belly_flange_right:belly_plate",
+      "status": "fail",
+      "message": "fastener belly_flange_right:belly_plate has no solid, and its axis over its length does not reach both belly_plate and cheek_right (cad/body_joints.py: the tip hits leg.right_hip_frame at 11.5 mm (x4))",
+      "parts": [
+        "belly_plate",
+        "cheek_right"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "fastener:belly_flange_right:cheek_nuts_right",
+      "status": "fail",
+      "message": "fastener belly_flange_right:cheek_nuts_right has no solid, and its axis over its length does not reach both cheek_nuts_right and cheek_right (cad/body_joints.py: the tip hits leg.right_hip_frame at 11.5 mm (x4))",
+      "parts": [
+        "cheek_nuts_right",
+        "cheek_right"
+      ],
+      "evidence": {
+        "axes": []
+      }
+    },
+    {
+      "id": "contact:bay_door_front|bay_floor",
+      "status": "warn",
+      "message": "bay_door_front and bay_floor are in contact (touching, 215 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_front",
+        "bay_floor"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 215.146993,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            155.0,
+            -47.061,
+            -221.6402
+          ],
+          "point_b": [
+            155.0,
+            -47.061,
+            -221.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_door_front|bay_side_l",
+      "status": "warn",
+      "message": "bay_door_front and bay_side_l are in contact (touching, 201 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_front",
+        "bay_side_l"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            155.0,
+            51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            155.0,
+            51.2004,
+            -218.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_door_front|bay_side_r",
+      "status": "warn",
+      "message": "bay_door_front and bay_side_r are in contact (touching, 201 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_front",
+        "bay_side_r"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            155.0,
+            -51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            155.0,
+            -51.2004,
+            -218.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_door_rear|bay_floor",
+      "status": "warn",
+      "message": "bay_door_rear and bay_floor are in contact (touching, 215 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_rear",
+        "bay_floor"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 215.146993,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            -47.061,
+            -221.6402
+          ],
+          "point_b": [
+            -155.0,
+            -47.061,
+            -221.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_door_rear|bay_side_l",
+      "status": "warn",
+      "message": "bay_door_rear and bay_side_l are in contact (touching, 201 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_rear",
+        "bay_side_l"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            -155.0,
+            51.2004,
+            -218.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_door_rear|bay_side_r",
+      "status": "warn",
+      "message": "bay_door_rear and bay_side_r are in contact (touching, 201 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_door_rear",
+        "bay_side_r"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            -51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            -155.0,
+            -51.2004,
+            -218.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_l|bay_skid_1",
+      "status": "warn",
+      "message": "bay_side_l and bay_skid_1 are in contact (touching, 2.85e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_l",
+        "bay_skid_1"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.854875466409359e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -123.3,
+            51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            -123.3,
+            51.2004,
+            -209.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_l|bay_skid_2",
+      "status": "warn",
+      "message": "bay_side_l and bay_skid_2 are in contact (touching, 2.85e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_l",
+        "bay_skid_2"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "point_a": [
+            61.7,
+            51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            61.7,
+            51.2004,
+            -209.6402
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.852033829683543e-08,
+            "max_refinement_delta_mm3": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_l|belly_plate",
+      "status": "warn",
+      "message": "bay_side_l and belly_plate are in contact (touching, 496 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_l",
+        "belly_plate"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 496.062,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.777461335920525e-07,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            49.6002,
+            -93.04
+          ],
+          "point_b": [
+            -155.0,
+            49.6002,
+            -93.04
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_r|bay_skid_3",
+      "status": "warn",
+      "message": "bay_side_r and bay_skid_3 are in contact (touching, 2.85e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_r",
+        "bay_skid_3"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.856192756163084e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -123.3,
+            -51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            -123.3,
+            -51.2004,
+            -209.6402
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_r|bay_skid_4",
+      "status": "warn",
+      "message": "bay_side_r and bay_skid_4 are in contact (touching, 2.85e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_r",
+        "bay_skid_4"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "point_a": [
+            61.7,
+            -51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            61.7,
+            -51.2004,
+            -209.6402
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.854753079201138e-08,
+            "max_refinement_delta_mm3": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "contact:bay_side_r|belly_plate",
+      "status": "warn",
+      "message": "bay_side_r and belly_plate are in contact (touching, 496 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "bay_side_r",
+        "belly_plate"
+      ],
+      "evidence": {
+        "state": "touching",
+        "contact_area_mm2": 496.062,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.777461335920525e-07,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            -49.6002,
+            -93.04
+          ],
+          "point_b": [
+            -155.0,
+            -49.6002,
+            -93.04
+          ]
+        }
+      }
+    },
+    {
       "id": "contact:cheek_left|frame_screws_left",
       "status": "warn",
       "message": "cheek_left and frame_screws_left are in contact (touching, 283 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
@@ -1967,7 +2937,7 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.9869332305857078e-05,
+            "max_estimated_error_mm3": 2.9506279330597462e-05,
             "max_refinement_delta_mm3": 4.547473508864641e-13
           },
           "point_a": [
@@ -1984,6 +2954,82 @@
       }
     },
     {
+      "id": "contact:cheek_nuts_left|leg.left_hip_frame",
+      "status": "warn",
+      "message": "cheek_nuts_left and leg.left_hip_frame are in contact (overlapping, 89.01 mm3 shared) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "cheek_nuts_left",
+        "leg.left_hip_frame"
+      ],
+      "evidence": {
+        "state": "overlapping",
+        "overlap_mm3": 89.013258,
+        "witness": {
+          "overlap_centroid_estimate": {
+            "method": "Gauss centroid refinements 1e-6 and 1e-8; approximate witness only",
+            "refinement_delta_mm": 2.4890544661464206e-14
+          },
+          "overlap_centroid": [
+            0.0,
+            37.04,
+            -81.3251
+          ],
+          "overlap_box": [
+            -66.5,
+            32.54,
+            -81.5,
+            66.5,
+            41.54,
+            -81.1502
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.0012655024832210838,
+            "max_refinement_delta_mm3": 9.094947017729282e-13
+          }
+        }
+      }
+    },
+    {
+      "id": "contact:cheek_nuts_right|leg.right_hip_frame",
+      "status": "warn",
+      "message": "cheek_nuts_right and leg.right_hip_frame are in contact (overlapping, 89.01 mm3 shared) but no interface, joint, fastener, contains or intended overlap declares it",
+      "parts": [
+        "cheek_nuts_right",
+        "leg.right_hip_frame"
+      ],
+      "evidence": {
+        "state": "overlapping",
+        "overlap_mm3": 89.013258,
+        "witness": {
+          "overlap_centroid_estimate": {
+            "method": "Gauss centroid refinements 1e-6 and 1e-8; approximate witness only",
+            "refinement_delta_mm": 2.3446199438002816e-14
+          },
+          "overlap_centroid": [
+            -0.0,
+            -37.04,
+            -81.3251
+          ],
+          "overlap_box": [
+            -66.5,
+            -41.54,
+            -81.5,
+            66.5,
+            -32.54,
+            -81.1502
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.001265502631320403,
+            "max_refinement_delta_mm3": 4.547473508864641e-13
+          }
+        }
+      }
+    },
+    {
       "id": "contact:cheek_right|frame_screws_right",
       "status": "warn",
       "message": "cheek_right and frame_screws_right are in contact (touching, 283 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
@@ -1995,12 +3041,6 @@
         "state": "touching",
         "contact_area_mm2": 282.743339,
         "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.9877072064844827e-05,
-            "max_refinement_delta_mm3": 4.547473508864641e-13
-          },
           "point_a": [
             -80.25,
             -15.5,
@@ -2010,7 +3050,13 @@
             -80.25,
             -15.5,
             -70.0
-          ]
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 2.9514005875484905e-05,
+            "max_refinement_delta_mm3": 4.547473508864641e-13
+          }
         }
       }
     },
@@ -2232,130 +3278,6 @@
       }
     },
     {
-      "id": "contact:end_foot_front|end_pack_holder_front",
-      "status": "warn",
-      "message": "end_foot_front and end_pack_holder_front are in contact (touching, 7.4e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "end_foot_front",
-        "end_pack_holder_front"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7401.432749,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.4155581908919236e-05,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            104.25,
-            -30.0,
-            -98.715
-          ],
-          "point_b": [
-            104.25,
-            -30.0,
-            -98.715
-          ]
-        }
-      }
-    },
-    {
-      "id": "contact:end_foot_rear|end_pack_holder_rear",
-      "status": "warn",
-      "message": "end_foot_rear and end_pack_holder_rear are in contact (touching, 7.4e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "end_foot_rear",
-        "end_pack_holder_rear"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7401.432749,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.4155577881781025e-05,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            -104.25,
-            30.0,
-            -98.715
-          ],
-          "point_b": [
-            -104.25,
-            30.0,
-            -98.715
-          ]
-        }
-      }
-    },
-    {
-      "id": "contact:end_pack_holder_front|item.battery_adapter_front",
-      "status": "warn",
-      "message": "end_pack_holder_front and item.battery_adapter_front are in contact (touching, 7.2e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "end_pack_holder_front",
-        "item.battery_adapter_front"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7200.0,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.0157253566730741e-06,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            170.775,
-            -36.0,
-            47.46
-          ],
-          "point_b": [
-            170.775,
-            -36.0,
-            47.46
-          ]
-        }
-      }
-    },
-    {
-      "id": "contact:end_pack_holder_rear|item.battery_adapter_rear",
-      "status": "warn",
-      "message": "end_pack_holder_rear and item.battery_adapter_rear are in contact (touching, 7.2e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "end_pack_holder_rear",
-        "item.battery_adapter_rear"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7200.0,
-        "witness": {
-          "point_a": [
-            -170.775,
-            -36.0,
-            47.46
-          ],
-          "point_b": [
-            -170.775,
-            -36.0,
-            47.46
-          ],
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.0156956902123055e-06,
-            "max_refinement_delta_mm3": 0.0
-          }
-        }
-      }
-    },
-    {
       "id": "contact:eyes_board|shell_front",
       "status": "warn",
       "message": "eyes_board and shell_front are in contact (touching, 114 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
@@ -2370,8 +3292,8 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 3.894831210126134e-06,
-            "max_refinement_delta_mm3": 0.0
+            "max_estimated_error_mm3": 3.913945793837076e-06,
+            "max_refinement_delta_mm3": 1.4551915228366852e-11
           },
           "point_a": [
             160.6,
@@ -2413,68 +3335,6 @@
             -109.5,
             53.5,
             144.108
-          ]
-        }
-      }
-    },
-    {
-      "id": "contact:item.battery_adapter_front|item.battery_front",
-      "status": "warn",
-      "message": "item.battery_adapter_front and item.battery_front are in contact (touching, 7.2e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "item.battery_adapter_front",
-        "item.battery_front"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7200.0,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 9.155579997847476e-10,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            195.775,
-            -36.0,
-            47.46
-          ],
-          "point_b": [
-            195.775,
-            -36.0,
-            47.46
-          ]
-        }
-      }
-    },
-    {
-      "id": "contact:item.battery_adapter_rear|item.battery_rear",
-      "status": "warn",
-      "message": "item.battery_adapter_rear and item.battery_rear are in contact (touching, 7.2e+03 mm2) but no interface, joint, fastener, contains or intended overlap declares it",
-      "parts": [
-        "item.battery_adapter_rear",
-        "item.battery_rear"
-      ],
-      "evidence": {
-        "state": "touching",
-        "contact_area_mm2": 7200.0,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 9.231371222995221e-10,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            -195.775,
-            -36.0,
-            47.46
-          ],
-          "point_b": [
-            -195.775,
-            -36.0,
-            47.46
           ]
         }
       }
@@ -2715,6 +3575,175 @@
   "physical_fit_verified": false,
   "graph": {
     "nodes": [
+      {
+        "id": "adapter_plate_front",
+        "owner": "adapter_plate_front",
+        "kind": "part",
+        "group": "static",
+        "body_given": "adapter_plate_front",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "adapter_plate_rear",
+        "owner": "adapter_plate_rear",
+        "kind": "part",
+        "group": "static",
+        "body_given": "adapter_plate_rear",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "bay_door_front",
+        "owner": "bay_door_front",
+        "kind": "part",
+        "group": "static",
+        "body_given": "bay_door_front",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "bay_door_rear",
+        "owner": "bay_door_rear",
+        "kind": "part",
+        "group": "static",
+        "body_given": "bay_door_rear",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "bay_floor",
+        "owner": "bay_floor",
+        "kind": "part",
+        "group": "static",
+        "body_given": "bay_floor",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "bay_rail_l",
+        "owner": "bay_rail_l",
+        "kind": "part",
+        "group": "static",
+        "body_given": "bay_rail_l",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "bay_rail_r",
+        "owner": "bay_rail_r",
+        "kind": "part",
+        "group": "static",
+        "body_given": "bay_rail_r",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "bay_side_l",
+        "owner": "bay_side_l",
+        "kind": "part",
+        "group": "static",
+        "body_given": "bay_side_l",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "bay_side_r",
+        "owner": "bay_side_r",
+        "kind": "part",
+        "group": "static",
+        "body_given": "bay_side_r",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "bay_skid_1",
+        "owner": "bay_skid_1",
+        "kind": "part",
+        "group": "static",
+        "body_given": "bay_skid_1",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "bay_skid_2",
+        "owner": "bay_skid_2",
+        "kind": "part",
+        "group": "static",
+        "body_given": "bay_skid_2",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "bay_skid_3",
+        "owner": "bay_skid_3",
+        "kind": "part",
+        "group": "static",
+        "body_given": "bay_skid_3",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
+      {
+        "id": "bay_skid_4",
+        "owner": "bay_skid_4",
+        "kind": "part",
+        "group": "static",
+        "body_given": "bay_skid_4",
+        "section": null,
+        "grounded": false,
+        "free": null,
+        "component": "c0",
+        "held": true,
+        "floating": false
+      },
       {
         "id": "belly_plate",
         "owner": "belly_plate",
@@ -2968,58 +3997,6 @@
         "kind": "part",
         "group": "static",
         "body_given": "ear_pod_r",
-        "section": null,
-        "grounded": false,
-        "free": null,
-        "component": "c0",
-        "held": true,
-        "floating": false
-      },
-      {
-        "id": "end_foot_front",
-        "owner": "end_foot_front",
-        "kind": "part",
-        "group": "static",
-        "body_given": "end_foot_front",
-        "section": null,
-        "grounded": false,
-        "free": null,
-        "component": "c0",
-        "held": true,
-        "floating": false
-      },
-      {
-        "id": "end_foot_rear",
-        "owner": "end_foot_rear",
-        "kind": "part",
-        "group": "static",
-        "body_given": "end_foot_rear",
-        "section": null,
-        "grounded": false,
-        "free": null,
-        "component": "c0",
-        "held": true,
-        "floating": false
-      },
-      {
-        "id": "end_pack_holder_front",
-        "owner": "end_pack_holder_front",
-        "kind": "part",
-        "group": "static",
-        "body_given": "end_pack_holder_front",
-        "section": null,
-        "grounded": false,
-        "free": null,
-        "component": "c0",
-        "held": true,
-        "floating": false
-      },
-      {
-        "id": "end_pack_holder_rear",
-        "owner": "end_pack_holder_rear",
-        "kind": "part",
-        "group": "static",
-        "body_given": "end_pack_holder_rear",
         "section": null,
         "grounded": false,
         "free": null,
@@ -3810,6 +4787,902 @@
     ],
     "edges": [
       {
+        "a": "adapter_plate_front",
+        "b": "belly_plate",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 7204.308996,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 2.0158502752275915e-07,
+            "max_refinement_delta_mm3": 7.275957614183426e-12
+          },
+          "point_a": [
+            104.6924,
+            30.0,
+            -93.04
+          ],
+          "point_b": [
+            104.6924,
+            30.0,
+            -93.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:adapter_plate_front:adapter_plate_front"
+        ]
+      },
+      {
+        "a": "adapter_plate_front",
+        "b": "item.battery_adapter_front",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 7006.191058,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2371322946310836e-07,
+            "max_refinement_delta_mm3": 7.275957614183426e-12
+          },
+          "point_a": [
+            53.0,
+            -36.0,
+            -97.04
+          ],
+          "point_b": [
+            53.0,
+            -36.0,
+            -97.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:hold:item.battery_adapter_front|adapter_plate_front"
+        ]
+      },
+      {
+        "a": "adapter_plate_rear",
+        "b": "belly_plate",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 7204.308996,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 2.2843835898742794e-07,
+            "max_refinement_delta_mm3": 7.275957614183426e-12
+          },
+          "point_a": [
+            -147.3076,
+            30.0,
+            -93.04
+          ],
+          "point_b": [
+            -147.3076,
+            30.0,
+            -93.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:adapter_plate_rear:adapter_plate_rear"
+        ]
+      },
+      {
+        "a": "adapter_plate_rear",
+        "b": "item.battery_adapter_rear",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 7006.191058,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 2.2843835898742794e-07,
+            "max_refinement_delta_mm3": 7.275957614183426e-12
+          },
+          "point_a": [
+            -53.0,
+            -36.0,
+            -97.04
+          ],
+          "point_b": [
+            -53.0,
+            -36.0,
+            -97.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:hold:item.battery_adapter_rear|adapter_plate_rear"
+        ]
+      },
+      {
+        "a": "bay_door_front",
+        "b": "bay_floor",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 215.146993,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            155.0,
+            -47.061,
+            -221.6402
+          ],
+          "point_b": [
+            155.0,
+            -47.061,
+            -221.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
+        "a": "bay_door_front",
+        "b": "bay_rail_l",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 63.27584,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.00013865576329408213,
+            "max_refinement_delta_mm3": 0.00013865576329408213
+          },
+          "point_a": [
+            155.0,
+            41.6002,
+            -103.04
+          ],
+          "point_b": [
+            155.0,
+            41.6002,
+            -103.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_door_front_l:bay_door_front"
+        ]
+      },
+      {
+        "a": "bay_door_front",
+        "b": "bay_rail_r",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 63.27584,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.00014040351379662752,
+            "max_refinement_delta_mm3": 0.00014040351379662752
+          },
+          "point_a": [
+            155.0,
+            -49.6002,
+            -103.04
+          ],
+          "point_b": [
+            155.0,
+            -49.6002,
+            -103.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_door_front_r:bay_door_front"
+        ]
+      },
+      {
+        "a": "bay_door_front",
+        "b": "bay_side_l",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            155.0,
+            51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            155.0,
+            51.2004,
+            -218.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
+        "a": "bay_door_front",
+        "b": "bay_side_r",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            155.0,
+            -51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            155.0,
+            -51.2004,
+            -218.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
+        "a": "bay_door_rear",
+        "b": "bay_floor",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 215.146993,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            -47.061,
+            -221.6402
+          ],
+          "point_b": [
+            -155.0,
+            -47.061,
+            -221.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
+        "a": "bay_door_rear",
+        "b": "bay_rail_l",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 63.27584,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.00013442811905406415,
+            "max_refinement_delta_mm3": 0.00013442811905406415
+          },
+          "point_a": [
+            -155.0,
+            41.6002,
+            -103.04
+          ],
+          "point_b": [
+            -155.0,
+            41.6002,
+            -103.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_door_rear_l:bay_door_rear"
+        ]
+      },
+      {
+        "a": "bay_door_rear",
+        "b": "bay_rail_r",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 63.27584,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.00013880042752134614,
+            "max_refinement_delta_mm3": 0.00013880042752134614
+          },
+          "point_a": [
+            -155.0,
+            -49.6002,
+            -103.04
+          ],
+          "point_b": [
+            -155.0,
+            -49.6002,
+            -103.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_door_rear_r:bay_door_rear"
+        ]
+      },
+      {
+        "a": "bay_door_rear",
+        "b": "bay_side_l",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            -155.0,
+            51.2004,
+            -218.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
+        "a": "bay_door_rear",
+        "b": "bay_side_r",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 201.438685,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.2964456769961862e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            -51.2004,
+            -218.6402
+          ],
+          "point_b": [
+            -155.0,
+            -51.2004,
+            -218.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
+        "a": "bay_floor",
+        "b": "bay_side_l",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.05,
+        "contact_area_mm2": 0.0,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            49.5502,
+            -219.151
+          ],
+          "point_b": [
+            -155.0,
+            49.6002,
+            -219.151
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_1:bay_side_l",
+          "fastener:bay_pad_2:bay_side_l",
+          "fastener:bay_side_l_low:bay_side_l"
+        ]
+      },
+      {
+        "a": "bay_floor",
+        "b": "bay_side_r",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.05,
+        "contact_area_mm2": 0.0,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            -49.5502,
+            -201.6402
+          ],
+          "point_b": [
+            -155.0,
+            -49.6002,
+            -201.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_3:bay_side_r",
+          "fastener:bay_pad_4:bay_side_r",
+          "fastener:bay_side_r_low:bay_side_r"
+        ]
+      },
+      {
+        "a": "bay_floor",
+        "b": "bay_skid_1",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 3354.1092,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -150.0,
+            24.5502,
+            -221.6402
+          ],
+          "point_b": [
+            -150.0,
+            24.5502,
+            -221.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_1:bay_skid_1",
+          "fastener:hold:bay_skid_1|bay_floor"
+        ]
+      },
+      {
+        "a": "bay_floor",
+        "b": "bay_skid_2",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 3354.1092,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            1.0,
+            24.5502,
+            -221.6402
+          ],
+          "point_b": [
+            1.0,
+            24.5502,
+            -221.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_2:bay_skid_2",
+          "fastener:hold:bay_skid_2|bay_floor"
+        ]
+      },
+      {
+        "a": "bay_floor",
+        "b": "bay_skid_3",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 3354.1092,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -150.0,
+            -24.5502,
+            -221.6402
+          ],
+          "point_b": [
+            -150.0,
+            -24.5502,
+            -221.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_3:bay_skid_3",
+          "fastener:hold:bay_skid_3|bay_floor"
+        ]
+      },
+      {
+        "a": "bay_floor",
+        "b": "bay_skid_4",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 3354.1092,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.665507191861376e-06,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            1.0,
+            -24.5502,
+            -221.6402
+          ],
+          "point_b": [
+            1.0,
+            -24.5502,
+            -221.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_4:bay_skid_4",
+          "fastener:hold:bay_skid_4|bay_floor"
+        ]
+      },
+      {
+        "a": "bay_rail_l",
+        "b": "bay_side_l",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 3037.168147,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.00013442811905406415,
+            "max_refinement_delta_mm3": 0.00013442811905406415
+          },
+          "point_a": [
+            -155.0,
+            49.6002,
+            -93.04
+          ],
+          "point_b": [
+            -155.0,
+            49.6002,
+            -93.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_side_l_high:bay_side_l"
+        ]
+      },
+      {
+        "a": "bay_rail_l",
+        "b": "belly_plate",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 2388.906156,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.00013442811905406415,
+            "max_refinement_delta_mm3": 0.00013442811905406415
+          },
+          "point_a": [
+            -147.3076,
+            45.6002,
+            -93.04
+          ],
+          "point_b": [
+            -147.3076,
+            45.6002,
+            -93.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_rail_l:bay_rail_l"
+        ]
+      },
+      {
+        "a": "bay_rail_r",
+        "b": "bay_side_r",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 3037.168147,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.00013880042752134614,
+            "max_refinement_delta_mm3": 0.00013880042752134614
+          },
+          "point_a": [
+            -155.0,
+            -49.6002,
+            -93.04
+          ],
+          "point_b": [
+            -155.0,
+            -49.6002,
+            -93.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_side_r_high:bay_side_r"
+        ]
+      },
+      {
+        "a": "bay_rail_r",
+        "b": "belly_plate",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 2388.906156,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.00013880042752134614,
+            "max_refinement_delta_mm3": 0.00013880042752134614
+          },
+          "point_a": [
+            -147.3076,
+            -45.6002,
+            -93.04
+          ],
+          "point_b": [
+            -147.3076,
+            -45.6002,
+            -93.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_rail_r:bay_rail_r"
+        ]
+      },
+      {
+        "a": "bay_side_l",
+        "b": "bay_skid_1",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.854875466409359e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -123.3,
+            51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            -123.3,
+            51.2004,
+            -209.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
+        "a": "bay_side_l",
+        "b": "bay_skid_2",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "point_a": [
+            61.7,
+            51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            61.7,
+            51.2004,
+            -209.6402
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.852033829683543e-08,
+            "max_refinement_delta_mm3": 0.0
+          }
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
+        "a": "bay_side_l",
+        "b": "belly_plate",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 496.062,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.777461335920525e-07,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            49.6002,
+            -93.04
+          ],
+          "point_b": [
+            -155.0,
+            49.6002,
+            -93.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
+        "a": "bay_side_r",
+        "b": "bay_skid_3",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.856192756163084e-08,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -123.3,
+            -51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            -123.3,
+            -51.2004,
+            -209.6402
+          ]
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
+        "a": "bay_side_r",
+        "b": "bay_skid_4",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 2848.271394,
+        "witness": {
+          "point_a": [
+            61.7,
+            -51.2004,
+            -209.6402
+          ],
+          "point_b": [
+            61.7,
+            -51.2004,
+            -209.6402
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 6.854753079201138e-08,
+            "max_refinement_delta_mm3": 0.0
+          }
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
+        "a": "bay_side_r",
+        "b": "belly_plate",
+        "kind": "contact",
+        "state": "touching",
+        "gap_mm": 0.0,
+        "contact_area_mm2": 496.062,
+        "witness": {
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 1.777461335920525e-07,
+            "max_refinement_delta_mm3": 0.0
+          },
+          "point_a": [
+            -155.0,
+            -49.6002,
+            -93.04
+          ],
+          "point_b": [
+            -155.0,
+            -49.6002,
+            -93.04
+          ]
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
         "a": "belly_plate",
         "b": "cheek_left",
         "kind": "contact",
@@ -3820,18 +5693,18 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.6713420790672776e-05,
+            "max_estimated_error_mm3": 2.6350412672153787e-05,
             "max_refinement_delta_mm3": 0.0
           },
           "point_a": [
             92.0,
             45.5,
-            -93.0
+            -90.5
           ],
           "point_b": [
             92.0,
             45.5,
-            -93.0
+            -90.5
           ]
         },
         "rigid": true,
@@ -3850,83 +5723,23 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.6713435159423788e-05,
+            "max_estimated_error_mm3": 2.6350379668353245e-05,
             "max_refinement_delta_mm3": 0.0
           },
           "point_a": [
             -92.0,
             -45.5,
-            -93.0
+            -90.5
           ],
           "point_b": [
             -92.0,
             -45.5,
-            -93.0
+            -90.5
           ]
         },
         "rigid": true,
         "declared_by": [
           "fastener:belly_flange_right:belly_plate"
-        ]
-      },
-      {
-        "a": "belly_plate",
-        "b": "end_pack_holder_front",
-        "kind": "contact",
-        "state": "touching",
-        "gap_mm": 0.0,
-        "contact_area_mm2": 7102.906156,
-        "witness": {
-          "point_a": [
-            104.6924,
-            30.0,
-            -95.54
-          ],
-          "point_b": [
-            104.6924,
-            30.0,
-            -95.54
-          ],
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 7.3049330756362e-07,
-            "max_refinement_delta_mm3": 0.0
-          }
-        },
-        "rigid": true,
-        "declared_by": [
-          "fastener:end_pack_support_front:end_pack_holder_front"
-        ]
-      },
-      {
-        "a": "belly_plate",
-        "b": "end_pack_holder_rear",
-        "kind": "contact",
-        "state": "touching",
-        "gap_mm": 0.0,
-        "contact_area_mm2": 7102.906156,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 7.305234333740181e-07,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            -147.3076,
-            30.0,
-            -95.54
-          ],
-          "point_b": [
-            -147.3076,
-            30.0,
-            -95.54
-          ]
-        },
-        "rigid": true,
-        "declared_by": [
-          "fastener:end_pack_support_rear:end_pack_holder_rear"
         ]
       },
       {
@@ -4060,18 +5873,18 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 0.00012635720143654982,
-            "max_refinement_delta_mm3": 5.820766091346741e-11
+            "max_estimated_error_mm3": 0.00012456413618240435,
+            "max_refinement_delta_mm3": 2.9103830456733704e-11
           },
           "point_a": [
             58.8123,
             37.04,
-            -88.2502
+            -85.7502
           ],
           "point_b": [
             58.8123,
             37.04,
-            -88.2502
+            -85.7502
           ]
         },
         "rigid": true,
@@ -4092,7 +5905,7 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.6713420790672776e-05,
+            "max_estimated_error_mm3": 2.6350412672153787e-05,
             "max_refinement_delta_mm3": 2.1197833120822906e-05
           },
           "point_a": [
@@ -4122,7 +5935,7 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.9869332305857078e-05,
+            "max_estimated_error_mm3": 2.9506279330597462e-05,
             "max_refinement_delta_mm3": 4.547473508864641e-13
           },
           "point_a": [
@@ -4144,26 +5957,33 @@
         "a": "cheek_left",
         "b": "leg.left_hip_frame",
         "kind": "contact",
-        "state": "touching",
+        "state": "overlapping",
         "gap_mm": 0.0,
-        "contact_area_mm2": 5020.647131,
+        "overlap_mm3": 44.003843,
         "witness": {
+          "overlap_centroid_estimate": {
+            "method": "Gauss centroid refinements 1e-6 and 1e-8; approximate witness only",
+            "refinement_delta_mm": 3.388789460459287e-13
+          },
+          "overlap_centroid": [
+            -0.0,
+            20.35622,
+            -80.9762
+          ],
+          "overlap_box": [
+            -90.5998,
+            20.2498,
+            -81.5,
+            90.5998,
+            20.607026,
+            -79.4002
+          ],
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 0.0012204798063043475,
+            "max_estimated_error_mm3": 0.0013025927963999102,
             "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            76.479,
-            20.2498,
-            -67.5
-          ],
-          "point_b": [
-            76.479,
-            20.2498,
-            -67.5
-          ]
+          }
         },
         "rigid": true,
         "declared_by": [
@@ -4181,7 +6001,7 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.6713420790672776e-05,
+            "max_estimated_error_mm3": 2.6350412672153787e-05,
             "max_refinement_delta_mm3": 0.0
           },
           "point_a": [
@@ -4201,6 +6021,42 @@
         ]
       },
       {
+        "a": "cheek_nuts_left",
+        "b": "leg.left_hip_frame",
+        "kind": "contact",
+        "state": "overlapping",
+        "gap_mm": 0.0,
+        "overlap_mm3": 89.013258,
+        "witness": {
+          "overlap_centroid_estimate": {
+            "method": "Gauss centroid refinements 1e-6 and 1e-8; approximate witness only",
+            "refinement_delta_mm": 2.4890544661464206e-14
+          },
+          "overlap_centroid": [
+            0.0,
+            37.04,
+            -81.3251
+          ],
+          "overlap_box": [
+            -66.5,
+            32.54,
+            -81.5,
+            66.5,
+            41.54,
+            -81.1502
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.0012655024832210838,
+            "max_refinement_delta_mm3": 9.094947017729282e-13
+          }
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
         "a": "cheek_nuts_right",
         "b": "cheek_right",
         "kind": "contact",
@@ -4211,18 +6067,18 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 0.00012635723064430092,
-            "max_refinement_delta_mm3": 5.820766091346741e-11
+            "max_estimated_error_mm3": 0.0001245641105530808,
+            "max_refinement_delta_mm3": 2.9103830456733704e-11
           },
           "point_a": [
             -58.8123,
             -37.04,
-            -88.2502
+            -85.7502
           ],
           "point_b": [
             -58.8123,
             -37.04,
-            -88.2502
+            -85.7502
           ]
         },
         "rigid": true,
@@ -4233,6 +6089,42 @@
         ]
       },
       {
+        "a": "cheek_nuts_right",
+        "b": "leg.right_hip_frame",
+        "kind": "contact",
+        "state": "overlapping",
+        "gap_mm": 0.0,
+        "overlap_mm3": 89.013258,
+        "witness": {
+          "overlap_centroid_estimate": {
+            "method": "Gauss centroid refinements 1e-6 and 1e-8; approximate witness only",
+            "refinement_delta_mm": 2.3446199438002816e-14
+          },
+          "overlap_centroid": [
+            -0.0,
+            -37.04,
+            -81.3251
+          ],
+          "overlap_box": [
+            -66.5,
+            -41.54,
+            -81.5,
+            66.5,
+            -32.54,
+            -81.1502
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 0.001265502631320403,
+            "max_refinement_delta_mm3": 4.547473508864641e-13
+          }
+        },
+        "rigid": true,
+        "declared_by": [],
+        "undeclared": true
+      },
+      {
         "a": "cheek_right",
         "b": "floor_tray",
         "kind": "contact",
@@ -4240,12 +6132,6 @@
         "gap_mm": 0.0,
         "contact_area_mm2": 3349.944488,
         "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.6713435159423788e-05,
-            "max_refinement_delta_mm3": 2.1197833120822906e-05
-          },
           "point_a": [
             -92.0,
             -26.5998,
@@ -4255,7 +6141,13 @@
             -92.0,
             -26.5998,
             90.5
-          ]
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 2.6350379668353245e-05,
+            "max_refinement_delta_mm3": 2.1197833120822906e-05
+          }
         },
         "rigid": true,
         "declared_by": [
@@ -4270,12 +6162,6 @@
         "gap_mm": 0.0,
         "contact_area_mm2": 282.743339,
         "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.9877072064844827e-05,
-            "max_refinement_delta_mm3": 4.547473508864641e-13
-          },
           "point_a": [
             -80.25,
             -15.5,
@@ -4285,7 +6171,13 @@
             -80.25,
             -15.5,
             -70.0
-          ]
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 2.9514005875484905e-05,
+            "max_refinement_delta_mm3": 4.547473508864641e-13
+          }
         },
         "rigid": true,
         "declared_by": [],
@@ -4295,26 +6187,33 @@
         "a": "cheek_right",
         "b": "leg.right_hip_frame",
         "kind": "contact",
-        "state": "touching",
+        "state": "overlapping",
         "gap_mm": 0.0,
-        "contact_area_mm2": 5020.647131,
+        "overlap_mm3": 44.003843,
         "witness": {
+          "overlap_centroid_estimate": {
+            "method": "Gauss centroid refinements 1e-6 and 1e-8; approximate witness only",
+            "refinement_delta_mm": 3.372991594186245e-13
+          },
+          "overlap_centroid": [
+            -0.0,
+            -20.35622,
+            -80.9762
+          ],
+          "overlap_box": [
+            -90.5998,
+            -20.607026,
+            -81.5,
+            90.5998,
+            -20.2498,
+            -79.4002
+          ],
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 0.0012204796927930547,
+            "max_estimated_error_mm3": 0.001302592813429949,
             "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            -76.479,
-            -20.2498,
-            -67.5
-          ],
-          "point_b": [
-            -76.479,
-            -20.2498,
-            -67.5
-          ]
+          }
         },
         "rigid": true,
         "declared_by": [
@@ -4329,12 +6228,6 @@
         "gap_mm": 0.0,
         "contact_area_mm2": 122.180814,
         "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.6713435159423788e-05,
-            "max_refinement_delta_mm3": 0.0
-          },
           "point_a": [
             -69.75,
             -15.5,
@@ -4344,7 +6237,13 @@
             -69.75,
             -15.5,
             -67.5
-          ]
+          ],
+          "volume_integration": {
+            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+            "max_estimated_error_mm3": 2.6350379668353245e-05,
+            "max_refinement_delta_mm3": 0.0
+          }
         },
         "rigid": true,
         "declared_by": [
@@ -4652,22 +6551,22 @@
         "kind": "contact",
         "state": "touching",
         "gap_mm": 0.0,
-        "contact_area_mm2": 2273.841594,
+        "contact_area_mm2": 2507.841594,
         "witness": {
           "point_a": [
-            167.6,
+            137.6,
             -45.0,
-            136.0
+            46.0
           ],
           "point_b": [
-            167.6,
+            137.6,
             -45.0,
-            136.0
+            46.0
           ],
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.1794394344565867e-07,
+            "max_estimated_error_mm3": 6.53132389182224e-07,
             "max_refinement_delta_mm3": 0.0
           }
         },
@@ -4687,18 +6586,18 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 4.12565768509415e-06,
-            "max_refinement_delta_mm3": 0.0
+            "max_estimated_error_mm3": 3.968790371922362e-06,
+            "max_refinement_delta_mm3": 1.4551915228366852e-11
           },
           "point_a": [
-            162.6,
-            -46.0,
-            132.0
+            160.6,
+            46.0,
+            42.0
           ],
           "point_b": [
-            162.6,
-            -46.0,
-            132.0
+            160.6,
+            46.0,
+            42.0
           ]
         },
         "rigid": true,
@@ -4712,22 +6611,22 @@
         "kind": "contact",
         "state": "touching",
         "gap_mm": 0.0,
-        "contact_area_mm2": 2273.841594,
+        "contact_area_mm2": 2507.841594,
         "witness": {
           "point_a": [
-            -167.6,
+            -137.6,
             -45.0,
-            136.0
+            46.0
           ],
           "point_b": [
-            -167.6,
+            -137.6,
             -45.0,
-            136.0
+            46.0
           ],
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 2.179431625282578e-07,
+            "max_estimated_error_mm3": 6.531427104597095e-07,
             "max_refinement_delta_mm3": 0.0
           }
         },
@@ -4747,18 +6646,18 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 3.546671841248391e-06,
+            "max_estimated_error_mm3": 3.4497463842267104e-06,
             "max_refinement_delta_mm3": 0.0
           },
           "point_a": [
-            -162.6,
+            -160.6,
             46.0,
-            132.0
+            42.0
           ],
           "point_b": [
-            -162.6,
+            -160.6,
             46.0,
-            132.0
+            42.0
           ]
         },
         "rigid": true,
@@ -5215,122 +7114,6 @@
         "undeclared": true
       },
       {
-        "a": "end_foot_front",
-        "b": "end_pack_holder_front",
-        "kind": "contact",
-        "state": "touching",
-        "gap_mm": 0.0,
-        "contact_area_mm2": 7401.432749,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.4155581908919236e-05,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            104.25,
-            -30.0,
-            -98.715
-          ],
-          "point_b": [
-            104.25,
-            -30.0,
-            -98.715
-          ]
-        },
-        "rigid": true,
-        "declared_by": [],
-        "undeclared": true
-      },
-      {
-        "a": "end_foot_rear",
-        "b": "end_pack_holder_rear",
-        "kind": "contact",
-        "state": "touching",
-        "gap_mm": 0.0,
-        "contact_area_mm2": 7401.432749,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.4155577881781025e-05,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            -104.25,
-            30.0,
-            -98.715
-          ],
-          "point_b": [
-            -104.25,
-            30.0,
-            -98.715
-          ]
-        },
-        "rigid": true,
-        "declared_by": [],
-        "undeclared": true
-      },
-      {
-        "a": "end_pack_holder_front",
-        "b": "item.battery_adapter_front",
-        "kind": "contact",
-        "state": "touching",
-        "gap_mm": 0.0,
-        "contact_area_mm2": 7200.0,
-        "witness": {
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.0157253566730741e-06,
-            "max_refinement_delta_mm3": 0.0
-          },
-          "point_a": [
-            170.775,
-            -36.0,
-            47.46
-          ],
-          "point_b": [
-            170.775,
-            -36.0,
-            47.46
-          ]
-        },
-        "rigid": true,
-        "declared_by": [],
-        "undeclared": true
-      },
-      {
-        "a": "end_pack_holder_rear",
-        "b": "item.battery_adapter_rear",
-        "kind": "contact",
-        "state": "touching",
-        "gap_mm": 0.0,
-        "contact_area_mm2": 7200.0,
-        "witness": {
-          "point_a": [
-            -170.775,
-            -36.0,
-            47.46
-          ],
-          "point_b": [
-            -170.775,
-            -36.0,
-            47.46
-          ],
-          "volume_integration": {
-            "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-            "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 1.0156956902123055e-06,
-            "max_refinement_delta_mm3": 0.0
-          }
-        },
-        "rigid": true,
-        "declared_by": [],
-        "undeclared": true
-      },
-      {
         "a": "eyes_board",
         "b": "eyes_clip",
         "kind": "contact",
@@ -5371,8 +7154,8 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 3.894831210126134e-06,
-            "max_refinement_delta_mm3": 0.0
+            "max_estimated_error_mm3": 3.913945793837076e-06,
+            "max_refinement_delta_mm3": 1.4551915228366852e-11
           },
           "point_a": [
             160.6,
@@ -5400,8 +7183,8 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 3.888323226988628e-06,
-            "max_refinement_delta_mm3": 0.0
+            "max_estimated_error_mm3": 3.907228607332843e-06,
+            "max_refinement_delta_mm3": 1.4551915228366852e-11
           },
           "point_a": [
             153.6,
@@ -5434,13 +7217,13 @@
             "max_refinement_delta_mm3": 1.0913936421275139e-11
           },
           "point_a": [
-            -64.439095,
-            55.890345,
+            -21.707473,
+            36.424303,
             210.285
           ],
           "point_b": [
-            -64.439095,
-            55.890345,
+            -21.707473,
+            36.424303,
             210.285
           ]
         },
@@ -5939,23 +7722,24 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 9.155579997847476e-10,
+            "max_estimated_error_mm3": 8.767528925091028e-10,
             "max_refinement_delta_mm3": 0.0
           },
           "point_a": [
-            195.775,
+            153.0,
             -36.0,
-            47.46
+            -122.04
           ],
           "point_b": [
-            195.775,
+            153.0,
             -36.0,
-            47.46
+            -122.04
           ]
         },
         "rigid": true,
-        "declared_by": [],
-        "undeclared": true
+        "declared_by": [
+          "fastener:hold:item.battery_front|item.battery_adapter_front"
+        ]
       },
       {
         "a": "item.battery_adapter_rear",
@@ -5968,23 +7752,24 @@
           "volume_integration": {
             "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
             "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-            "max_estimated_error_mm3": 9.231371222995221e-10,
+            "max_estimated_error_mm3": 1.0168150765821338e-09,
             "max_refinement_delta_mm3": 0.0
           },
           "point_a": [
-            -195.775,
+            -153.0,
             -36.0,
-            47.46
+            -122.04
           ],
           "point_b": [
-            -195.775,
+            -153.0,
             -36.0,
-            47.46
+            -122.04
           ]
         },
         "rigid": true,
-        "declared_by": [],
-        "undeclared": true
+        "declared_by": [
+          "fastener:hold:item.battery_rear|item.battery_adapter_rear"
+        ]
       },
       {
         "a": "item.j501_carrier",
@@ -6702,51 +8487,239 @@
         ]
       },
       {
-        "a": "belly_plate",
-        "b": "cheek_left",
+        "a": "adapter_plate_front",
+        "b": "belly_plate",
         "kind": "fastener",
-        "fastener": "belly_flange_left:belly_plate",
+        "fastener": "adapter_plate_front:adapter_plate_front",
         "measured": "axis reaches both",
         "rigid": true,
         "declared_by": [
-          "fastener:belly_flange_left:belly_plate"
+          "fastener:adapter_plate_front:adapter_plate_front"
         ]
       },
       {
-        "a": "cheek_nuts_left",
-        "b": "cheek_left",
+        "a": "adapter_plate_rear",
+        "b": "belly_plate",
         "kind": "fastener",
-        "fastener": "belly_flange_left:cheek_nuts_left",
+        "fastener": "adapter_plate_rear:adapter_plate_rear",
         "measured": "axis reaches both",
         "rigid": true,
         "declared_by": [
-          "fastener:belly_flange_left:cheek_nuts_left",
-          "fastener:hold:cheek_nuts_left|cheek_left",
-          "fastener:tray_flange_left:cheek_nuts_left"
+          "fastener:adapter_plate_rear:adapter_plate_rear"
         ]
       },
       {
-        "a": "belly_plate",
-        "b": "cheek_right",
+        "a": "bay_door_front",
+        "b": "bay_rail_l",
         "kind": "fastener",
-        "fastener": "belly_flange_right:belly_plate",
+        "fastener": "bay_door_front_l:bay_door_front",
         "measured": "axis reaches both",
         "rigid": true,
         "declared_by": [
-          "fastener:belly_flange_right:belly_plate"
+          "fastener:bay_door_front_l:bay_door_front"
         ]
       },
       {
-        "a": "cheek_nuts_right",
-        "b": "cheek_right",
+        "a": "bay_door_front",
+        "b": "bay_rail_r",
         "kind": "fastener",
-        "fastener": "belly_flange_right:cheek_nuts_right",
+        "fastener": "bay_door_front_r:bay_door_front",
         "measured": "axis reaches both",
         "rigid": true,
         "declared_by": [
-          "fastener:belly_flange_right:cheek_nuts_right",
-          "fastener:hold:cheek_nuts_right|cheek_right",
-          "fastener:tray_flange_right:cheek_nuts_right"
+          "fastener:bay_door_front_r:bay_door_front"
+        ]
+      },
+      {
+        "a": "bay_door_rear",
+        "b": "bay_rail_l",
+        "kind": "fastener",
+        "fastener": "bay_door_rear_l:bay_door_rear",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_door_rear_l:bay_door_rear"
+        ]
+      },
+      {
+        "a": "bay_door_rear",
+        "b": "bay_rail_r",
+        "kind": "fastener",
+        "fastener": "bay_door_rear_r:bay_door_rear",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_door_rear_r:bay_door_rear"
+        ]
+      },
+      {
+        "a": "bay_side_l",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "bay_pad_1:bay_side_l",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_1:bay_side_l",
+          "fastener:bay_pad_2:bay_side_l",
+          "fastener:bay_side_l_low:bay_side_l"
+        ]
+      },
+      {
+        "a": "bay_skid_1",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "bay_pad_1:bay_skid_1",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_1:bay_skid_1",
+          "fastener:hold:bay_skid_1|bay_floor"
+        ]
+      },
+      {
+        "a": "bay_side_l",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "bay_pad_2:bay_side_l",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_1:bay_side_l",
+          "fastener:bay_pad_2:bay_side_l",
+          "fastener:bay_side_l_low:bay_side_l"
+        ]
+      },
+      {
+        "a": "bay_skid_2",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "bay_pad_2:bay_skid_2",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_2:bay_skid_2",
+          "fastener:hold:bay_skid_2|bay_floor"
+        ]
+      },
+      {
+        "a": "bay_side_r",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "bay_pad_3:bay_side_r",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_3:bay_side_r",
+          "fastener:bay_pad_4:bay_side_r",
+          "fastener:bay_side_r_low:bay_side_r"
+        ]
+      },
+      {
+        "a": "bay_skid_3",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "bay_pad_3:bay_skid_3",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_3:bay_skid_3",
+          "fastener:hold:bay_skid_3|bay_floor"
+        ]
+      },
+      {
+        "a": "bay_side_r",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "bay_pad_4:bay_side_r",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_3:bay_side_r",
+          "fastener:bay_pad_4:bay_side_r",
+          "fastener:bay_side_r_low:bay_side_r"
+        ]
+      },
+      {
+        "a": "bay_skid_4",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "bay_pad_4:bay_skid_4",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_4:bay_skid_4",
+          "fastener:hold:bay_skid_4|bay_floor"
+        ]
+      },
+      {
+        "a": "bay_rail_l",
+        "b": "belly_plate",
+        "kind": "fastener",
+        "fastener": "bay_rail_l:bay_rail_l",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_rail_l:bay_rail_l"
+        ]
+      },
+      {
+        "a": "bay_rail_r",
+        "b": "belly_plate",
+        "kind": "fastener",
+        "fastener": "bay_rail_r:bay_rail_r",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_rail_r:bay_rail_r"
+        ]
+      },
+      {
+        "a": "bay_side_l",
+        "b": "bay_rail_l",
+        "kind": "fastener",
+        "fastener": "bay_side_l_high:bay_side_l",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_side_l_high:bay_side_l"
+        ]
+      },
+      {
+        "a": "bay_side_l",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "bay_side_l_low:bay_side_l",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_1:bay_side_l",
+          "fastener:bay_pad_2:bay_side_l",
+          "fastener:bay_side_l_low:bay_side_l"
+        ]
+      },
+      {
+        "a": "bay_side_r",
+        "b": "bay_rail_r",
+        "kind": "fastener",
+        "fastener": "bay_side_r_high:bay_side_r",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_side_r_high:bay_side_r"
+        ]
+      },
+      {
+        "a": "bay_side_r",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "bay_side_r_low:bay_side_r",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_3:bay_side_r",
+          "fastener:bay_pad_4:bay_side_r",
+          "fastener:bay_side_r_low:bay_side_r"
         ]
       },
       {
@@ -6871,50 +8844,6 @@
         ]
       },
       {
-        "a": "end_foot_front",
-        "b": "belly_plate",
-        "kind": "fastener",
-        "fastener": "end_pack_support_front:end_foot_front",
-        "measured": "axis reaches both",
-        "rigid": true,
-        "declared_by": [
-          "fastener:end_pack_support_front:end_foot_front"
-        ]
-      },
-      {
-        "a": "end_pack_holder_front",
-        "b": "belly_plate",
-        "kind": "fastener",
-        "fastener": "end_pack_support_front:end_pack_holder_front",
-        "measured": "axis reaches both",
-        "rigid": true,
-        "declared_by": [
-          "fastener:end_pack_support_front:end_pack_holder_front"
-        ]
-      },
-      {
-        "a": "end_foot_rear",
-        "b": "belly_plate",
-        "kind": "fastener",
-        "fastener": "end_pack_support_rear:end_foot_rear",
-        "measured": "axis reaches both",
-        "rigid": true,
-        "declared_by": [
-          "fastener:end_pack_support_rear:end_foot_rear"
-        ]
-      },
-      {
-        "a": "end_pack_holder_rear",
-        "b": "belly_plate",
-        "kind": "fastener",
-        "fastener": "end_pack_support_rear:end_pack_holder_rear",
-        "measured": "axis reaches both",
-        "rigid": true,
-        "declared_by": [
-          "fastener:end_pack_support_rear:end_pack_holder_rear"
-        ]
-      },
-      {
         "a": "eyes_clip",
         "b": "shell_front",
         "kind": "fastener",
@@ -6978,6 +8907,54 @@
         "rigid": true,
         "declared_by": [
           "fastener:hip_frame_right:frame_screws_right"
+        ]
+      },
+      {
+        "a": "bay_skid_1",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "hold:bay_skid_1|bay_floor",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_1:bay_skid_1",
+          "fastener:hold:bay_skid_1|bay_floor"
+        ]
+      },
+      {
+        "a": "bay_skid_2",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "hold:bay_skid_2|bay_floor",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_2:bay_skid_2",
+          "fastener:hold:bay_skid_2|bay_floor"
+        ]
+      },
+      {
+        "a": "bay_skid_3",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "hold:bay_skid_3|bay_floor",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_3:bay_skid_3",
+          "fastener:hold:bay_skid_3|bay_floor"
+        ]
+      },
+      {
+        "a": "bay_skid_4",
+        "b": "bay_floor",
+        "kind": "fastener",
+        "fastener": "hold:bay_skid_4|bay_floor",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:bay_pad_4:bay_skid_4",
+          "fastener:hold:bay_skid_4|bay_floor"
         ]
       },
       {
@@ -7081,6 +9058,50 @@
         "rigid": true,
         "declared_by": [
           "fastener:hold:item.agx_spreader|item.agx_module"
+        ]
+      },
+      {
+        "a": "item.battery_adapter_front",
+        "b": "adapter_plate_front",
+        "kind": "fastener",
+        "fastener": "hold:item.battery_adapter_front|adapter_plate_front",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:hold:item.battery_adapter_front|adapter_plate_front"
+        ]
+      },
+      {
+        "a": "item.battery_adapter_rear",
+        "b": "adapter_plate_rear",
+        "kind": "fastener",
+        "fastener": "hold:item.battery_adapter_rear|adapter_plate_rear",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:hold:item.battery_adapter_rear|adapter_plate_rear"
+        ]
+      },
+      {
+        "a": "item.battery_front",
+        "b": "item.battery_adapter_front",
+        "kind": "fastener",
+        "fastener": "hold:item.battery_front|item.battery_adapter_front",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:hold:item.battery_front|item.battery_adapter_front"
+        ]
+      },
+      {
+        "a": "item.battery_rear",
+        "b": "item.battery_adapter_rear",
+        "kind": "fastener",
+        "fastener": "hold:item.battery_rear|item.battery_adapter_rear",
+        "measured": "axis reaches both",
+        "rigid": true,
+        "declared_by": [
+          "fastener:hold:item.battery_rear|item.battery_adapter_rear"
         ]
       },
       {
@@ -7801,6 +9822,19 @@
         "id": "c0",
         "group": "static",
         "parts": [
+          "adapter_plate_front",
+          "adapter_plate_rear",
+          "bay_door_front",
+          "bay_door_rear",
+          "bay_floor",
+          "bay_rail_l",
+          "bay_rail_r",
+          "bay_side_l",
+          "bay_side_r",
+          "bay_skid_1",
+          "bay_skid_2",
+          "bay_skid_3",
+          "bay_skid_4",
           "belly_plate",
           "bus_bar_1",
           "bus_bar_2",
@@ -7821,10 +9855,6 @@
           "ear_bracket_r",
           "ear_pod_l",
           "ear_pod_r",
-          "end_foot_front",
-          "end_foot_rear",
-          "end_pack_holder_front",
-          "end_pack_holder_rear",
           "eyes_board",
           "eyes_clip",
           "fan_duct",
@@ -7897,10 +9927,371 @@
         "via_joints": []
       }
     ],
-    "missing": []
+    "missing": [
+      {
+        "kind": "fastener",
+        "id": "belly_flange_left:belly_plate",
+        "parts": [
+          "belly_plate",
+          "cheek_left"
+        ],
+        "reason": "axis misses"
+      },
+      {
+        "kind": "fastener",
+        "id": "belly_flange_left:cheek_nuts_left",
+        "parts": [
+          "cheek_nuts_left",
+          "cheek_left"
+        ],
+        "reason": "axis misses"
+      },
+      {
+        "kind": "fastener",
+        "id": "belly_flange_right:belly_plate",
+        "parts": [
+          "belly_plate",
+          "cheek_right"
+        ],
+        "reason": "axis misses"
+      },
+      {
+        "kind": "fastener",
+        "id": "belly_flange_right:cheek_nuts_right",
+        "parts": [
+          "cheek_nuts_right",
+          "cheek_right"
+        ],
+        "reason": "axis misses"
+      }
+    ]
   },
   "floating": [],
   "undeclared_contacts": [
+    {
+      "parts": [
+        "bay_door_front",
+        "bay_floor"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 215.146993,
+      "overlap_mm3": null,
+      "witness": {
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 6.665507191861376e-06,
+          "max_refinement_delta_mm3": 0.0
+        },
+        "point_a": [
+          155.0,
+          -47.061,
+          -221.6402
+        ],
+        "point_b": [
+          155.0,
+          -47.061,
+          -221.6402
+        ]
+      }
+    },
+    {
+      "parts": [
+        "bay_door_front",
+        "bay_side_l"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 201.438685,
+      "overlap_mm3": null,
+      "witness": {
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 1.2964456769961862e-08,
+          "max_refinement_delta_mm3": 0.0
+        },
+        "point_a": [
+          155.0,
+          51.2004,
+          -218.6402
+        ],
+        "point_b": [
+          155.0,
+          51.2004,
+          -218.6402
+        ]
+      }
+    },
+    {
+      "parts": [
+        "bay_door_front",
+        "bay_side_r"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 201.438685,
+      "overlap_mm3": null,
+      "witness": {
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 1.2964456769961862e-08,
+          "max_refinement_delta_mm3": 0.0
+        },
+        "point_a": [
+          155.0,
+          -51.2004,
+          -218.6402
+        ],
+        "point_b": [
+          155.0,
+          -51.2004,
+          -218.6402
+        ]
+      }
+    },
+    {
+      "parts": [
+        "bay_door_rear",
+        "bay_floor"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 215.146993,
+      "overlap_mm3": null,
+      "witness": {
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 6.665507191861376e-06,
+          "max_refinement_delta_mm3": 0.0
+        },
+        "point_a": [
+          -155.0,
+          -47.061,
+          -221.6402
+        ],
+        "point_b": [
+          -155.0,
+          -47.061,
+          -221.6402
+        ]
+      }
+    },
+    {
+      "parts": [
+        "bay_door_rear",
+        "bay_side_l"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 201.438685,
+      "overlap_mm3": null,
+      "witness": {
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 1.2964456769961862e-08,
+          "max_refinement_delta_mm3": 0.0
+        },
+        "point_a": [
+          -155.0,
+          51.2004,
+          -218.6402
+        ],
+        "point_b": [
+          -155.0,
+          51.2004,
+          -218.6402
+        ]
+      }
+    },
+    {
+      "parts": [
+        "bay_door_rear",
+        "bay_side_r"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 201.438685,
+      "overlap_mm3": null,
+      "witness": {
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 1.2964456769961862e-08,
+          "max_refinement_delta_mm3": 0.0
+        },
+        "point_a": [
+          -155.0,
+          -51.2004,
+          -218.6402
+        ],
+        "point_b": [
+          -155.0,
+          -51.2004,
+          -218.6402
+        ]
+      }
+    },
+    {
+      "parts": [
+        "bay_side_l",
+        "bay_skid_1"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 2848.271394,
+      "overlap_mm3": null,
+      "witness": {
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 6.854875466409359e-08,
+          "max_refinement_delta_mm3": 0.0
+        },
+        "point_a": [
+          -123.3,
+          51.2004,
+          -209.6402
+        ],
+        "point_b": [
+          -123.3,
+          51.2004,
+          -209.6402
+        ]
+      }
+    },
+    {
+      "parts": [
+        "bay_side_l",
+        "bay_skid_2"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 2848.271394,
+      "overlap_mm3": null,
+      "witness": {
+        "point_a": [
+          61.7,
+          51.2004,
+          -209.6402
+        ],
+        "point_b": [
+          61.7,
+          51.2004,
+          -209.6402
+        ],
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 6.852033829683543e-08,
+          "max_refinement_delta_mm3": 0.0
+        }
+      }
+    },
+    {
+      "parts": [
+        "bay_side_l",
+        "belly_plate"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 496.062,
+      "overlap_mm3": null,
+      "witness": {
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 1.777461335920525e-07,
+          "max_refinement_delta_mm3": 0.0
+        },
+        "point_a": [
+          -155.0,
+          49.6002,
+          -93.04
+        ],
+        "point_b": [
+          -155.0,
+          49.6002,
+          -93.04
+        ]
+      }
+    },
+    {
+      "parts": [
+        "bay_side_r",
+        "bay_skid_3"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 2848.271394,
+      "overlap_mm3": null,
+      "witness": {
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 6.856192756163084e-08,
+          "max_refinement_delta_mm3": 0.0
+        },
+        "point_a": [
+          -123.3,
+          -51.2004,
+          -209.6402
+        ],
+        "point_b": [
+          -123.3,
+          -51.2004,
+          -209.6402
+        ]
+      }
+    },
+    {
+      "parts": [
+        "bay_side_r",
+        "bay_skid_4"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 2848.271394,
+      "overlap_mm3": null,
+      "witness": {
+        "point_a": [
+          61.7,
+          -51.2004,
+          -209.6402
+        ],
+        "point_b": [
+          61.7,
+          -51.2004,
+          -209.6402
+        ],
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 6.854753079201138e-08,
+          "max_refinement_delta_mm3": 0.0
+        }
+      }
+    },
+    {
+      "parts": [
+        "bay_side_r",
+        "belly_plate"
+      ],
+      "state": "touching",
+      "contact_area_mm2": 496.062,
+      "overlap_mm3": null,
+      "witness": {
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 1.777461335920525e-07,
+          "max_refinement_delta_mm3": 0.0
+        },
+        "point_a": [
+          -155.0,
+          -49.6002,
+          -93.04
+        ],
+        "point_b": [
+          -155.0,
+          -49.6002,
+          -93.04
+        ]
+      }
+    },
     {
       "parts": [
         "cheek_left",
@@ -7913,7 +10304,7 @@
         "volume_integration": {
           "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
           "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-          "max_estimated_error_mm3": 2.9869332305857078e-05,
+          "max_estimated_error_mm3": 2.9506279330597462e-05,
           "max_refinement_delta_mm3": 4.547473508864641e-13
         },
         "point_a": [
@@ -7930,6 +10321,74 @@
     },
     {
       "parts": [
+        "cheek_nuts_left",
+        "leg.left_hip_frame"
+      ],
+      "state": "overlapping",
+      "contact_area_mm2": null,
+      "overlap_mm3": 89.013258,
+      "witness": {
+        "overlap_centroid_estimate": {
+          "method": "Gauss centroid refinements 1e-6 and 1e-8; approximate witness only",
+          "refinement_delta_mm": 2.4890544661464206e-14
+        },
+        "overlap_centroid": [
+          0.0,
+          37.04,
+          -81.3251
+        ],
+        "overlap_box": [
+          -66.5,
+          32.54,
+          -81.5,
+          66.5,
+          41.54,
+          -81.1502
+        ],
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 0.0012655024832210838,
+          "max_refinement_delta_mm3": 9.094947017729282e-13
+        }
+      }
+    },
+    {
+      "parts": [
+        "cheek_nuts_right",
+        "leg.right_hip_frame"
+      ],
+      "state": "overlapping",
+      "contact_area_mm2": null,
+      "overlap_mm3": 89.013258,
+      "witness": {
+        "overlap_centroid_estimate": {
+          "method": "Gauss centroid refinements 1e-6 and 1e-8; approximate witness only",
+          "refinement_delta_mm": 2.3446199438002816e-14
+        },
+        "overlap_centroid": [
+          -0.0,
+          -37.04,
+          -81.3251
+        ],
+        "overlap_box": [
+          -66.5,
+          -41.54,
+          -81.5,
+          66.5,
+          -32.54,
+          -81.1502
+        ],
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 0.001265502631320403,
+          "max_refinement_delta_mm3": 4.547473508864641e-13
+        }
+      }
+    },
+    {
+      "parts": [
         "cheek_right",
         "frame_screws_right"
       ],
@@ -7937,12 +10396,6 @@
       "contact_area_mm2": 282.743339,
       "overlap_mm3": null,
       "witness": {
-        "volume_integration": {
-          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-          "max_estimated_error_mm3": 2.9877072064844827e-05,
-          "max_refinement_delta_mm3": 4.547473508864641e-13
-        },
         "point_a": [
           -80.25,
           -15.5,
@@ -7952,7 +10405,13 @@
           -80.25,
           -15.5,
           -70.0
-        ]
+        ],
+        "volume_integration": {
+          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
+          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
+          "max_estimated_error_mm3": 2.9514005875484905e-05,
+          "max_refinement_delta_mm3": 4.547473508864641e-13
+        }
       }
     },
     {
@@ -8146,114 +10605,6 @@
     },
     {
       "parts": [
-        "end_foot_front",
-        "end_pack_holder_front"
-      ],
-      "state": "touching",
-      "contact_area_mm2": 7401.432749,
-      "overlap_mm3": null,
-      "witness": {
-        "volume_integration": {
-          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-          "max_estimated_error_mm3": 1.4155581908919236e-05,
-          "max_refinement_delta_mm3": 0.0
-        },
-        "point_a": [
-          104.25,
-          -30.0,
-          -98.715
-        ],
-        "point_b": [
-          104.25,
-          -30.0,
-          -98.715
-        ]
-      }
-    },
-    {
-      "parts": [
-        "end_foot_rear",
-        "end_pack_holder_rear"
-      ],
-      "state": "touching",
-      "contact_area_mm2": 7401.432749,
-      "overlap_mm3": null,
-      "witness": {
-        "volume_integration": {
-          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-          "max_estimated_error_mm3": 1.4155577881781025e-05,
-          "max_refinement_delta_mm3": 0.0
-        },
-        "point_a": [
-          -104.25,
-          30.0,
-          -98.715
-        ],
-        "point_b": [
-          -104.25,
-          30.0,
-          -98.715
-        ]
-      }
-    },
-    {
-      "parts": [
-        "end_pack_holder_front",
-        "item.battery_adapter_front"
-      ],
-      "state": "touching",
-      "contact_area_mm2": 7200.0,
-      "overlap_mm3": null,
-      "witness": {
-        "volume_integration": {
-          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-          "max_estimated_error_mm3": 1.0157253566730741e-06,
-          "max_refinement_delta_mm3": 0.0
-        },
-        "point_a": [
-          170.775,
-          -36.0,
-          47.46
-        ],
-        "point_b": [
-          170.775,
-          -36.0,
-          47.46
-        ]
-      }
-    },
-    {
-      "parts": [
-        "end_pack_holder_rear",
-        "item.battery_adapter_rear"
-      ],
-      "state": "touching",
-      "contact_area_mm2": 7200.0,
-      "overlap_mm3": null,
-      "witness": {
-        "point_a": [
-          -170.775,
-          -36.0,
-          47.46
-        ],
-        "point_b": [
-          -170.775,
-          -36.0,
-          47.46
-        ],
-        "volume_integration": {
-          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-          "max_estimated_error_mm3": 1.0156956902123055e-06,
-          "max_refinement_delta_mm3": 0.0
-        }
-      }
-    },
-    {
-      "parts": [
         "eyes_board",
         "shell_front"
       ],
@@ -8264,8 +10615,8 @@
         "volume_integration": {
           "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
           "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-          "max_estimated_error_mm3": 3.894831210126134e-06,
-          "max_refinement_delta_mm3": 0.0
+          "max_estimated_error_mm3": 3.913945793837076e-06,
+          "max_refinement_delta_mm3": 1.4551915228366852e-11
         },
         "point_a": [
           160.6,
@@ -8303,60 +10654,6 @@
           -109.5,
           53.5,
           144.108
-        ]
-      }
-    },
-    {
-      "parts": [
-        "item.battery_adapter_front",
-        "item.battery_front"
-      ],
-      "state": "touching",
-      "contact_area_mm2": 7200.0,
-      "overlap_mm3": null,
-      "witness": {
-        "volume_integration": {
-          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-          "max_estimated_error_mm3": 9.155579997847476e-10,
-          "max_refinement_delta_mm3": 0.0
-        },
-        "point_a": [
-          195.775,
-          -36.0,
-          47.46
-        ],
-        "point_b": [
-          195.775,
-          -36.0,
-          47.46
-        ]
-      }
-    },
-    {
-      "parts": [
-        "item.battery_adapter_rear",
-        "item.battery_rear"
-      ],
-      "state": "touching",
-      "contact_area_mm2": 7200.0,
-      "overlap_mm3": null,
-      "witness": {
-        "volume_integration": {
-          "method": "adaptive BRepGProp GK, requested relative errors 1e-6 and 1e-8",
-          "error_basis": "max(OCCT summed absolute face-error estimates, refinement delta); not a rigorous bound",
-          "max_estimated_error_mm3": 9.231371222995221e-10,
-          "max_refinement_delta_mm3": 0.0
-        },
-        "point_a": [
-          -195.775,
-          -36.0,
-          47.46
-        ],
-        "point_b": [
-          -195.775,
-          -36.0,
-          47.46
         ]
       }
     },
@@ -8550,11 +10847,48 @@
       }
     }
   ],
-  "unrealised": [],
+  "unrealised": [
+    {
+      "kind": "fastener",
+      "id": "belly_flange_left:belly_plate",
+      "parts": [
+        "belly_plate",
+        "cheek_left"
+      ],
+      "reason": "axis misses"
+    },
+    {
+      "kind": "fastener",
+      "id": "belly_flange_left:cheek_nuts_left",
+      "parts": [
+        "cheek_nuts_left",
+        "cheek_left"
+      ],
+      "reason": "axis misses"
+    },
+    {
+      "kind": "fastener",
+      "id": "belly_flange_right:belly_plate",
+      "parts": [
+        "belly_plate",
+        "cheek_right"
+      ],
+      "reason": "axis misses"
+    },
+    {
+      "kind": "fastener",
+      "id": "belly_flange_right:cheek_nuts_right",
+      "parts": [
+        "cheek_nuts_right",
+        "cheek_right"
+      ],
+      "reason": "axis misses"
+    }
+  ],
   "not_checked": [],
   "relation_stats": {
-    "parts": 84,
-    "pairs": 3486,
-    "candidates": 176
+    "parts": 93,
+    "pairs": 4278,
+    "candidates": 214
   }
 }

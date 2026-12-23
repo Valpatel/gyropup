@@ -11,6 +11,13 @@
     "item.battery_rear"
    ]
   },
+  "bay_doors": {
+   "color": "#d98c26",
+   "members": [
+    "bay_door_front",
+    "bay_door_rear"
+   ]
+  },
   "brackets": {
    "color": "#454a52",
    "members": [
@@ -24,6 +31,10 @@
     "plate_post_3",
     "plate_post_4",
     "dcdc_bracket",
+    "bay_rail_l",
+    "bay_rail_r",
+    "adapter_plate_front",
+    "adapter_plate_rear",
     "ear_bracket_l",
     "ear_bracket_r",
     "d435_cradle_front",
@@ -98,10 +109,9 @@
     "cheek_left",
     "cheek_right",
     "belly_plate",
-    "end_pack_holder_front",
-    "end_foot_front",
-    "end_pack_holder_rear",
-    "end_foot_rear"
+    "bay_floor",
+    "bay_side_l",
+    "bay_side_r"
    ]
   },
   "frame_inner": {
@@ -133,6 +143,10 @@
     "isolator_2",
     "isolator_3",
     "isolator_4",
+    "bay_skid_1",
+    "bay_skid_2",
+    "bay_skid_3",
+    "bay_skid_4",
     "spacers",
     "spacer_screws",
     "frame_screws_left",
