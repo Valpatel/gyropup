@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1440 976" width="1440" height="976" role="img" aria-labelledby="title desc">
+  <title id="title">Wheel shaft and carrier, provisional D69 section</title>
+  <desc id="desc">A CAD section through the existing four-bolt carrier at the apex. The round axle proxy clears a 22 mm passage with no clamp. The 45 mm grip would extend inboard under the outer bearing. The 2 mm gap to the proxy drum falls short of the proposed 8 mm. All dimensions are model values.</desc>
+  <defs>
+    <style>
+      text {font-family:DejaVu Sans,sans-serif;font-size:18px;fill:#1a343b}
+      .k {font-size:14px;font-weight:bold;letter-spacing:1.65px}
+      .n {font-family:DejaVu Sans Mono,monospace;font-weight:bold}
+      .title {font-weight:bold;font-size:42px;letter-spacing:-1px}
+      .sub {font-weight:bold;font-size:23px}
+      .s {font-size:16px}
+      .line {stroke:#a7b5b2;fill:none}
+      .dim {stroke:#ad4825;stroke-width:1.8;fill:none}
+      .hot {fill:#ad4825;font-weight:bold}
+      .white {fill:#fff}
+      .teal {fill:#00695d}
+      .lead {fill:none;stroke:#345258;stroke-width:1.6}
+    </style>
+    <path id="carrier" d="M-6,-30 -6,-24 53.99,-24 53.99,-21.3 74.8,-21.3 74.8,-25.03 80,-25.03 80,-55.72 54,-55.72 54,-37.5 47,-37.5 47,-32 45,-32 45,-30 2.95,-30 2.95,-28.5 0.8,-28.5 0.8,-30Z M-6,24 -6,30 0.8,30 0.8,28.5 2.95,28.5 2.95,30 45,30 45,32 47,32 47,37.5 54,37.5 54,42 80,42 80,25.03 74.8,25.03 74.8,21.3 53.99,21.3 53.99,24Z M53.99,-14.7 53.99,-11 74.8,-11 74.8,-14.7Z M53.99,11 53.99,14.7 74.8,14.7 74.8,11Z"/>
+    <path id="front" d="M0,-45 0,-39.52 0.5,-39.02 13,-39.02 13,-36 35,-36 35,-39.02 52,-39.02 52,-45Z M0,39.52 0,45 28.398,45 29.167,45.404 29.87,45.915 30.492,46.522 31.019,47.213 31.441,47.972 31.75,48.785 31.937,49.633 32,50.5 32,55.467 52,55.467 52,39.02 35,39.02 35,36 13,36 13,39.02 0.5,39.02Z"/>
+    <path id="spacer" d="M13.1,-33 13.1,-32.909 13.1,-32.819 13.1,-32.638 13.1,-32.275 13.1,-31.55 13.1,-30.1 34.9,-30.1 34.9,-33Z M13.1,30.1 13.1,33 34.9,33 34.9,30.1Z"/>
+    <path id="races" d="M3,-39 3,-30 13,-30 13,-39Z M3,30 3,39 13,39 13,30Z M35,-39 35,-30 45,-30 45,-39Z M35,30 35,39 45,39 45,30Z"/>
+    <path id="clip" d="M0.85,-33 0.85,-28.5 2.85,-28.5 2.85,-33Z M0.85,28.5 0.85,33 2.85,33 2.85,28.5Z"/>
+    <path id="tyre" d="M82.5,-127 82.5,-95 146.5,-95 146.5,-127Z M82.5,95 82.5,127 146.5,127 146.5,95Z"/>
+    <path id="drum" d="M82,-82.5 82,82.5 147,82.5 147,-82.5Z"/>
+    <path id="wheel" d="M-4,-8.5 -4,8.5 82,8.5 82,82.5 147,82.5 147,-82.5 82,-82.5 82,-8.5Z"/>
+    <g id="stack" stroke="#163f45" stroke-width=".23" stroke-linejoin="round">
+      <use xlink:href="#front" fill="#b6cfce"/>
+      <use xlink:href="#carrier" fill="#18887a"/>
+      <use xlink:href="#spacer" fill="#84adbd"/>
+      <use xlink:href="#races" fill="#293f55"/>
+      <use xlink:href="#clip" fill="#f2b647"/>
+      <use xlink:href="#wheel" fill="#e69a54"/>
+      <use xlink:href="#drum" fill="#dce2e2"/>
+      <use xlink:href="#tyre" fill="#304954"/>
+    </g>
+    <clipPath id="crop"><rect x="46" y="181" width="836" height="550" rx="7"/></clipPath>
+  </defs>
+  <rect width="1440" height="976" fill="#faf9f4"/>
+  <text x="50" y="43" class="k teal">D69     /     FIVE-BAR APEX     /     CAD STUDY</text>
+  <text x="50" y="98" class="title">Wheel shaft and carrier</text>
+  <text x="1390" y="47" class="k hot" text-anchor="end">W1 MEASUREMENTS PENDING</text>
+  <text x="1390" y="95" text-anchor="end">300 mm stance  ·  dimensions in mm</text>
+  <path d="M48 124H1392M918 148V882" class="line"/>
+  <text x="50" y="160" class="k">01   /   AXIAL CUT AT 45° THROUGH THE OLD BOLT HOLES</text>
+  <text x="882" y="160" class="k teal" text-anchor="end">OUTBOARD  +y  →</text>
+  <g clip-path="url(#crop)">
+    <rect x="46" y="181" width="836" height="550" fill="#eef1ed"/>
+    <use xlink:href="#stack" transform="translate(125 457) scale(4.9 -4.9)"/>
+    <path d="M54 457H876" stroke="#496465" stroke-dasharray="12 5 2 5" fill="none"/>
+    <path d="M686.05 181V731" stroke="#385677" stroke-width="2" stroke-dasharray="8 4"/>
+    <path d="M715.45 181V731" stroke="#ad4825" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M517 181V249M526.8 181V249" class="dim"/>
+    <path d="M458 216H517M526.8 216H550" class="dim"/>
+    <path d="M509 212L517 216L509 220ZM535 212L526.8 216L535 220Z" fill="#ad4825"/>
+    <text x="559" y="222" class="hot">2 mm gap</text>
+    <text x="70" y="217" class="s">Outer bearing</text>
+    <path d="M189 212H228L320 278" class="lead"/><circle cx="320" cy="278" r="3.7" fill="#fff"/>
+    <text x="140" y="388" class="s">Ø48 cavity</text>
+    <path d="M240 382L282 355V339" class="lead"/>
+    <text x="143" y="446" class="n">Ø17   proxy shaft</text>
+    <path d="M389.55 404V356M491.52 404V356M389.55 360H491.52" class="dim"/>
+    <text x="440.5" y="379" class="hot s" text-anchor="middle">20.81</text>
+    <path d="M388 511H345L298 545" class="lead"/><circle cx="392" cy="514" r="3" fill="#ad4825"/>
+    <text x="143" y="551" class="s">Ø22 passage</text>
+    <text x="558" y="396" class="sub">Hub</text>
+    <text x="558" y="422" class="s">Ø165</text>
+    <g class="n" text-anchor="middle">
+      <text x="652" y="607" fill="#385677" transform="rotate(-90 652 607)">y 114.5</text>
+      <text x="749" y="607" class="hot" transform="rotate(-90 749 607)">y 120.5</text>
+    </g>
+    <path d="M686 676H715" class="dim"/>
+    <path fill="#ad4825" d="M694 672L686 676L694 680ZM707 672L715 676L707 680Z"/>
+    <text x="734" y="682" class="hot s">+6 mm</text>
+  </g>
+  <path d="M296.5 700V783M517 731V783M296.5 769H517" class="dim"/>
+  <path fill="#ad4825" d="M305 765L296.5 769L305 773ZM509 765L517 769L509 773Z"/>
+  <text x="284" y="775" text-anchor="end" class="n s">y 35</text>
+  <text x="531" y="775" class="n s">y 80</text>
+  <rect x="335" y="751" width="144" height="31" fill="#faf9f4"/>
+  <text x="407" y="775" class="hot" text-anchor="middle">45 mm grip</text>
+  <text x="50" y="818" class="sub">A 45 mm seat would reach under the outer bearing.</text>
+  <text x="50" y="848">The existing Ø22 passage spans only 20.81 mm. A Ø16 shaft leaves</text>
+  <text x="50" y="875">3 mm per side there. The section shows no clamping surface.</text>
+  <text x="954" y="160" class="k">02   /   COMPLETE WHEEL ENVELOPE</text>
+  <use xlink:href="#stack" transform="translate(1070 334) scale(1.13 -1.13)"/>
+  <path d="M1199.385 184V484" stroke="#fff" stroke-dasharray="4 4"/>
+  <path d="M1236 192H1272V476H1236M1264 192H1280M1264 476H1280" class="lead"/>
+  <text x="1290" y="329" class="n">Ø254</text>
+  <text x="1290" y="354" class="s">tyre</text>
+  <path d="M1163 180V190M1236 180V190M1163 184H1236" class="lead"/>
+  <text x="1139" y="199" text-anchor="end" class="s">64 mm band</text>
+  <text x="954" y="529" class="k">03   /   FIXED CARRIER FACE AT y 80</text>
+  <text x="953" y="581" class="s">Symmetric pair</text>
+  <text x="1255" y="581" class="s" text-anchor="end">Proxy</text>
+  <text x="1390" y="581" class="s hot" text-anchor="end">8 mm gap</text>
+  <path d="M954 598H1390M954 646H1390M954 693H1390M954 740H1390M954 787H1390" class="line"/>
+  <text x="954" y="628">Cover gap</text><text class="n" x="1255" y="628" text-anchor="end">2</text><text x="1390" y="628" class="n hot" text-anchor="end">8</text>
+  <text x="954" y="675">Wheel plane y</text><text class="n" x="1255" y="675" text-anchor="end">114.5</text><text x="1390" y="675" class="n hot" text-anchor="end">120.5</text>
+  <text x="954" y="722">From link middle</text><text class="n" x="1255" y="722" text-anchor="end">47.5</text><text x="1390" y="722" class="n hot" text-anchor="end">53.5</text>
+  <text x="954" y="769">Track</text><text class="n" x="1255" y="769" text-anchor="end">434.10</text><text x="1390" y="769" class="n hot" text-anchor="end">446.10</text>
+  <text x="954" y="823" class="s">The shift uses the flat 65 mm hub proxy.</text>
+  <text x="954" y="849" class="s">Actual shoulder, lead exit and cover sweep</text>
+  <text x="954" y="875" class="s">still require measurements on both hubs.</text>
+  <path d="M48 903H1392" class="line"/>
+  <rect x="50" y="930" width="18" height="18" fill="#18887a"/><text x="79" y="945" class="s">Carrier</text>
+  <rect x="187" y="930" width="18" height="18" fill="#b6cfce"/><text x="216" y="945" class="s">Front eye</text>
+  <rect x="354" y="930" width="18" height="18" fill="#293f55"/><text x="383" y="945" class="s">61812 bearings</text>
+  <rect x="570" y="930" width="18" height="18" fill="#84adbd"/><text x="599" y="945" class="s">Spacer</text>
+  <rect x="700" y="930" width="18" height="18" fill="#f2b647"/><text x="729" y="945" class="s">Retaining ring</text>
+  <text x="1390" y="945" class="k hot" text-anchor="end">UNVERIFIED   /   NOT FOR FABRICATION</text>
+</svg>
