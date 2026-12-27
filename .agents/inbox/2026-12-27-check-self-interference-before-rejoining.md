@@ -6,8 +6,8 @@ rejoin](../plans/hip-study/failed-rejoin/construction-failure.json) at
 found **26 interference pairs**. Peak edge or vertex tolerance reached
 **14 mm** at a corner where the torus's major and minor radii were both
 3.5 mm. The original unrounded part and retained base had no such pairs.
-The original subtraction returned three invalid solids. Carrying that
-same round through a full-depth motor cut also failed. A single validity
+The original subtraction returned an invalid result with three solids.
+Carrying that same round through a full-depth motor cut also failed. A single validity
 flag hid a bad operand before the final union.
 
 ## Construction and checks
