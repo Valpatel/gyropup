@@ -233,7 +233,7 @@ def validate_source_bindings(source_revision, source_hashes, capture, current=No
     current = current or current_robot_contract()
     require(capture.get('currentRobotSource') == current['source'], 'Capture current presentation authority differs')
     # The five-bar viewer no longer imports the serial rig or its procedural
-    # fallback. A recording must prove both current inputs and their absence.
+    # fallback. Require the active inputs and reject recorded legacy responses.
     retired = {'/designer/' + name for name in (
         'robot3d.js', 'cadrig.js', 'model.js', 'kit/vendor/three/addons/geometries/RoundedBoxGeometry.js')}
     for name in capture['inputs']:
@@ -262,7 +262,7 @@ def validate_source_bindings(source_revision, source_hashes, capture, current=No
             require(git_sha(capture['sourceRevision'], source_for_public(name.lstrip('/'))) == item['repoSha256'], f'Captured source differs from recorded revision: {name}')
         # Model data and simulator modules have no static-build rewriting. Only the
         # instrumented stage gets the narrowly specified callback exposure below.
-        if item.get('repoSha256') and (name.endswith(('.js', '.stl')) or name.startswith('/exports/sim/') or name == '/exports/turret/limits.json'):
+        if item.get('repoSha256') and (name.endswith(('.js', '.stl')) or name.startswith('/exports/sim/') or name in ('/exports/turret/limits.json', '/exports/leg/limits.json')):
             if name == '/designer/kit/stage.js':
                 data = project_path(name.lstrip('/')).read_bytes()
                 needle = b'const callbacks = [];'

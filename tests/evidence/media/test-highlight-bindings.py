@@ -91,6 +91,18 @@ class HighlightLimits(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Required renderer or manifest-derived mesh missing'):
             self.check()
 
+    def test_leg_limit_response_must_match_the_recorded_bytes(self):
+        leg = '/exports/leg/limits.json'
+        key = 'hardware/exports/leg/limits.json'
+        self.hashes[key] = self.hashes[self.key]
+        self.scope['expected_sources'] = lambda capture, current: {self.key, key}
+        self.scope['required_capture_inputs'] = lambda current: {LIMIT, leg}
+        self.capture['inputs'][leg] = self.capture['inputs'][LIMIT].copy()
+        self.check()
+        self.capture['inputs'][leg]['servedSha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'Served simulation differs: /exports/leg/limits.json'):
+            self.check()
+
     def test_correct_repo_hash_cannot_hide_wrong_served_limits(self):
         self.capture['inputs'][LIMIT]['servedSha256'] = '0' * 64
         with self.assertRaisesRegex(ValueError, 'Served simulation differs: /exports/turret/limits.json'):
