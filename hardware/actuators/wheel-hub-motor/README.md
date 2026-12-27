@@ -5,10 +5,6 @@ per leg, clamped on its D-shaft in the wheel link's foot and driven by a [Flipsk
 on halls ([D69](../../../docs/program/decisions.yaml), [wheel change plan](../../../docs/legs/wheel-change-plan.md)). **Not bought
 yet**: task W1 buys two and measures them before the foot is cut ([issue #24](https://github.com/Valpatel/gyropup/issues/24)).
 
-Use the [five-bar wheel section and measurement worksheet](../../../docs/research/wheel-interface/README.md)
-to distinguish the leg rig, the body proxy and the two physical units. Check the available
-straight grip and cover sweep for each specimen before choosing a wheel-plane offset.
-
 The ODrive BotWheel BW0124 that D69 replaced is kept only as the leg CAD's wheel geometry
 (`catalog/wheel_motors.json`, [its source](../../vendor/odrive-botwheel/SOURCE.txt)); it is not on the robot.
 

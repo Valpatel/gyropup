@@ -55,7 +55,10 @@ must contain dated arrivals and corresponding unit records. Leave unknowns null.
    drum with a screw projecting 5 mm past one face sweeps 57 mm. Record the tyre
    width, swept diameter and pressure at measurement. Use millimetres for all three
    diameters, from shaft through cover to tyre in increasing order. The axial cover
-   and radial tyre run-out fields use the full indicator range.
+   and radial tyre run-out fields use the full indicator range. Measure the tyre sweep
+   as twice the maximum radius from the shaft axis. At the low point of the same tread
+   band the radius equals half the sweep diameter minus the full radial run-out. If it
+   reaches the shaft radius, recheck the units, datum and indicator travel.
 4. Include mass, measured Kv, phase resistance, inductance, pole pairs and Hall order.
    Use the same detection record as the inventory. Note the lead exit, bend clearance
    and observed sealing. The [wheel plan](../../legs/wheel-change-plan.md) lists the open work.

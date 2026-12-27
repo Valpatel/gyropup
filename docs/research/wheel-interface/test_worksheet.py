@@ -72,6 +72,17 @@ class WorksheetTests(unittest.TestCase):
                 self.assertIn('shaft < cover < tyre', ' '.join(errors))
                 self.assertNotIn('row 1', screens)
 
+    def test_tread_must_clear_the_shaft_even_at_minimum_radius(self):
+        # Ø230 swept tyre and Ø20 shaft. 105 mm of indicator travel leaves
+        # only 10 mm at the low point, exactly the shaft radius.
+        for runout in (105, 110):
+            with self.subTest(runout=runout):
+                sheet, inventory = fixture()
+                sheet['units'][0].update(tyre_radial_tir_mm=runout)
+                errors, screens = w.check(sheet, inventory)
+                self.assertIn('minimum tread radius', ' '.join(errors))
+                self.assertNotIn('row 1', screens)
+
     def test_confirmed_missing_grip_and_unknown_are_distinct(self):
         sheet, inventory = fixture()
         row = sheet['units'][0]

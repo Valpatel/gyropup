@@ -1,5 +1,9 @@
 # Air-tyre hub motors for the wheels (issue #18, 2026-10-27)
 
+**For the current five-bar carrier**, start with the [axle section and two-hub worksheet](wheel-interface/README.md).
+This earlier candidate comparison uses simulation inputs. Check the [hub inventory](../../hardware/actuators/wheel-hub-motor/README.md)
+and measure both units before using an offset or grip length from the study.
+
 The user: "for the wheels can we do something more like a 10" hub motor with air filled tires? That would give us some
 suspension, ability to drive through puddles, and a step up I think? ... Maybe 8" or similar? In general I want air
 tires." and "I don't think we would be able to jump, but we could maybe walk up stairs? Not sure if the hub motor would

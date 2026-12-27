@@ -114,8 +114,10 @@ def observations(row):
         errors.append('cover run-out inconsistent with swept hub width')
     if not row['shaft_diameter_mm'] < row['cover_sweep_diameter_mm'] < row['tyre_sweep_diameter_mm']:
         errors.append('expected sweep diameters in mm with shaft < cover < tyre')
-    if row['tyre_radial_tir_mm'] * 2 >= row['tyre_sweep_diameter_mm']:
-        errors.append('tyre run-out inconsistent with its radius')
+    # Swept radius is the maximum reading about the shaft axis. Subtract
+    # the full indicator travel once to obtain the minimum tread radius.
+    if row['tyre_sweep_diameter_mm'] - 2 * row['tyre_radial_tir_mm'] <= row['shaft_diameter_mm']:
+        errors.append('minimum tread radius must exceed shaft radius')
     return errors
 
 
