@@ -178,16 +178,18 @@ def required_capture_inputs(current=None):
     paths = {
         '/designer/' + name for name in (
             'sim.js', 'sim_designs.js', 'robot_v2.js', 'current_turret.js', 'turret_bench.js', 'turret_reload.js',
-            'robot3d.js', 'cadrig.js', 'turret3d.js', 'model.js', 'sfx.js', 'robot_actions.js',
+            'turret3d.js', 'sfx.js', 'robot_actions.js', 'leg_limits.js', 'sim_gamepad.js',
+            'character/lines.js', 'character/pronounce.js', 'kit/appnav.js',
+            'kit/gamepad/bindings.js', 'kit/gamepad/config-ui.js', 'kit/gamepad/control.js',
+            'kit/gamepad/diagram.js', 'kit/gamepad/gamepad.js', 'kit/gamepad/index.js',
             'current_robot.js', 'robot_current_source.js', 'robot_identity.js', 'robot_kinematics.js',
             'robot_presentations.js', 'robot_sensors.js', 'kit/assembly/guide.js', 'kit/assembly/playback.js',
             'character/eyes.js', 'character/talk.js', 'kit/stage.js', 'kit/portal-data.js',
             'kit/smooth_zoom.js', 'kit/panel.js', 'kit/loading.js',
             'kit/vendor/three/three.module.min.js', 'kit/vendor/three/addons/loaders/STLLoader.js',
-            'kit/vendor/three/addons/controls/OrbitControls.js',
-            'kit/vendor/three/addons/geometries/RoundedBoxGeometry.js')
+            'kit/vendor/three/addons/controls/OrbitControls.js')
     }
-    paths.add('/exports/turret/limits.json')
+    paths.update({'/exports/turret/limits.json', '/exports/leg/limits.json', '/exports/sim/v2/summary.json'})
     for directory in ('exports/sim/turret_box',):
         paths.add('/' + directory + '/manifest.json')
         manifest = read(project_path(directory) / 'manifest.json')
@@ -230,6 +232,15 @@ def validate_source_bindings(source_revision, source_hashes, capture, current=No
     require(set(capture.get('locationContracts', {})) == set(CAPTURE_LOCATIONS), 'Incomplete capture location inputs')
     current = current or current_robot_contract()
     require(capture.get('currentRobotSource') == current['source'], 'Capture current presentation authority differs')
+    # The five-bar viewer no longer imports the serial rig or its procedural
+    # fallback. A recording must prove both current inputs and their absence.
+    retired = {'/designer/' + name for name in (
+        'robot3d.js', 'cadrig.js', 'model.js', 'kit/vendor/three/addons/geometries/RoundedBoxGeometry.js')}
+    for name in capture['inputs']:
+        path = urlsplit(name).path
+        require(path not in retired and path != '/designs/default.json'
+                and not path.startswith(('/exports/links/', '/exports/sim/default/')),
+                'Retired serial input in five-bar capture: ' + name)
     required = required_capture_inputs(current)
     require(required <= set(capture['inputs']), 'Required renderer or manifest-derived mesh missing from capture')
     require(all(capture['inputs'][name].get('repoSha256') for name in required), 'Required capture input has no repository identity')
