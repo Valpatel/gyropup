@@ -238,13 +238,11 @@ def stand_parts():
 # ------------------------------------------------------------------------------------------------- the foot
 
 
-def foot(holes=None):
+def foot():
     """The BotWheel's stand-in: a fixed, spoked PLA disc of the tyre's radius on the wheel link's foot (the BotWheel's
     Ø50 boss and 4 x M6 on its 36 PCD, fivebar.wheel_link). M6 x 40 from inside the hub on the DIN 433 washers into
     M6 nylon-insert nuts in hex pockets. Its tread is 12 mm inboard of the tyre's mid-plane (y 92 against 104.8), so the
     leg's out-of-plane moment is less than the record's. Built in the wheel link's own frame at the axle (axis along y)."""
-    w = fb.gmi.motor_interface(fb.WHEEL)
-    bw = w['case']['bolts']
     y_face = fb.Y['wheel_link'][1]                                  # the link's outer face, where the BotWheel's flange sits
     y_out = y_face + 24.0
     boss = _ycyl(24.8, fb.Y['wheel_boss'] - fb.WHEEL_RECESS_PLAY + 0.4, y_face + 0.01)
@@ -256,7 +254,7 @@ def foot(holes=None):
         sp = _box(30.0, WHEEL_R - 6.0, y_face, y_out, -9.0, 9.0).rotate((0, 0, 0), (0, 1, 0), -math.degrees(a))
         body = body.union(sp)
     nut_seat = 84.5                                                  # M6 x 40 ends at y 92: 1.5 mm through a 6 mm nut
-    for (x, z) in (holes or fb.gmi.circle_pts(bw['pcd'], bw['count'] or 4, 45.0)):
+    for x, z in fb.wheel_pattern():
         body = body.cut(_ycyl(3.3, y_face - 10, y_out + 1, x, z))
         hexp = (cq.Workplane('XZ', origin=(0, y_out + 1, 0)).center(x, z).polygon(6, 10.4 / math.cos(math.pi / 6))
                 .extrude(y_out + 1 - nut_seat))
@@ -667,12 +665,13 @@ def scene():
     """Every part of the leg on the stand at the stance, the BotWheel swapped for the foot: name -> shape."""
     import hardware.cad.builders.build_rig as br
     P = {n: s for n, (s, _) in br.leg_parts(STANCE, 0.0, 0.0).items() if n not in ('leg_wheel_tyre', 'leg_wheel_hub')}
-    sw = P['leg_screws_wheel']
-    ax = sw.BoundingBox()
-    cx, cz = (ax.xmin + ax.xmax) / 2, (ax.zmin + ax.zmax) / 2            # the axle: the four screws sit round it
-    holes = [(c.x - cx, c.z - cz) for c in (so.Center() for so in sw.Solids())]
-    f, fm = foot(holes)                                                  # the foot's holes where the wheel link's are
-    P['foot'] = f.val().translate(cq.Vector(cx, 0, cz))
+    frames, joints = fb.link_frames(*fb.stance(STANCE, 0.0))
+    carrier = frames['wheel_link']
+    # The printed foot replaces the wheel. Rotate the whole part, including its nut pockets.
+    f, fm = foot()
+    P['foot'] = fb.place(f, joints['E'], carrier[1]).val()
+    screws, washers = fb.wheel_fasteners(carrier, length=40.0)  # stand nuts use M6 x 40
+    P['leg_screws_wheel'], P['leg_washers_wheel'] = screws.val(), washers.val()
     st, meta = stand_parts()
     for n, s in st.items():
         P[n] = s.val() if hasattr(s, 'val') else s
