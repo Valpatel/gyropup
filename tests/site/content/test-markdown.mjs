@@ -10,7 +10,9 @@ import path from 'node:path';
 import { parseHTML } from 'linkedom';
 import { marked } from 'marked';
 import { htmlToMarkdown, renderPortal } from '../../../tools/site/site-markdown.mjs';
-import {publicDirectoryForSource,publicForSource,publicationFiles} from '../../../tools/site/source-layout.mjs';
+import {publicDirectoryForSource,publicForSource} from '../../../tools/site/source-layout.mjs';
+
+import {siteFiles} from '../../../tools/site/site-files.mjs';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 const out = path.join(root, 'dist');
@@ -106,8 +108,10 @@ test('the serial leg stays out of asset directories and generated discovery', as
   const old = ['hardware/designs/default.json','hardware/exports/sim/default','hardware/exports/links'];
   const files = execFileSync('git', ['ls-files','-z','--',...old], {cwd:root}).toString().split('\0').filter(Boolean);
   for (const source of old) assert.ok(files.some(f => f === source || f.startsWith(source+'/')), source);
+  const tracked = execFileSync('git', ['ls-files','-z'], {cwd:root}).toString().split('\0').filter(Boolean);
+  const bundle = siteFiles(tracked);
   for (const file of files) {
-    assert.equal(publicForSource(file), null, file);
+    assert.equal(bundle.has(file.slice('hardware/'.length)), false, file);
     await assert.rejects(stat(path.join(out, file.slice('hardware/'.length))), {code:'ENOENT'}, file);
   }
   for (const dir of ['exports/links', 'exports/sim/default']) {
@@ -129,10 +133,10 @@ test('the serial leg stays out of asset directories and generated discovery', as
   // Keep the hardware tree byte-pinned. Current instructions are authored
   // with the simulator, including the guide at the old snapshot URL.
   for (const [source, dest] of [['design-selection.md','designs/README.md'],['snapshots.md','exports/sim/README.md']]) {
-    assert.equal(publicForSource('software/simulation/'+source),dest);
+    assert.equal(bundle.get(dest),'software/simulation/'+source);
     assert.equal(await read(dest),await readFile(path.join(root,'software/simulation',source),'utf8'));
   }
-  assert.equal(publicForSource('hardware/exports/sim/README.md'),null);
+  assert.ok(![...bundle.values()].includes('hardware/exports/sim/README.md'));
   const current = JSON.parse(await read('exports/sim/v2/summary.json'));
   assert.equal(current.design, 'v2');
   assert.ok(current.scenarios.stand);
@@ -145,7 +149,7 @@ test('public entry guides and directory links resolve while unpublished sources 
   // directories and models; this is not a claim that private files were built.
   const layout=JSON.parse(await readFile(path.join(root,'tools/site/source-layout.json'),'utf8'));
   const tracked=execFileSync('git',['ls-files','-z'],{cwd:root}).toString().split('\0').filter(Boolean);
-  const baseline=publicationFiles(tracked);
+  const baseline=siteFiles(tracked);
   assert.ok(baseline.size>1000,'The publication boundary needs real positive inputs');
   const planted=layout.unpublished.filter(p=>!p.endsWith('.md')).flatMap(home=>
     ['private-boundary.md','private-boundary.json','private-boundary.stl','nested/private-boundary.md','nested/private-boundary.json','nested/private-boundary.step'].map(file=>home+'/'+file));
@@ -162,8 +166,8 @@ test('public entry guides and directory links resolve while unpublished sources 
     const sibling='docs/dossier-public-control/probe.md';
     assert.equal(publish([sibling]).get(sibling),sibling,'A legitimate docs sibling stays eligible');
   };
-  assertBoundary(publicationFiles);
-  assert.throws(()=>assertBoundary(files=>new Map([...publicationFiles(files),...planted.map(file=>[file,file])])),
+  assertBoundary(siteFiles);
+  assert.throws(()=>assertBoundary(files=>new Map([...siteFiles(files),...planted.map(file=>[file,file])])),
     /Unpublished inputs changed the published file set/,'Bypassing the filter must fail the same boundary assertion');
   assert.throws(()=>assertBoundary(()=>new Map()),/Unpublished inputs changed the published file set/,'Empty publication cannot satisfy the exclusion proof');
   for(const [page,destinations] of [

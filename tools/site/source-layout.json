@@ -85,14 +85,6 @@
   ],
   "files": [
     {
-      "source": "software/simulation/design-selection.md",
-      "public": "designs/README.md"
-    },
-    {
-      "source": "software/simulation/snapshots.md",
-      "public": "exports/sim/README.md"
-    },
-    {
       "source": "hardware/cad/README.md",
       "public": "cad/README.md"
     },
@@ -673,10 +665,6 @@
     "docs/dossier",
     "docs/program/handoff.md",
     "hardware/vendor",
-    "hardware/designs/default.json",
-    "hardware/exports/sim/default",
-    "hardware/exports/sim/README.md",
-    "hardware/exports/links",
     "software/control",
     "software/learning",
     "tools",

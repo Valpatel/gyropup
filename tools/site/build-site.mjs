@@ -12,7 +12,8 @@ import { collectStatus, createReader, renderBoard, shallowHistory } from './stat
 import { collectTimeline, gitIn, imagePaths, previewPaths, timelinePreview, renderTimeline, subsystemOf } from './timeline.mjs';
 import { OPEN_FOLDS, enhanceDocument, notebookDocuments } from './doc-page.mjs';
 import { verifyRigFiles } from '../evidence/media/rig-media.mjs';
-import {publicForSource,publicDirectoryForSource,sourceForPublic,publicationFiles,markRetiredCatalogLinks} from './source-layout.mjs';
+import {publicForSource,publicDirectoryForSource,sourceForPublic,markRetiredCatalogLinks} from './source-layout.mjs';
+import {siteFiles} from './site-files.mjs';
 const root = path.resolve(import.meta.dirname, '../..');
 const out = path.join(root, 'dist');
 const sourceFile=p=>path.join(root,sourceForPublic(p));
@@ -25,7 +26,7 @@ await mkdir(out, { recursive: true });
 // Only repository assets, never local credentials, untracked runs or vendor downloads.
 // New web source is copied explicitly; all evidence and downloadable files must be committed.
 const sourceTracked=execFileSync('git',['ls-files','-z'],{cwd:root}).toString().split('\0').filter(Boolean);
-const published=publicationFiles(sourceTracked);
+const published=siteFiles(sourceTracked);
 const tracked=[...published.keys()];
 const roots = ['designer/', 'exports/', 'catalog/', 'designs/', 'docs/', 'research/', 'cad/', 'sim/', 'hardware/', 'firmware/'];
 // The public repository's dossier sources keep their former unpublished-site boundary.
@@ -33,8 +34,9 @@ const dossierSource = file => file === 'docs/dossier' || file.startsWith('docs/d
 for (const file of tracked) {
   if ((!roots.some(r => file.startsWith(r))&&!file.startsWith('web/')) || dossierSource(file) || ['docs/handoff.md', 'designer/home.html'].includes(file) || /(?:^|\/)(?:AGENTS|CLAUDE)\.md$/.test(file)) continue;
   const dest = path.join(out, file); await mkdir(path.dirname(dest), { recursive: true });
-  if ((await stat(sourceFile(file))).size > 25 * 1024 * 1024) throw new Error(`Cloudflare file limit: ${file}`);
-  await cp(sourceFile(file), dest);
+  const source = path.join(root, published.get(file));
+  if ((await stat(source)).size > 25 * 1024 * 1024) throw new Error(`Cloudflare file limit: ${file}`);
+  await cp(source, dest);
 }
 for (const file of ['LICENSE', 'README.md']) await cp(path.join(root, file), path.join(out, file));
 await cp(sourceFile('designer/home.html'), path.join(out, 'index.html'));

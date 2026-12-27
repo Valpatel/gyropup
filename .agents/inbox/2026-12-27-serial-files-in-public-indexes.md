@@ -17,7 +17,7 @@ The asset publisher copied whole directories and separately rewrote an old
 manifest. The geometry estimator also chose the same file when no path was
 given. Removing the training entry point left all three paths intact.
 
-Exclude retired downloads at the source mapping, remove any second writer,
+Exclude retired downloads from the site bundle, remove any second writer,
 and test generated HTML, Markdown, discovery files and absence on disk.
 Also test direct commands, old URLs and restored selections. A retired run
 should never replay under the name of a current design. In #332 the explicit
@@ -29,3 +29,11 @@ This does not invalidate old experiments. Shared inputs and illustration
 pins still use the original hardware tree. Preserve those bytes and guide
 readers from the software and site sources. See [the related pin
 check](2026-12-27-hardware-docs-share-the-design-pin.md).
+
+The [first loading check](https://github.com/Valpatel/gyropup/actions/runs/52181897115/job/161361188401)
+reported `Source location contract changed` when the site rules also moved
+the historical paths used to reproduce catalog thumbnails. Keep that mapping
+stable. Apply the site policy in `site-files.mjs` before copying, indexing
+or resolving links. The site builder itself is a declared input to the
+guide posters, so record an actual capture on reviewed source even when
+no change to the resulting pixels is expected.

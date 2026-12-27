@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
-import { publicForSource } from '../../../tools/site/source-layout.mjs';
+import { siteFiles } from '../../../tools/site/site-files.mjs';
 import { PUBLIC_DESIGNS, LEGACY_UNAVAILABLE, resolvePublicDesign, isPublicReplay, matchesFiveBarRecording } from '../../../software/site/designer/sim_designs.js';
 
 const LEGACY_DESIGN = 'designs/default.json';
@@ -25,17 +25,23 @@ test('v1 design and procedural research source remain available', async () => {
   assert.match(source, /export function buildRobot/);
 });
 
-test('retired identities have no public mapping but adjacent designs still do', () => {
+test('retired identities stay out of the bundle alongside valid design downloads', () => {
   for (const source of ['hardware/designs/default.json', 'hardware/exports/sim/default/drive.mp4',
                         'hardware/exports/sim/default/summary.json', 'hardware/exports/links/manifest.json',
                         'hardware/exports/links/shin/part.stl']) {
-    assert.equal(publicForSource(source), null, source);
+    assert.equal(siteFiles([source]).size, 0, source);
   }
   for (const path of ['exports/sim/v2/summary.json', 'exports/sim/turret_box/manifest.json',
                        'exports/sim/default-other/preserved.json', 'exports/links-guide/diagram.svg',
                        'designs/future.json']) {
-    assert.equal(publicForSource('hardware/' + path), path);
+    assert.equal(siteFiles(['hardware/' + path]).get(path), 'hardware/' + path);
   }
+});
+
+test('guide aliases never expose untracked or competing files', () => {
+  assert.equal(siteFiles(['hardware/exports/sim/README.md']).size, 0);
+  assert.throws(() => siteFiles(['hardware/designs/README.md','software/simulation/design-selection.md']),
+    /Publication collision/);
 });
 
 test('the historical layout estimator requires an explicit source file', () => {
