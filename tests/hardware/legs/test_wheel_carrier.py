@@ -80,6 +80,11 @@ def test_stand_uses_printed_foot_and_long_screws(link, monkeypatch):
     })
     monkeypatch.setattr(motor_day, 'stand_parts', lambda: ({}, {}))
     scene, _, meta = motor_day.scene()
+    # Take this before the contact checks, which can change kernel tolerances.
+    # The parts list, item numbers, camera and explode vectors are identical
+    # even for a shorter screw or a disc in a different angular position.
+    saved = {'placed_brep_sha256': motor_day.placed_geometry(scene)}
+    motor_day.require_rendered_geometry(saved, motor_day.placed_geometry(motor_day.scene()[0]))
     foot, screws = scene['foot'], scene['leg_screws_wheel']
     assert meta['screw'] == 'screw_m6x40'
     holes = axes(rim, fb.gmi.clear('M6') / 2, 54, 74.8)
@@ -87,3 +92,24 @@ def test_stand_uses_printed_foot_and_long_screws(link, monkeypatch):
     assert miss(axes(screws, 3, 52.39, 92.39), holes) < 1e-6
     assert overlap(foot, screws) < 1e-6
     assert screws.BoundingBox().ymax > meta['nut_seat_y'] + 6
+
+    for changed in (
+        {**scene, 'leg_screws_wheel': parts['screws_wheel'].val()},
+        {**scene, 'foot': foot.rotate((0, 0, -motor_day.STANCE), (0, 1, -motor_day.STANCE), 10)},
+    ):
+        with pytest.raises(SystemExit, match='placed stand geometry'):
+            motor_day.require_rendered_geometry(saved, motor_day.placed_geometry(changed))
+
+
+def test_no_render_rejects_unbound_stand_before_overwriting_parts(tmp_path, monkeypatch):
+    import sys
+    from tools.evidence.manufacturing import motor_day
+
+    out = tmp_path / 'motor-day'
+    monkeypatch.setattr(motor_day, 'OUT', out)
+    monkeypatch.setattr(motor_day, 'scene', lambda: ({'foot': motor_day.foot()[0].val()}, {}, {}))
+    monkeypatch.setattr(motor_day, 'export_parts', lambda *_: pytest.fail('unbound export'))
+    monkeypatch.setattr(sys, 'argv', ['motor_day.py', '--no-render'])
+    with pytest.raises(SystemExit, match='render again'):
+        motor_day.main()
+    assert not out.exists()

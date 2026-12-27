@@ -36,3 +36,36 @@ describe those bytes. When collecting a new assembly, regenerate its STL files,
 bind both groups to the wheel link on each side, and compare independent traces
 against that new collection. Do not attach new poses to the old meshes or
 refresh a digest without rerunning its producer. See #325.
+
+## What a matching home view can miss
+
+On 2026-12-27, with the carrier correction at `c82ebfaf`, both the original
+step metadata and the bill of materials still passed the stand's reuse check.
+The printed disc had turned and the bolts were 10 mm longer. The guard now
+compares each named, placed BREP before writing the first part. Capture those
+bytes before running intersections or tessellation. A boolean operation can
+change the kernel's stored tolerances without changing the nominal dimensions.
+Two independent fresh builds gave identical digests for all 59 groups. A new
+kernel can invalidate this cache. A missing or mismatched receipt requires
+fresh drawings. Original images stay with the inputs that made them.
+
+Run the source checks and the additional motion check with the CAD environment
+and the project's Node version.
+
+```sh
+python -m pytest -q tests/hardware/legs/ tests/hardware/manufacturing/test-motor-day-render-inputs.py
+python -m pytest -qs tests/site/models/check_wheel_motion.py
+```
+
+Both the reference transform and the browser scene graph were exercised on
+15 recorded poses. For the native fastener axes on the moving link the maximum
+measured error was under 0.000013 mm. Translation alone exceeded 0.02 mm for
+48 of 60 side/group cases and missed by up to 5.737 mm. Using spinning tyre
+coordinates instead missed by up to 35.909 mm. Index the four bores in carrier
+coordinates so a quarter turn cannot pass by matching the next hole.
+
+The browser test samples retained vertices with their original ownership.
+It evaluates the corrected stack as separate witness points, leaving the active
+guide and the 224 original meshes untouched. Collection from a reviewed
+revision, independent review of the new ownership and the affected visual
+checks are still required before the new geometry can replace the old guide.

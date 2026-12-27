@@ -733,8 +733,30 @@ def step_visuals():
     return json.loads(json.dumps([[st[1], list(st[2].items()), st[3]] for st in STEPS]))
 
 
+def placed_geometry(parts):
+    """Bind each named part to its placed BREP before rendering or tessellation.
+
+    A different CAD kernel can invalidate this conservative cache. Never
+    infer a new binding from a previously saved picture or its item list.
+    """
+    result = {}
+    for name, solid in sorted(parts.items()):
+        data = io.BytesIO()
+        if not solid.exportBrep(data) or not data.tell():
+            raise ValueError(f'cannot record placed geometry for {name}')
+        result[name] = hashlib.sha256(data.getbuffer()).hexdigest()
+    return result
+
+
+def require_rendered_geometry(rendered, geometry):
+    """Refuse an unbound or geometrically stale stand before writing any output."""
+    previous = rendered.get('placed_brep_sha256')
+    if not geometry or not previous or previous != geometry:
+        raise SystemExit('the placed stand geometry changed or has no render receipt: render again')
+
+
 def require_rendered_steps(steps, rendered, items):
-    """Reject stale pictures before --no-render reuses their steps and drawings."""
+    """Check item and step metadata separately from the placed solids."""
     if not steps or not rendered.get('sheets'):
         raise SystemExit('--no-render needs the rendered steps and drawings (steps/steps.json, drawings/sheets.json)')
     if rendered.get('items') != items:
@@ -1304,8 +1326,12 @@ def main():
     ap.add_argument('--slice', action='store_true', help='slice every print with Bambu Studio first (slices.json)')
     ap.add_argument('--no-render', action='store_true', help='skip the step pictures and the drawings')
     a = ap.parse_args()
+    P, meta, fm = scene()
+    geometry = placed_geometry(P)
+    if a.no_render:
+        rendered = _load(OUT / 'drawings' / 'sheets.json', {})
+        require_rendered_geometry(rendered, geometry)
     OUT.mkdir(parents=True, exist_ok=True)
-    f, fm = foot()
     export_parts(fm)
     if a.slice:
         slice_all()
@@ -1317,7 +1343,6 @@ def main():
     if bad:
         raise SystemExit(f'failed slices: {bad}')
     mc, other_leg = hardware_rows()
-    P, meta, fm = scene()
     stand = stand_masses(P, slices, mc, meta, fm)
     der = derate(sim, stand)
     (OUT / 'derating.json').write_text(json.dumps(der, indent=1) + '\n')
@@ -1336,8 +1361,8 @@ def main():
     names.update({o['key']: (o['name'], o['qty'], o['day_one']) for o in other_leg})
     names.update({k: (v[0], v[1], v[2]) for k, v in STAND_ITEMS.items()})
     names['screw_m5x30'] = (names['screw_m5x30'][0], names['screw_m5x30'][1], names['screw_m5x30'][2])
-    if a.no_render:                             # keep the pictures already rendered: only if no item number has moved
-        steps, rendered = _load(OUT / 'steps' / 'steps.json', []), _load(OUT / 'drawings' / 'sheets.json', {})
+    if a.no_render:
+        steps = _load(OUT / 'steps' / 'steps.json', [])
         sheets = rendered.get('sheets') or []
         require_rendered_steps(steps, rendered, items)
         for r, (title, *_, how) in zip(steps, STEPS):     # only the words may change without a new picture
@@ -1359,6 +1384,7 @@ def main():
         steps = render_steps(P, items)
         sheets = drawings(P, items, names, _rev(), meta, fm)
         (OUT / 'drawings' / 'sheets.json').write_text(json.dumps({'items': items, 'step_visuals': step_visuals(),
+                                                                  'placed_brep_sha256': geometry,
                                                                   'sheets': sheets}, indent=1) + '\n')
     (OUT / 'steps' / 'steps.json').write_text(json.dumps(steps, indent=1) + '\n')
     write_doc({'slices': slices, 'der': der, 'stand': stand, 'steps': steps, 'sheets': sheets, 'mc': mc, 'other': other,
