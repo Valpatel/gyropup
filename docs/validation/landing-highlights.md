@@ -18,21 +18,22 @@ from this edit.
 
 ## Footage and engineering limits
 
-Issue [104](https://github.com/Valpatel/gyropup/issues/104) replaces the old
-target-practice snapshot with a 22-second edit of current browser footage and
-explicitly labelled engineering studies. The public turret model is shared by the landing character and simulator; the Orin bench adds its enclosure
-and adapter parts. The full-robot body remains an interim export. Current demo
-movement is scripted browser motion with projectile integration, not a newly
-solved whole-robot physics run.
+[Issue 104](https://github.com/Valpatel/gyropup/issues/104) introduced a 22-second
+edit of browser footage and labelled engineering studies. The landing character
+and simulator share the public turret model. The Orin bench adds its enclosure
+and adapter parts. The current target-practice and character shots use the
+224-part Collection266 model. Body movement is scripted and the browser
+integrates the projectiles. Whole-robot dynamics, mass and centre of mass
+remain unverified.
 
 | Time | Footage | Evidence boundary |
 | --- | --- | --- |
 | 0–4 s | Current turret close-up | Actual public CAD, with a camera orbit and aim change |
-| 4–7 s | Feed and flywheel inspection | Actual simulator callbacks and emitted balls, transparent shells |
+| 4–7 s | Feed and flywheel inspection | Simulator callbacks and emitted balls with transparent shells |
 | 7–13 s | Target practice | Three actual projectile hits and three target knockdowns |
 | 13–16 s | Isolated leg-rig jump | MuJoCo single-leg rig on the current leg, 18.75 kg per leg, 36 V, 60 N·m cap |
 | 16–19 s | Hip-frame E1 | Static load scaling of the recorded study (cad-agent v0.6.0 record), not transient dynamics |
-| 19–22 s | Current robot | Current turret on the interim body, moving in the browser demo |
+| 19–22 s | Current robot | Collection266 model in scripted browser motion |
 
 The leg movie and its report were recorded together at
 `e7b512870a39259a04a4930e2908af84001bc84e` (issue 8: 18.75 kg, 36 V, the 10 in
@@ -45,20 +46,19 @@ demonstrations, not physical testing or a print/safety release. The Progress
 leg gallery's movies were re-recorded in the same run, so they now show the report
 they sit beside ([issue 106](https://github.com/Valpatel/gyropup/issues/106), section 1).
 
-## Current-body preparation (2026-11-10, not a new recording)
+## Recorder changes on 2026-11-10
 
-The published recording and dated history below retain their original76f source
-and interim body. PR293 prepares the existing tools for the separately accepted
-collection266 presentation. The new recorder requires a reviewed JSON-literal
-`CURRENT_ROBOT_SOURCE` binding to `/web/robot-current/manifest.json`, the accepted
-manifest bytes and all224 original meshes before launching a browser. Null staging
-authority fails closed. The original collection and95CAD/seven conversion inputs
-are local provenance; the recorder does not pretend that the renderer fetched
-those provenance files. Its required browser closure covers the manifest and224
-meshes plus all current renderer/shared modules, independently of optional responses.
+The recording published on that date used the earlier interim body from
+`76f1e243`. [PR 293](https://github.com/Valpatel/gyropup/pull/293) prepared
+the recorder for the subsequent Collection266 presentation. Before launching
+a browser, the recorder checks a reviewed `CURRENT_ROBOT_SOURCE` binding to
+`/web/robot-current/manifest.json`, its accepted bytes and 224 original meshes.
+Missing authority stops capture. The original collection, 95 CAD inputs and
+seven conversion inputs establish local provenance. The browser must load the
+manifest, 224 meshes and all required renderer and shared modules.
 
-Battle/character capture must contain the actual224 source names,62 prefixed
-turret names and the correct native/collection identity in every observation.
+Every observation in the battle and character shots must include 224 source
+names, 62 prefixed turret names and the matching native and collection IDs.
 A legacy holder whose mode merely says current is rejected. Current mass/COM,
 physics and compound hub/motor internal ownership remain unresolved. Existing
 shot lengths, projectile checks, raster/decoded-motion checks and historical
