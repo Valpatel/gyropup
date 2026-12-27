@@ -1,4 +1,6 @@
-"""Baseline balance controller, tuned per design from the design's own model.
+"""Shared balance primitives and the historical serial-leg baseline.
+
+Use controller_v2.RobotV2 and ControllerV2 for the current five-bar mechanism.
 
 Same structure as Upkie's and the Diablo-class LQR balancers:
 
@@ -60,7 +62,7 @@ class Gains:
 
 
 class Robot:
-    """Indices and geometry of a model written by sim.model."""
+    """Retired serial-leg indices. The current five-bar model uses controller_v2.RobotV2."""
 
     def __init__(self, model: mujoco.MjModel, info: dict):
         self.m, self.info = model, info

@@ -1,12 +1,8 @@
-"""Simulate a design: build its physics model and run the scenario suite.
+"""Build the current five-bar candidate and run its MuJoCo scenarios.
 
-    python tools/simulate.py designs/default.json                # every scenario
-    python tools/simulate.py designs/default.json --only stand push --video
-    python tools/engineering/robot/simulate.py --v2 --out /fresh/candidate [--only ...] [--video]
+    python tools/engineering/robot/simulate.py --out /fresh/candidate [--only stand] [--video]
 
-Writes exports/sim/<design>/<scenario>.json (metrics and replay frames), <scenario>.mp4 with --video, and summary.json.
-Swap a part in the design file (or in the designer) and run it again: the model, the controller and the limits all
-follow the parts.
+Use a new output directory outside this checkout. Scenario results stay with the generated model.
 """
 from __future__ import annotations
 
@@ -28,33 +24,32 @@ R = (Path(__file__).resolve().parents[3])
 sys.path.insert(0, str(R))
 os.environ.setdefault('MUJOCO_GL', 'egl')
 
-from software.simulation.model import build                     # noqa: E402
 from software.simulation.scenarios import SCENARIOS, recoil_scenario, run          # noqa: E402
 
 
-def simulate(design: Path, only=None, video=False, v2=False, out: Path | None = None) -> dict:
-    exports = Path(os.environ['GYROPUP_EXPORTS']).resolve() if os.environ.get('GYROPUP_EXPORTS') else (R / 'hardware/exports')
-    if v2:
-        if out is None:
-            raise ValueError('Current v2 simulation requires a fresh --out outside the source checkout')
-        from software.simulation.robot_v2 import build as build_v2, generated_file
-        candidate = Path(out).resolve()
-        info = build_v2(candidate)
-        xml = generated_file(candidate, info['files']['model'])
-        generated_file(candidate, info['files']['rig_manifest'])
-        out, exports = candidate / 'scenarios', candidate / 'evidence'
-    else:
-        if out is not None:
-            raise ValueError('--out is currently a v2 candidate option')
-        design = Path(design).resolve()
-        info = build(design)
-        xml = R / 'build' / 'sim' / design.stem / 'robot.xml'
-        out = exports / 'sim' / design.stem
-    out.mkdir(parents=True, exist_ok=not v2)
+def simulate(design: Path | None = None, only=None, video=False, v2=True, out: Path | None = None) -> dict:
+    """Run the five-bar model. Reject callers that still request the retired serial leg."""
+    if design is not None or not v2:
+        raise ValueError('The serial-leg simulator is archived. Use the five-bar model with --out.')
+    if out is None:
+        raise ValueError('Current five-bar simulation requires a fresh --out outside the source checkout')
+    from software.simulation.robot_v2 import build as build_v2, generated_file
+
+    candidate = Path(out).resolve()
+    info = build_v2(candidate)
+    if info.get('kind') != 'fivebar':
+        raise ValueError('Expected a five-bar model candidate')
+    xml = generated_file(candidate, info['files']['model'])
+    generated_file(candidate, info['files']['rig_manifest'])
+    out, exports = candidate / 'scenarios', candidate / 'evidence'
+    out.mkdir(parents=True, exist_ok=False)
     results = {}
     suite = dict(SCENARIOS)
     if info.get('head_payload'):
         suite['recoil'] = recoil_scenario(info)
+    unknown = set(only or ()) - suite.keys()
+    if unknown:
+        raise ValueError(f"Unknown scenarios: {', '.join(sorted(unknown))}")
     for name, sc in suite.items():
         if only and name not in only:
             continue
@@ -67,20 +62,13 @@ def simulate(design: Path, only=None, video=False, v2=False, out: Path | None = 
         print(f"  {name:6} {'PASS' if res['pass'] else 'FAIL'}  max lean {res['max_theta_deg']:5.1f}°  "
               f"worst motor {worst[0]} {worst[1]['of_peak'] * 100:4.0f}% of peak  ({res['wall_s']} s)"
               + (f"  — {'; '.join(res['reasons'])}" if res['reasons'] else ''))
-    prev = {}
-    if (out / 'summary.json').is_file():
-        prev = json.loads((out / 'summary.json').read_text()).get('scenarios', {})
-    prev = {k: v for k, v in prev.items() if k in suite}       # scenarios that no longer exist drop out
-    prev.update(results)
-    summary = {'design': info['design'], 'name': info['name'], 'mass_kg': round(info['total_mass_kg'], 3),
-               'mass_reconciles': info['mass_reconciles'], 'scenarios': prev,
-               'passed': sum(1 for s in prev.values() if s['pass']), 'total': len(prev), 'estimates': info['estimates'],
+    summary = {'kind': info['kind'], 'design': info['design'], 'name': info['name'], 'mass_kg': round(info['total_mass_kg'], 3),
+               'mass_reconciles': info['mass_reconciles'], 'scenarios': results,
+               'passed': sum(1 for s in results.values() if s['pass']), 'total': len(results), 'estimates': info['estimates'],
                'physical_test': False}
-    if v2:
-        summary['model_files'] = info['files']
+    summary['model_files'] = info['files']
     (out / 'summary.json').write_text(json.dumps(summary, indent=1) + '\n')
-    if v2:                                               # the body's evidence (D62): exports/sim/ is not kept in git
-        body_evidence(summary, info, exports)
+    body_evidence(summary, info, exports)
     return summary
 
 
@@ -106,31 +94,18 @@ def body_evidence(summary, info, exports):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('design', nargs='?', default=str((R / 'hardware/designs/default.json')))
-    ap.add_argument('--only', nargs='+')
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--only', nargs='+', help='Scenario names to run')
     ap.add_argument('--video', action='store_true')
-    ap.add_argument('--all', action='store_true')
-    ap.add_argument('--v2', action='store_true', help='Current five-bar model candidate')
-    ap.add_argument('--out', type=Path, help='Fresh v2 candidate root outside the checkout; preserves recorded model/results')
+    ap.add_argument('--v2', action='store_true', help=argparse.SUPPRESS)  # compatibility with earlier five-bar callers
+    ap.add_argument('--out', required=True, type=Path, help='Fresh five-bar candidate root outside the checkout')
     a = ap.parse_args()
-    if a.v2 and a.out is None:
-        ap.error('--v2 requires a fresh --out outside the source checkout')
-    if not a.v2 and a.out is not None:
-        ap.error('--out is currently a v2 candidate option')
-    if a.v2:
-        print('Gyropup v2:')
-        s = simulate(None, a.only, a.video, v2=True, out=a.out)
-        print(f"  {s['passed']}/{s['total']} scenarios pass; model {s['mass_kg']} kg")
-        return 0 if s['passed'] == s['total'] else 1
-    designs = sorted(((R / 'hardware/designs')).glob('*.json')) if a.all else [Path(a.design)]
-    ok = True
-    for d in designs:
-        print(f'{d.name}:')
-        s = simulate(d, a.only, a.video)
-        print(f"  {s['passed']}/{s['total']} scenarios pass; model {s['mass_kg']} kg")
-        ok &= s['passed'] == s['total']
-    return 0 if ok else 1
+    try:
+        summary = simulate(only=a.only, video=a.video, out=a.out)
+    except ValueError as exc:
+        ap.error(str(exc))
+    print(f"  {summary['passed']}/{summary['total']} scenarios pass for the five-bar model ({summary['mass_kg']} kg)")
+    return 0 if summary['passed'] == summary['total'] else 1
 
 
 if __name__ == '__main__':
