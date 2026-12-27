@@ -56,7 +56,7 @@ not establish mechanical readiness. Older plans remain available for context and
 - [Parts catalog format](../hardware/catalog/SCHEMA.md), [purchases](program/purchases.md),
   [supplier audit](research/supply/turret-carrier-2026-10-29.md), [part-image provenance](validation/part-image-provenance.md).
 - [Reference robots](research/reference-robots.md), [actuator interfaces](research/actuator-interfaces.md),
-  [wheel study](research/air-tyre-hub-wheels.md), [power electronics](research/power-electronics.md),
+  [wheel study](research/air-tyre-hub-wheels.md), [shaft and carrier](research/wheel-interface/README.md), [power electronics](research/power-electronics.md),
   [launcher study](research/turret-launcher-study.md).
 - [Structural media and its limits](validation/structural-study-media.md), [current browser model](validation/current-model.md),
   [turret motion](validation/turret-motion.md), [carrier inspection](validation/carrier-connector-inspection.md),
