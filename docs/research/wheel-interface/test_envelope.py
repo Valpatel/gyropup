@@ -78,6 +78,10 @@ def test_unmodified_carrier_gauges(native):
 def test_actual_axial_and_radial_budgets(native):
     report, _ = native
     plane = report['plane_mm']
+    assert plane['rig_plane_y'] == pytest.approx(104.8)
+    assert plane['rig_plane_from_mid'] == pytest.approx(37.8)
+    assert plane['plane_from_mid'] == pytest.approx(47.5)
+    assert plane['proxy_exposed_shaft'] == pytest.approx(86)
     assert plane['seat_y'] == [35, 80]
     assert plane['plane_y'] == pytest.approx(114.5)
     assert plane['shifted_plane_y'] == pytest.approx(120.5)

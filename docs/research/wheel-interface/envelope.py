@@ -91,6 +91,8 @@ def study():
     # attachment nor an excuse to exempt an interference from review.
     screws = fb.screw_groups(frames, joints)['screws_wheel'].translate((-ex, 0, -ez))
     screws = screws.rotate((0, 0, 0), (0, 1, 0), -rotation).val()
+    # Read the rig datum before the body replaces the wheel proxy in this interpreter.
+    rig_plane = sum(fb.Y['tyre']) / 2
     tyre_wp, wheel_wp = body._fivebar().botwheel()
     tyre, wheel = tyre_wp.val(), wheel_wp.val()
     plane = tyre.BoundingBox().center.y
@@ -100,6 +102,9 @@ def study():
     face = fb.Y['wheel_link'][1]
     budget = wheel_plane(face_y=face, middle_y=sum(fb.Y['wheel_link']) / 2, datum_y=body.y_off(),
                          plane_y=plane, cover_y=cover)
+    budget['rig_plane_y'] = rig_plane
+    budget['rig_plane_from_mid'] = rig_plane - budget['carrier_mid_y']
+    budget['proxy_exposed_shaft'] = cover - wheel.BoundingBox().ymin
     shift = (0, budget['outward_shift'], 0)
     shapes = dict(carrier=carrier, front=front, spacer=spacer, races=races, clip=clip,
                   tyre=tyre, drum=drum, wheel=wheel)

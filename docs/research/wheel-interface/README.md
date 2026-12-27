@@ -22,6 +22,12 @@ The wheel turns separately.
 | Cover clearance | With that same drum, moving the wheel plane out 6 mm would give the proposed 8 mm gap. Symmetric track would grow from 434.10 to 446.10 mm. | The closest surface in the shifted model is the shaft, 2.5 mm from the passage. A cover gap alone proves little about retention. |
 | Wheel mass | The body ledger uses 3.53 kg per wheel and a 64 mm tyre envelope. The leg rig uses 4.00 kg and 54 mm. | Weigh each complete unit with tyre and tube. The assumptions differ by 470 g per wheel and 10 mm in width. |
 
+The wheel planes have **different offsets**. In the leg rig the four-bolt BotWheel plane
+is at y104.8, or 37.8 mm outboard of the link middle at y67. In the body study the plane
+is at y114.5, or 47.5 mm outboard. That proxy exposes 86 mm of shaft from y82 to y−4.
+The [nominal specification](../../../hardware/actuators/wheel-hub-motor/interfaces.md)
+calls for a 76 mm shaft. Neither length establishes the available straight grip.
+
 The older four-bolt screw comparison is a separate control in [#325](https://github.com/Valpatel/gyropup/issues/325).
 Those screws have no role on a single-shaft wheel. The existing external cable path does
 not establish a route through a hollow shaft.
@@ -39,11 +45,17 @@ must contain dated arrivals and corresponding unit records. Leave unknowns null.
    tip, inboard on either leg. Record the tip, the start and end of the uninterrupted
    straight grip and the last station clear of the lead or boot. Exclude threads,
    transitions and damaged areas. Record shaft diameter, profile, thickness across
-   the flat, bore, lead diameter and the hardness method and result.
+   the flat, bore, lead diameter and the hardness method and result. If inspection
+   confirms **no usable straight grip**, enter 0 for both `s_start_mm` and `s_end_mm`.
+   Leave both null until inspected. Two zeros produce no seat interval and a 45 mm shortfall.
 3. Record the signed rim centre and the furthest inboard rotating cover station over
-   a complete turn, including fasteners. Record the swept cover diameter and metal
-   hub width. The axial cover and radial tyre run-out fields use the full indicator range.
-   Record the tyre width, swept diameter and pressure at measurement.
+   a complete turn. Include protruding fasteners in the cover station, swept cover
+   diameter and full rotating hub width (`hub_swept_width_mm`, from outermost to
+   innermost point over a turn). Exclude the shaft and tyre from hub width. A 52 mm
+   drum with a screw projecting 5 mm past one face sweeps 57 mm. Record the tyre
+   width, swept diameter and pressure at measurement. Use millimetres for all three
+   diameters, from shaft through cover to tyre in increasing order. The axial cover
+   and radial tyre run-out fields use the full indicator range.
 4. Include mass, measured Kv, phase resistance, inductance, pole pairs and Hall order.
    Use the same detection record as the inventory. Note the lead exit, bend clearance
    and observed sealing. The [wheel plan](../../legs/wheel-change-plan.md) lists the open work.
@@ -65,8 +77,10 @@ Where the rotating cover overlaps the seat radially, start at the later of the s
 grip start and the cover limit plus 8 mm. End at the earlier of the straight grip end
 and cable limit. A usable interval shorter than 45 mm rules out that seat. Any spare
 length permits axial travel. Subtract the signed rim station from each possible seat
-start to get wheel-plane offset from the proposed face. This offset and shaft travel
-answer different questions.
+start to get wheel-plane offset from the proposed face. Positive is outboard. A negative
+offset puts the plane **inboard** of the face. Check the shoulder zero, the rim sign and
+the installation drawing when `datum_review` appears. Travel measures the range of
+possible seat positions, independent of the rim offset.
 
 A feasible interval still leaves tolerances, bore eccentricity, flat orientation, cover
 sweep, lead routing, retention, the wheel moment arm and measured loads unresolved.

@@ -5,7 +5,7 @@ All s stations are mm along the shaft from the fixed shoulder (zero) toward the 
 The straight D interval excludes threads, transitions and damaged sections. s_cable is its
 independent upper limit from the lead or boot (use the tip only if unobstructed).
 s_rim is the signed rim mid-plane. s_cover_max is the most inboard rotating cover point,
-including fasteners, over a full turn. Record the measured sweep diameters.
+including fasteners, over a full turn. Include those fasteners in the swept width and diameter.
 
 A complete record can rule out an axial arrangement. It cannot establish fit or qualify hardware.
 """
@@ -25,7 +25,7 @@ BLANK = HERE / 'worksheet.json'
 SEAT_MM, GAP_MM = 45, 8
 SHARED = ('mass_g', 'kv_rpm_v', 'r_ohm', 'l_uh')
 POSITIVE = SHARED + (
-    'shaft_diameter_mm', 'across_flat_mm', 'bore_mm', 's_tip_mm', 'hub_width_mm',
+    'shaft_diameter_mm', 'across_flat_mm', 'bore_mm', 's_tip_mm', 'hub_swept_width_mm',
     'cover_sweep_diameter_mm', 'tyre_sweep_diameter_mm', 'tyre_width_mm', 'tyre_psi', 'lead_od_mm',
 )
 SIGNED = ('s_rim_mm', 's_cover_max_mm')
@@ -64,6 +64,11 @@ def hall_record(value):
                            and len(set(value)) > 1)
 
 
+def straight_segment(start, end, tip):
+    # Two explicit zeros record the confirmed absence of a usable grip.
+    return tip > 0 and (start == end == 0 or 0 <= start < end <= tip)
+
+
 def observations(row):
     """Reject missing or inconsistent data before computing any envelope."""
     if not isinstance(row, dict):
@@ -99,16 +104,16 @@ def observations(row):
         errors.append('expected bore < across flat < shaft diameter')
     if row['profile'] == 'single_flat' and 2 * row['across_flat_mm'] <= row['shaft_diameter_mm']:
         errors.append('single flat cannot remove the shaft axis')
-    if not row['s_start_mm'] < row['s_end_mm'] <= row['s_tip_mm']:
-        errors.append('straight interval must have positive length and end by the tip')
+    if not straight_segment(row['s_start_mm'], row['s_end_mm'], row['s_tip_mm']):
+        errors.append('expected start < end <= tip or two zeros for confirmed absence')
     if row['s_cable_mm'] > row['s_tip_mm']:
         errors.append('cable limit beyond shaft tip')
-    if abs(row['s_cover_max_mm'] - row['s_rim_mm']) >= row['hub_width_mm']:
-        errors.append('cover and rim stations inconsistent with hub width')
-    if row['cover_axial_tir_mm'] >= row['hub_width_mm']:
-        errors.append('cover run-out inconsistent with hub width')
-    if row['cover_sweep_diameter_mm'] >= row['tyre_sweep_diameter_mm']:
-        errors.append('cover reaches or exceeds tyre diameter')
+    if abs(row['s_cover_max_mm'] - row['s_rim_mm']) >= row['hub_swept_width_mm']:
+        errors.append('cover and rim stations inconsistent with swept hub width')
+    if row['cover_axial_tir_mm'] >= row['hub_swept_width_mm']:
+        errors.append('cover run-out inconsistent with swept hub width')
+    if not row['shaft_diameter_mm'] < row['cover_sweep_diameter_mm'] < row['tyre_sweep_diameter_mm']:
+        errors.append('expected sweep diameters in mm with shaft < cover < tyre')
     if row['tyre_radial_tir_mm'] * 2 >= row['tyre_sweep_diameter_mm']:
         errors.append('tyre run-out inconsistent with its radius')
     return errors
@@ -124,7 +129,7 @@ def seat_window(*, s_rim, s_cover_max, s_start, s_end, s_cable, s_tip):
     values = (s_rim, s_cover_max, s_start, s_end, s_cable, s_tip)
     if not all(number(v) for v in values):
         raise ValueError('finite dimensions required')
-    if not (0 <= s_start < s_end <= s_tip and 0 <= s_cable <= s_tip):
+    if not (straight_segment(s_start, s_end, s_tip) and 0 <= s_cable <= s_tip):
         raise ValueError('inconsistent straight segment or cable station')
     # Avoid rounding a measured 45 mm segment below the limit.
     rim, cover, start, end, cable, _ = (Decimal(str(v)) for v in values)
@@ -132,16 +137,19 @@ def seat_window(*, s_rim, s_cover_max, s_start, s_end, s_cable, s_tip):
     last = min(end, cable)
     available = max(Decimal(0), last - first)
     edges = [first, last - SEAT_MM] if available >= SEAT_MM else None
-    return {
+    screen = {
         'straight_mm': float(end - start),
-        'first_s_mm': float(first),
-        'last_s_mm': float(last),
+        'first_s_mm': float(first) if end else None,
+        'last_s_mm': float(last) if end else None,
         'available_mm': float(available),
         'shortfall_mm': float(max(Decimal(0), SEAT_MM - available)),
         'outer_edge_s_interval': [float(v) for v in edges] if edges else None,
         'plane_from_face_mm': [float(v - rim) for v in edges] if edges else None,
         'travel_mm': float(max(Decimal(0), available - SEAT_MM)),
     }
+    if edges and edges[0] < rim:
+        screen['datum_review'] = 'Plane can lie inboard of the seat face. Check shoulder zero and rim sign.'
+    return screen
 
 
 def axial(row):

@@ -14,7 +14,7 @@ def fixture():
         unit=7, side='left', record_id='control-A', measured_on='2001-02-03', source='measured',
         profile='single_flat', shaft_diameter_mm=20, across_flat_mm=17, bore_mm=6,
         s_tip_mm=80, s_start_mm=3, s_end_mm=70, s_cable_mm=57.1, s_cover_max_mm=4.1, s_rim_mm=-19,
-        hub_width_mm=52, cover_sweep_diameter_mm=131, tyre_sweep_diameter_mm=230,
+        hub_swept_width_mm=52, cover_sweep_diameter_mm=131, tyre_sweep_diameter_mm=230,
         tyre_width_mm=54, tyre_psi=25, cover_axial_tir_mm=0, tyre_radial_tir_mm=0.21,
         mass_g=2810, kv_rpm_v=12, r_ohm=0.07, l_uh=41, pole_pairs=11, lead_od_mm=4,
         shaft_hardness='file control', hall_order='table A', cable_note='lead control', seal_note='seal control',
@@ -62,6 +62,49 @@ class WorksheetTests(unittest.TestCase):
                 self.assertIn(field, errors[0])
                 self.assertNotIn('row ' + str(index + 1), screens)
                 self.assertEqual(len(screens), 1)
+
+    def test_diameters_must_enclose_the_shaft(self):
+        for cover, tyre in ((13.1, 18), (20, 230), (19.9, 230), (131, 131), (131, 23)):
+            with self.subTest(cover=cover, tyre=tyre):
+                sheet, inventory = fixture()
+                sheet['units'][0].update(cover_sweep_diameter_mm=cover, tyre_sweep_diameter_mm=tyre)
+                errors, screens = w.check(sheet, inventory)
+                self.assertIn('shaft < cover < tyre', ' '.join(errors))
+                self.assertNotIn('row 1', screens)
+
+    def test_confirmed_missing_grip_and_unknown_are_distinct(self):
+        sheet, inventory = fixture()
+        row = sheet['units'][0]
+        row.update(s_start_mm=0, s_end_mm=0)
+        errors, screens = w.check(sheet, inventory)
+        self.assertEqual(errors, [])
+        screen = screens['row 1']
+        for key in ('outer_edge_s_interval', 'plane_from_face_mm', 'first_s_mm', 'last_s_mm'):
+            self.assertIsNone(screen[key])
+        self.assertEqual(screen['available_mm'], 0)
+        self.assertEqual(screen['shortfall_mm'], 45)
+        for station in (None, 3):
+            row.update(s_start_mm=station, s_end_mm=station)
+            errors, screens = w.check(sheet, inventory)
+            self.assertTrue(errors)
+            self.assertNotIn('row 1', screens)
+
+    def test_inboard_plane_prompts_datum_check(self):
+        sheet, inventory = fixture()
+        sheet['units'][0].update(s_rim_mm=19)
+        errors, screens = w.check(sheet, inventory)
+        self.assertEqual(errors, [])
+        self.assertEqual(screens['row 1']['plane_from_face_mm'], [-6.9, -6.9])
+        self.assertIn('inboard', screens['row 1']['datum_review'])
+
+    def test_swept_width_includes_screw_heads(self):
+        sheet, inventory = fixture()
+        row = sheet['units'][0]
+        # 52 mm hub from -52 to 0 plus a screw projecting to +5.
+        row.update(s_rim_mm=-48, s_cover_max_mm=5, hub_swept_width_mm=57)
+        self.assertEqual(w.check(sheet, inventory)[0], [])
+        row.update(hub_swept_width_mm=52)
+        self.assertTrue(w.check(sheet, inventory)[0])
 
     def test_invalid_observations(self):
         for key, value in (
