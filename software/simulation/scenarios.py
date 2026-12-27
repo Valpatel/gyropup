@@ -18,6 +18,7 @@ if __package__ in (None, ''):
 
 import json
 import math
+import re
 import subprocess
 from dataclasses import replace, dataclass, field
 from pathlib import Path
@@ -26,7 +27,7 @@ from typing import Callable, List, Optional
 import mujoco
 import numpy as np
 
-from software.simulation.controller import Command, Controller, Robot, place_standing
+from software.simulation.controller import Command
 from software.simulation.turret import HOPPER, Target, TurretController, balls_xml, fluid_option, targets_xml
 
 FPS = 30
@@ -201,19 +202,93 @@ def shooting_stance(cmd: Command, turret, t: float) -> Command:
                    kick=cmd.kick + FLINCH_KICK * f)
 
 
+def with_mesh_folder(xml: str, folder: Path) -> str:
+    """The model with an absolute mesh folder: `folder` when it names none, else its own resolved from `folder` (v2 names
+    ../rig). MuJoCo resolves a relative one from the working directory when it reads the model from a string."""
+    head, tag, rest = xml.partition('<compiler ')
+    attrs, end, tail = rest.partition('>')
+    named = re.search(r'meshdir="([^"]*)"', attrs)
+    where = (Path(folder) / (named.group(1) if named else '')).resolve()
+    attrs = attrs.replace(named.group(0), f'meshdir="{where}"') if named else f'meshdir="{where}" {attrs}'
+    return head + tag + attrs + end + tail
+
+
+def require_fivebar(model: mujoco.MjModel, geometry: dict) -> None:
+    """Check the compiled legs, including which joints are driven and where each loop closes."""
+    disabled = mujoco.mjtDisableBit
+    if model.opt.disableflags & (int(disabled.mjDSBL_CONSTRAINT) | int(disabled.mjDSBL_EQUALITY)
+                                 | int(disabled.mjDSBL_ACTUATION)):
+        raise ValueError('The five-bar simulation requires active constraints, closures and drives')
+    half_span = geometry['D_mm'] / 2000
+    plane = geometry['y_off_mm'] / 1000
+    upper, lower = geometry['l1_mm'] / 1000, geometry['l2_mm'] / 1000
+    if not all(math.isfinite(v) and v > 0 for v in (half_span, upper, lower, plane)):
+        raise ValueError('Expected positive five-bar dimensions')
+    # The current runner only models direct drives. A tendon can actuate a knee indirectly.
+    if any(t != mujoco.mjtTrn.mjTRN_JOINT for t in model.actuator_trntype):
+        raise ValueError('Unsupported indirect drive in the five-bar model')
+    home = mujoco.MjData(model)
+    mujoco.mj_kinematics(model, home)
+    base_frame = home.xmat[model.body('base').id].reshape(3, 3)
+
+    def hinge(body, parent, name, driven):
+        child = model.body(body)
+        joint = model.joint(name)
+        if (model.body_parentid[child.id] != model.body(parent).id or model.jnt_bodyid[joint.id] != child.id
+                or model.body_jntnum[child.id] != 1 or model.jnt_type[joint.id] != mujoco.mjtJoint.mjJNT_HINGE):
+            raise ValueError(f'Wrong five-bar joint ownership for {name}')
+        position(joint.pos, (0, 0, 0), name)
+        axis = 1 if name.startswith('wheel_') else -1
+        position(base_frame.T @ home.xaxis[joint.id], (0, axis, 0), name)
+        drives = np.flatnonzero(model.actuator_trnid[:, 0] == joint.id)
+        if len(drives) != int(driven):
+            raise ValueError(f'Wrong five-bar drive assignment for {name}')
+        if driven:
+            motor = model.actuator(int(drives[0]))
+            if (motor.name != name or motor.gear[0] != 1 or motor.gainprm[0] != 1
+                    or getattr(model.opt, 'disableactuator', 0) & (1 << int(motor.group[0]))):
+                raise ValueError(f'Wrong or disabled five-bar drive for {name}')
+        return child
+
+    def position(actual, expected, label):
+        # MJCF rounds the reference rotations. Allow 0.01 mm in the compiled local coordinates.
+        if not math.dist(actual, expected) <= 1e-5:
+            raise ValueError(f'Wrong five-bar geometry at {label}')
+
+    try:
+        for side, y in (('l', plane), ('r', -plane)):
+            for arm, x in (('f', half_span), ('r', -half_span)):
+                tag = f'{arm}_{side}'
+                hip = hinge(f'upper_{tag}', 'base', f'motor_{tag}', True)
+                knee = hinge(f'lower_{tag}', hip.name, f'knee_{tag}', False)
+                position(hip.pos, (x, y, 0), hip.name)
+                position(knee.pos, (upper, 0, 0), knee.name)
+            wheel = hinge(f'wheel_{side}', f'lower_r_{side}', f'wheel_{side}', True)
+            position(wheel.pos, (lower, 0, 0), wheel.name)
+            pin = model.equality(f'apex_{side}')
+            pair = [model.body(f'lower_{arm}_{side}').id for arm in ('f', 'r')]
+            if not model.eq_active0[pin.id] or model.eq_type[pin.id] != mujoco.mjtEq.mjEQ_CONNECT \
+                    or [model.eq_obj1id[pin.id], model.eq_obj2id[pin.id]] != pair:
+                raise ValueError(f'Wrong five-bar closure at {pin.name}')
+            for anchor in (pin.data[:3], pin.data[3:6]):
+                position(anchor, wheel.pos, pin.name)
+    except KeyError as exc:
+        raise ValueError('Required five-bar joint, body or closure is missing') from exc
+
+
 def run(xml_path: Path, info: dict, sc: Scenario, video: Optional[Path] = None, noise=0.0, delay_steps=0) -> dict:
+    if info.get('kind') != 'fivebar':
+        raise ValueError('A current five-bar model is required for scenario playback')
+    from software.simulation.controller_v2 import ControllerV2 as Ctl, RobotV2 as Rob, place_standing as place
+
     extra = sc.terrain + (targets_xml(sc.targets) if sc.targets else '') + (balls_xml(sc.balls) if sc.balls else '')
     xml = with_terrain(Path(xml_path).read_text(), extra)
     if sc.balls:
         xml = fluid_option(xml)
-    if 'meshdir=' not in xml.split('<compiler', 1)[-1].split('>', 1)[0]:          # v2 names its own mesh folder
-        xml = xml.replace('<compiler ', f'<compiler meshdir="{Path(xml_path).parent}" ', 1)
+    xml = with_mesh_folder(xml, Path(xml_path).parent)
     model = mujoco.MjModel.from_xml_string(xml)
+    require_fivebar(model, info['fivebar'])
     data = mujoco.MjData(model)
-    if info.get('kind') == 'fivebar':                 # Gyropup v2 (sim/robot_v2.py): five-bar legs, their controller
-        from software.simulation.controller_v2 import ControllerV2 as Ctl, RobotV2 as Rob, place_standing as place
-    else:
-        Rob, Ctl, place = Robot, Controller, place_standing
     rb = Rob(model, info)
     place(rb, data, sc.start_height)
     if sc.start_drop_m:
