@@ -48,8 +48,9 @@ they sit beside ([issue 106](https://github.com/Valpatel/gyropup/issues/106), se
 
 ## Recorder changes on 2026-11-10
 
-The recording published on that date used the earlier interim body from
-`76f1e243`. [PR 293](https://github.com/Valpatel/gyropup/pull/293) prepared
+The [PR 267](https://github.com/Valpatel/gyropup/pull/267) capture from
+`76f1e243` used the earlier interim body.
+[PR 293](https://github.com/Valpatel/gyropup/pull/293) prepared
 the recorder for the subsequent Collection266 presentation. Before launching
 a browser, the recorder checks a reviewed `CURRENT_ROBOT_SOURCE` binding to
 `/web/robot-current/manifest.json`, its accepted bytes and 224 original meshes.
@@ -57,8 +58,9 @@ Missing authority stops capture. The original collection, 95 CAD inputs and
 seven conversion inputs establish local provenance. The browser must load the
 manifest, 224 meshes and all required renderer and shared modules.
 
-Every observation in the battle and character shots must include 224 source
-names, 62 prefixed turret names and the matching native and collection IDs.
+The battle and character shots each list all 224 parts, including the 62
+prefixed turret parts, in `info`. Each frame in `observations` records the
+current mode, part count and matching native and collection identifiers.
 A legacy holder whose mode merely says current is rejected. Current mass/COM,
 physics and compound hub/motor internal ownership remain unresolved. Existing
 shot lengths, projectile checks, raster/decoded-motion checks and historical
