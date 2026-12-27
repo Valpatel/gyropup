@@ -6,7 +6,7 @@ import pytest
 mujoco = pytest.importorskip('mujoco')
 from software.simulation.scenarios import require_fivebar, run  # noqa: E402
 
-GEOMETRY = {'D_mm': 150, 'l1_mm': 150, 'l2_mm': 250}
+GEOMETRY = {'D_mm': 150, 'l1_mm': 150, 'l2_mm': 250, 'y_off_mm': 100}
 
 
 def example():
@@ -17,7 +17,7 @@ def example():
             tag = f'{arm}_{side}'
             wheel = '' if arm == 'f' else f'''
                 <body name="wheel_{side}" pos=".25 0 0">
-                  <joint name="wheel_{side}"/><geom size=".01"/>
+                  <joint name="wheel_{side}" axis="0 1 0"/><geom size=".01"/>
                 </body>'''
             bodies.append(f'''
               <body name="upper_{tag}" pos="{x} {y} 0" euler="0 {angle} 0">
@@ -29,7 +29,7 @@ def example():
         pins.append(f'<connect name="apex_{side}" body1="lower_f_{side}" body2="lower_r_{side}" anchor=".25 0 0"/>')
         for name in ('motor_f', 'motor_r', 'wheel'):
             motors.append(f'<motor name="{name}_{side}" joint="{name}_{side}"/>')
-    return f'''<mujoco><default><joint axis="0 1 0"/></default>
+    return f'''<mujoco><default><joint axis="0 -1 0"/></default>
         <worldbody><body name="base">{''.join(bodies)}</body></worldbody>
         <equality>{''.join(pins)}</equality><actuator>{''.join(motors)}</actuator></mujoco>'''
 
@@ -41,6 +41,16 @@ def test_current_leg_fixture_and_retired_metadata():
 
 
 @pytest.mark.parametrize('original, defect', [
+    ('<worldbody>', '<option><flag equality="disable"/></option><worldbody>'),
+    ('<worldbody>', '<option><flag constraint="disable"/></option><worldbody>'),
+    ('<worldbody>', '<option><flag actuation="disable"/></option><worldbody>'),
+    ('name="wheel_l" axis=', 'name="wheel_l" pos=".04 0 0" axis='),
+    ('<joint name="knee_f_l"/>', '<joint name="knee_f_l" axis="0 0 1"/>'),
+    ('<joint name="knee_f_l"/>', '<joint name="knee_f_l"/><joint name="tilt" axis="0 0 1"/>'),
+    ('0.075 -0.1 0', '0.075 0.1 0'),
+    ('<motor name="wheel_l"', '<motor name="wheel_l" gear="0"'),
+    ('<actuator>', '<tendon><fixed name="strap"><joint joint="knee_f_l" coef="1"/></fixed></tendon>'
+                   '<actuator><motor name="pull" tendon="strap"/>'),
     ('joint="motor_f_l"', 'joint="knee_f_l"'),
     ('joint="motor_r_r"', 'joint="knee_r_r"'),
     ('joint="wheel_l"', 'joint="knee_f_l"'),

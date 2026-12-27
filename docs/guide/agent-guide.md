@@ -7,6 +7,8 @@ unsafe, provided for research purposes only, and will not be offered for sale. R
 
 ## Identifying the leg
 
+Start with the [current CAD](https://github.com/Valpatel/gyropup/blob/dev/hardware/cad/README.md)
+and [simulation guide](https://github.com/Valpatel/gyropup/blob/dev/software/simulation/README.md).
 Gyropup uses a **five-bar linkage** on each side. Two motors turn the upper arms at the
 body. Both knees pivot freely and the lower links meet at the driven wheel. A model with
 one driven hip and one driven knee per side belongs to a retired experiment. When checking

@@ -215,20 +215,39 @@ def with_mesh_folder(xml: str, folder: Path) -> str:
 
 def require_fivebar(model: mujoco.MjModel, geometry: dict) -> None:
     """Check the compiled legs, including which joints are driven and where each loop closes."""
+    disabled = mujoco.mjtDisableBit
+    if model.opt.disableflags & (int(disabled.mjDSBL_CONSTRAINT) | int(disabled.mjDSBL_EQUALITY)
+                                 | int(disabled.mjDSBL_ACTUATION)):
+        raise ValueError('The five-bar simulation requires active constraints, closures and drives')
     half_span = geometry['D_mm'] / 2000
+    plane = geometry['y_off_mm'] / 1000
     upper, lower = geometry['l1_mm'] / 1000, geometry['l2_mm'] / 1000
-    direct = (int(mujoco.mjtTrn.mjTRN_JOINT), int(mujoco.mjtTrn.mjTRN_JOINTINPARENT))
-    drives = [(model.actuator(i).name, targets[0]) for i, targets in enumerate(model.actuator_trnid)
-              if model.actuator_trntype[i] in direct]
+    if not all(math.isfinite(v) and v > 0 for v in (half_span, upper, lower, plane)):
+        raise ValueError('Expected positive five-bar dimensions')
+    # The current runner only models direct drives. A tendon can actuate a knee indirectly.
+    if any(t != mujoco.mjtTrn.mjTRN_JOINT for t in model.actuator_trntype):
+        raise ValueError('Unsupported indirect drive in the five-bar model')
+    home = mujoco.MjData(model)
+    mujoco.mj_kinematics(model, home)
+    base_frame = home.xmat[model.body('base').id].reshape(3, 3)
 
     def hinge(body, parent, name, driven):
         child = model.body(body)
         joint = model.joint(name)
-        if model.body_parentid[child.id] != model.body(parent).id or model.jnt_bodyid[joint.id] != child.id \
-                or model.jnt_type[joint.id] != mujoco.mjtJoint.mjJNT_HINGE:
+        if (model.body_parentid[child.id] != model.body(parent).id or model.jnt_bodyid[joint.id] != child.id
+                or model.body_jntnum[child.id] != 1 or model.jnt_type[joint.id] != mujoco.mjtJoint.mjJNT_HINGE):
             raise ValueError(f'Wrong five-bar joint ownership for {name}')
-        if [motor for motor, target in drives if target == joint.id] != ([name] if driven else []):
+        position(joint.pos, (0, 0, 0), name)
+        axis = 1 if name.startswith('wheel_') else -1
+        position(base_frame.T @ home.xaxis[joint.id], (0, axis, 0), name)
+        drives = np.flatnonzero(model.actuator_trnid[:, 0] == joint.id)
+        if len(drives) != int(driven):
             raise ValueError(f'Wrong five-bar drive assignment for {name}')
+        if driven:
+            motor = model.actuator(int(drives[0]))
+            if (motor.name != name or motor.gear[0] != 1 or motor.gainprm[0] != 1
+                    or getattr(model.opt, 'disableactuator', 0) & (1 << int(motor.group[0]))):
+                raise ValueError(f'Wrong or disabled five-bar drive for {name}')
         return child
 
     def position(actual, expected, label):
@@ -237,12 +256,12 @@ def require_fivebar(model: mujoco.MjModel, geometry: dict) -> None:
             raise ValueError(f'Wrong five-bar geometry at {label}')
 
     try:
-        for side in ('l', 'r'):
+        for side, y in (('l', plane), ('r', -plane)):
             for arm, x in (('f', half_span), ('r', -half_span)):
                 tag = f'{arm}_{side}'
                 hip = hinge(f'upper_{tag}', 'base', f'motor_{tag}', True)
                 knee = hinge(f'lower_{tag}', hip.name, f'knee_{tag}', False)
-                position(hip.pos[[0, 2]], (x, 0), hip.name)
+                position(hip.pos, (x, y, 0), hip.name)
                 position(knee.pos, (upper, 0, 0), knee.name)
             wheel = hinge(f'wheel_{side}', f'lower_r_{side}', f'wheel_{side}', True)
             position(wheel.pos, (lower, 0, 0), wheel.name)

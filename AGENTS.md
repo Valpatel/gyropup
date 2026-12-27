@@ -15,7 +15,7 @@ CAD illustrations to their actual source revision; keep conceptual pixel art sep
 Start at [the five-bar design](hardware/cad/README.md) before selecting CAD, a simulation,
 a policy, a render or evidence. Each side has **two body-mounted RS-04s**, two passive
 knees and a separately driven wheel at the closed apex. Check the actual joints, drives
-and closure on both sides. A working policy or a file named `default» is insufficient.
+and closure on both sides. A working policy or a file named `default` is insufficient.
 Use [the current simulator](software/simulation/README.md) and its fresh output.
 The [serial leg](software/archive/serial-leg/README.md) is retired. Preserve historical
 artifacts as evidence of their own revision. Keep the provisional wheel interface
