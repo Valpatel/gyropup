@@ -2,6 +2,7 @@
 
 | Symptom | Canonical guidance |
 | --- | --- |
+| A saved backing passes validity but the motor cut or union corrupts it | [Check self-interference before joining a rounded backing](inbox/2026-12-27-check-self-interference-before-rejoining.md) |
 | A local blend builds but its rejoined frame is invalid or multi-solid | [Retain pre/post rejoin operands and refine without waiving validity](inbox/2026-11-07-backing-foot-fillets-need-local-construction.md#refine-rejoin-booleans-without-weakening-validity) |
 | A native shape boolean raises `Workplane` has no attribute `wrapped` | [Resolve shape operands at the CAD boundary](inbox/2026-11-07-backing-foot-fillets-need-local-construction.md#native-boolean-operands-must-be-actual-shapes) |
 | A whole-foot fillet fails in OCP before a candidate exists | [Use local actual material, preserve failed intent and check the finished solid](inbox/2026-11-07-backing-foot-fillets-need-local-construction.md) |
