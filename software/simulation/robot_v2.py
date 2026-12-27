@@ -308,7 +308,7 @@ def shift_x(b: Body, dx: float) -> Body:
 def turret_groups(T):
     """The turret's fixed parts, pan link and tilt link as Bodies in the robot frame (SI) with the pan axis on x = 0,
     with the turret's shapes (build() moves both to the pan axis's place on the deck)."""
-    import software.simulation.turret as tu
+    import hardware.cad.turret.turret as tu
     from cadagent.robot import printed_part_body
     groups = {'base': [], 'pan': [], 'tilt': []}
     shapes = {'base': [], 'pan': [], 'tilt': []}
@@ -612,7 +612,7 @@ def sensor_mounts(headlights, lidar):
 def build(out=None):
     """Build a conditional current-model candidate into an explicit fresh directory."""
     _configure_output(out)
-    import software.simulation.turret as tu
+    import hardware.cad.turret.turret as tu
     OUT_BUILD.mkdir(parents=True, exist_ok=True)
     design = json.loads(DESIGN.read_text())
     lid = lidar_spec()

@@ -10,6 +10,17 @@ What is it, why is it cool, and how to join. Badge collections are explicitly ex
 Keep detailed content one click away, preserve old anchors, and bind realistic
 CAD illustrations to their actual source revision; keep conceptual pixel art separate from engineering evidence.
 
+## Which leg to use
+
+Start at [the five-bar design](hardware/cad/README.md) before selecting CAD, a simulation,
+a policy, a render or evidence. Each side has **two body-mounted RS-04s**, two passive
+knees and a separately driven wheel at the closed apex. Check the actual joints, drives
+and closure on both sides. A working policy or a file named `default» is insufficient.
+Use [the current simulator](software/simulation/README.md) and its fresh output.
+The [serial leg](software/archive/serial-leg/README.md) is retired. Preserve historical
+artifacts as evidence of their own revision. Keep the provisional wheel interface
+separate from the leg topology.
+
 ## One shared website preview
 
 Read [the preview lifecycle](.agents/domains/site-preview.md) before starting a

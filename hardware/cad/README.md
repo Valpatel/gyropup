@@ -3,7 +3,16 @@
 The current leg is the five-bar mechanism in [fivebar.py](legs/fivebar.py), exported by
 [build_leg.py](builders/build_leg.py), with arrival fixtures in [rig_bench.py](rig/rig_bench.py).
 Start with [RS-04 mounting fit](../../docs/legs/rs04-mounting-fit.md) and the
-[mechanical readiness tracker](https://github.com/Valpatel/gyropup/issues/61).
+[leg workstream](https://github.com/Valpatel/gyropup/issues/8).
+Each side has two fixed hip pivots A and B driven by [RS-04s](../actuators/rs04/README.md).
+The upper arms move passive knees C and D. Two lower links meet at E, where the wheel spins
+independently. The body between A and B closes the fifth link.
+Use the [five-bar simulation](../../software/simulation/README.md) for motion work.
+
+The wheel interface is provisional. The four-screw carrier in this CAD and the single-shaft
+hub in the [wheel plan](../../docs/legs/wheel-change-plan.md) require different mounts.
+Follow [#24](https://github.com/Valpatel/gyropup/issues/24) for the hub measurements and
+clamp and [#116](https://github.com/Valpatel/gyropup/issues/116) for fit evidence.
 No complete leg is released for printing.
 
 [`../tools/robot_view.py`](../../tools/engineering/robot/robot_view.py) puts the whole robot together as it is drawn today: the P3 body, both five-bar legs

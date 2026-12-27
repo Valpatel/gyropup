@@ -21,7 +21,7 @@ A fictional playground. <a href="docs/program/physical-progress.md">Follow the r
 
 ## <a id="explore-gyropup"></a>What is it?
 
-A research robot designed to balance on two wheel-legs, with a foam-ball turret: CAD and simulation in the open.
+A research robot designed to balance on two [five-bar wheel-legs](hardware/cad/README.md), with a foam-ball turret.
 Explore the [browser playground](https://gyropup.com/designer/sim.html), the
 [design](docs/README.md#design-and-qualification) and [dated physical evidence](docs/program/physical-progress.md).
 

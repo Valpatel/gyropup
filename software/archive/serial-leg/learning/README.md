@@ -1,10 +1,16 @@
-# Gyropup RL
+# Archived serial-leg learning experiment
+
+**Retired.** This policy drives a knee on each side. The [current five-bar robot](../../../simulation/README.md)
+has passive knees. The following notes describe the original checkout, commands and CPU model at the
+[archive boundary](../README.md). The recorded model and policy belong together.
+
+## Original training notes
 
 This folder trains a neural-network balance-and-drive controller for Gyropup with reinforcement learning (PPO). It
 runs thousands of simulated robots in parallel on the GPU and trains on the same robot model the CPU scenarios use.
 Any design file can be trained: the model is generated from `designs/<name>.json`.
 
-It is the "RL, step 1" path from [research/prior-art-toolchain.md](../../docs/research/prior-art-toolchain.md):
+It is the "RL, step 1" path from [research/prior-art-toolchain.md](../../../../docs/research/prior-art-toolchain.md):
 [mjlab](https://github.com/mujocolab/mjlab) (Isaac Lab's manager API on MuJoCo Warp), starting from
 [mjlab_upkie](https://github.com/MarcDcls/mjlab_upkie). Upkie has exactly Gyropup's joints: hip, knee and a driven
 wheel on each leg.
