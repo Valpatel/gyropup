@@ -1,5 +1,10 @@
 # Wheel change plan: air-tyre hub motors (issue #18)
 
+The [axle section and W1 worksheet](../research/wheel-interface/README.md) compare the current
+four-bolt interface with the selected single-shaft wheel. D69 is now recorded in
+[the decision log](https://github.com/Valpatel/gyropup/blob/dev/docs/program/decisions.yaml).
+The proposal below preserves the original planning assumptions.
+
 Study: research/air-tyre-hub-wheels.md (the evidence). Primary wheel: a 10 in single-shaft hoverboard-class hub motor,
 10 x 2.125 pneumatic, 36 V 350 W, halls, D-shaft Ø16 / 13.5 flat x 76 mm, about 3.5 kg. Backup: the 8.5 in of the
 same family. Drivers stay the Flipsky 75100s. No mechanical brake. Stairs are out of v1; 35-40 mm lips by rolling.

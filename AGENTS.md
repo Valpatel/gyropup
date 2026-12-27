@@ -18,8 +18,9 @@ knees and a separately driven wheel at the closed apex. Check the actual joints,
 and closure on both sides. A working policy or a file named `default` is insufficient.
 Use [the current simulator](software/simulation/README.md) and its fresh output.
 The [serial leg](software/archive/serial-leg/README.md) is retired. Preserve historical
-artifacts as evidence of their own revision. Keep the provisional wheel interface
-separate from the leg topology.
+artifacts as evidence of their own revision. Use the [wheel section and intake check](docs/research/wheel-interface/README.md)
+to distinguish the four-bolt carrier from the D69 single-shaft wheel. The two
+hubs and the four purchased hip actuators have separate inventories.
 
 ## One shared website preview
 

@@ -13,7 +13,7 @@ Gyropup uses a **five-bar linkage** on each side. Two motors turn the upper arms
 body. Both knees pivot freely and the lower links meet at the driven wheel. A model with
 one driven hip and one driven knee per side belongs to a retired experiment. When checking
 a replay, look for the two closed loops as well as the motor count. Check the
-[RS-04 fit record](../legs/rs04-mounting-fit.md) and [wheel plan](../legs/wheel-change-plan.md)
+[RS-04 fit record](../legs/rs04-mounting-fit.md) and [wheel section](../research/wheel-interface/README.md)
 before inferring anything about a particular mount.
 
 ## Reading order
