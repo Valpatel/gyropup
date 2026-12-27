@@ -1,19 +1,14 @@
-// The Gyropup simulator page: the robot built from any design, posed live, with eyes, telemetry and (when a physics run
-// exists for the design) a replay of it. Parts and dimensions come from the design file and the catalog, so swapping a
-// motor or a battery in the designer changes what you see here.
+// Current five-bar robot and independent bench. Only a matching activity can start a replay.
 import * as THREE from 'three';
 import { createStage } from './kit/stage.js';
 import { mountAppNav } from './kit/appnav.js';
 import { section, slider, chips, readouts, toggle, collapsiblePanel, overlayInsets } from './kit/panel.js';
-import { buildRobot, kneeFor } from './robot3d.js';
 import { buildRobotV2 } from './robot_v2.js';
 import { robotIdentity } from './robot_identity.js';
-import { PUBLIC_DESIGNS, LEGACY_DESIGN, LEGACY_UNAVAILABLE, resolvePublicDesign } from './sim_designs.js';
-import { loadCadRig } from './cadrig.js';
+import { PUBLIC_DESIGNS, LEGACY_UNAVAILABLE, resolvePublicDesign } from './sim_designs.js';
 import { createEyes, eyesGlyph } from './character/eyes.js';
 import { INTRO, DEFAULT_INTRO } from './character/lines.js';   // spoken lines: one source with their voice clips
 import { BALL, BALL_SPIN, ballMesh, createBalls, TILT_STOPS, setTiltStops } from './turret3d.js';
-import { evaluate, indexCatalog, legPose, effectiveDesign, resolvePart } from './model.js';
 import { createSfx } from './sfx.js';
 import { createRobotActions } from './robot_actions.js';
 import { createLoadingStatus } from './kit/loading.js';
@@ -24,24 +19,21 @@ const $ = (s) => document.querySelector(s);
 const dataReader = createDataReader(fetch);
 const legLimits = createLegLimits(); legLimits.load('../');
 const getJson = u => dataReader.json(u);
-const STORE = 'gyropup-design-v1';
 const startupMessage = text => { const message=$('#sim-startup .gp-loading-message'); if(message)message.textContent=text; };
 
 await mountAppNav({ root: '../', current: 'simulate' });
 const q = new URLSearchParams(location.search);
-startupMessage('Loading the parts catalogue…');
-const index = await getJson('../catalog/index.json');
-const catalog = indexCatalog(await Promise.all(index.files.map((f) => getJson(`../catalog/${f}`))));
-const materials = await getJson('../catalog/materials.json');
 try { setTiltStops(await getJson('../exports/turret/limits.json')); } catch { /* the CAD's stops as built into turret3d.js */ }
 // Public choices are separate from the preserved historical loaders and design data.
 const designs = PUBLIC_DESIGNS;
-const fromDesigner = null;
 
 const sel = $('#design-select');
 sel.innerHTML = [...new Set(designs.map((d) => d.group))].map((g) => `<optgroup label="${g}">`
   + designs.filter((d) => d.group === g).map((d) => `<option value="${d.file}"${d.available ? '' : ' disabled'}>${d.name}</option>`).join('') + '</optgroup>').join('');
-sel.value = q.get('design') && designs.some((d) => d.file === q.get('design')) ? q.get('design') : 'v2';
+// Resolve a bookmark before writing the select. A removed option cannot
+// carry its old value through a native select element.
+const requestedDesign = q.get('design') ?? 'v2';
+sel.value = resolvePublicDesign(requestedDesign);
 const runSel = $('#run-select');
 
 const eyes = createEyes({ iris: '#55e9ff' });
@@ -253,10 +245,10 @@ function leaveBench() {
 }
 
 async function loadDesign(value) {
-  // Guard the loader as well as the menu: disabled options can be restored by
-  // browser form state or dispatched programmatically, and old links still exist.
-  const legacyRequested = value === LEGACY_DESIGN;
-  value = resolvePublicDesign(value);
+  // An old link or restored form must not load the serial mechanism.
+  const requested = value;
+  value = resolvePublicDesign(requested);
+  const legacyRequested = value !== requested;
   sel.value = value;
   unavailableDesign.dismiss();
   const showUnavailable = () => {
@@ -273,17 +265,8 @@ async function loadDesign(value) {
   if (value === 'turret-box') { await enterBench(request,token); return; }
   // Build each hardware view once; leave the current activity and conversation running while it loads.
   if (!robotCache.has(value)) robotCache.set(value, (async () => {
-    const v2 = value === 'v2';
-    const design = v2 ? { name: 'Gyropup v2 (five-bar)' } : value === '@designer' ? fromDesigner : await getJson(`../${value}`);
-    let robot;
-    if (v2) robot = await buildRobotV2('../', { eyes });
-    else {
-      let mech = null;
-      try { const ml = await getJson('../exports/mech-layout.json'); if (ml.design === value) mech = ml; } catch { /* no CAD yet */ }
-      const cad = value === '@designer' ? null : await loadCadRig('../', value);
-      robot = buildRobot(design, catalog, { eyes, mech, cad });
-    }
-    return { design, v2, summary:null, robot, result: v2 ? null : evaluate(design, catalog, materials) };
+    const robot = await buildRobotV2('../', { eyes });
+    return { design: { name }, v2:true, summary:null, robot, result:null };
   })());
   let next;
   try { next = await robotCache.get(value); }
@@ -335,7 +318,6 @@ async function loadDesign(value) {
 // ---- replays of physics runs (exports/sim/<design>/<scenario>.json)
 async function listRuns(value, request, token) {
   runSel.innerHTML = '<option value="">Drive & play (current robot)</option>';
-  if (value === '@designer') return true;
   const stem = value.split('/').pop().replace(/\.json$/, '');
   try {
     // Metadata has its own retry path; do not cache a malformed list with usable geometry.
@@ -672,28 +654,15 @@ function stopReplay() {
 }
 
 function renderSummary() {
-  if (state.v2) {
-    const i = state.robot.info, sm = state.summary,identity=robotIdentity(state.robot);
-    $('#summary').innerHTML = `<h2 class="fold" title="Show or hide the details">Gyropup v2 (five-bar)<span class="chev"></span></h2>`
-      + `<div class="hud-readouts">`
-      + [identity.massRow, ['legs', `five-bar, 2 x RS-04 each, ${Math.round(i.hMin)}-${Math.round(i.hMax)} mm`],
-         ['track', `${Math.round(i.trackMM)} mm`], ['recorded physics', sm ? `${sm.passed}/${sm.total} earlier scenarios pass` : 'reports unavailable'],
-         ['top deck', identity.deck],['body',identity.body],['moving components',identity.movingCoverage]]
-        .map(([k, v]) => `<div class="r"><span>${k}</span><b>${v}</b></div>`).join('') + '</div>';
-    $('#summary .fold').onclick = () => { $('#summary').classList.toggle('min'); };
-    tele.set([['model',identity.body],identity.massRow]);
-    return;
-  }
-  const r = state.result, d = state.design;
-  $('#summary').innerHTML = `<h2 class="fold" title="Show or hide the details">${d.name ?? 'Gyropup'}<span class="chev"></span></h2>`
+  const i = state.robot.info, sm = state.summary,identity=robotIdentity(state.robot);
+  $('#summary').innerHTML = `<h2 class="fold" title="Show or hide the details">Gyropup v2 (five-bar)<span class="chev"></span></h2>`
     + `<div class="hud-readouts">`
-    + [['mass', state.modelMass ? `${state.modelMass.toFixed(1)} kg (with the CAD parts)` : `${r.mass.total_kg.toFixed(1)} kg (estimate)`], ['chassis & actuators', `$${Math.round(r.cost.chassis_actuators_usd).toLocaleString()}`],
-       ['leg torque margin', r.legs.peak_margin ? `${r.legs.peak_margin.toFixed(1)}×` : '—'],
-       ['lean it can catch', r.wheels.catch_lean_deg ? `${r.wheels.catch_lean_deg.toFixed(0)}°` : '—'],
-       ['runtime', r.power.runtime_min ? `${Math.round(r.power.runtime_min)} min` : '—'],
-       ['checks', `${r.checks.filter((c) => c.level === 'fail').length} problems · ${r.checks.filter((c) => c.level === 'warn').length} warnings`]]
+    + [identity.massRow, ['legs', `five-bar, 2 x RS-04 each, ${Math.round(i.hMin)}-${Math.round(i.hMax)} mm`],
+       ['track', `${Math.round(i.trackMM)} mm`], ['recorded physics', sm ? `${sm.passed}/${sm.total} earlier scenarios pass` : 'reports unavailable'],
+       ['top deck', identity.deck],['body',identity.body],['moving components',identity.movingCoverage]]
       .map(([k, v]) => `<div class="r"><span>${k}</span><b>${v}</b></div>`).join('') + '</div>';
   $('#summary .fold').onclick = () => { $('#summary').classList.toggle('min'); };
+  tele.set([['model',identity.body],identity.massRow]);
 }
 
 // ---- panel
@@ -889,27 +858,10 @@ function setDaylight(v) {
 }
 
 function telemetry(p) {
-  if (state.v2) {
-    const i = state.robot.info;
-    tele.set([['leg length', `${Math.round(p.legMM)} mm (hip line to axle)`], ['hip height', `${Math.round(p.hipHeightMM)} mm`],
-              ['wheel speed', `${Math.round(Math.abs(state.speed) / (i.wheelR / 1000) * 60 / (2 * Math.PI))} rpm`],
-              ['track width', `${Math.round(i.trackMM)} mm`], robotIdentity(state.robot).massRow]);
-    return;
-  }
-  const d = effectiveDesign(state.design, catalog), g = d.geometry, r = state.result;
-  const act = resolvePart(d.parts.leg_actuator, catalog);
-  const hip = p.hipHeightMM - g.wheel_diameter_mm / 2;
-  const lever = legPose(g.thigh_mm, g.shin_mm, p.kneeDeg).knee_lever;
-  const perLeg = (r.mass.supported_kg * 9.81) / 2;
-  const knee = (perLeg * lever) / 1000;
-  const rated = act?.specs?.rated_torque_nm;
-  const lvl = rated ? (knee > rated ? 'fail' : knee > 0.66 * rated ? 'warn' : 'ok') : '';
-  tele.set([
-    ['hip height', `${Math.round(p.hipHeightMM)} mm`], ['knee angle', `${p.kneeDeg.toFixed(0)}°`],
-    ['knee holding torque', `${knee.toFixed(1)} N·m${rated ? ` / ${rated} rated` : ''}`, lvl],
-    ['wheel speed', `${Math.round(Math.abs(state.speed) / (g.wheel_diameter_mm / 2000) * 60 / (2 * Math.PI))} rpm`],
-    ['track width', `${Math.round(state.robot.info.trackMM)} mm`],
-  ]);
+  const i = state.robot.info;
+  tele.set([['leg length', `${Math.round(p.legMM)} mm (hip line to axle)`], ['hip height', `${Math.round(p.hipHeightMM)} mm`],
+            ['wheel speed', `${Math.round(Math.abs(state.speed) / (i.wheelR / 1000) * 60 / (2 * Math.PI))} rpm`],
+            ['track width', `${Math.round(i.trackMM)} mm`], robotIdentity(state.robot).massRow]);
 }
 
 // ---- laser and flywheels: switch with sound
@@ -1235,7 +1187,7 @@ paintRobotActions();
 window.__sim = { state, stage, eyes, gun, demo, sfx, balls, command, tiltLimitDeg: (pan = gun.pan) => tiltLimit(pan) * 180 / Math.PI, get gamepad() { return gamepad; }, get talk() { return talk; }, get props() { return propMeshes; }, get liveTargets() { return liveTargetMotion; }, setHeight: (v) => { state.height = v; sh.set(v); }, bench: () => bench };
 sel.onchange = () => loadDesign(sel.value);
 runSel.onchange = () => { stopDemoAutomation(); if (!runSel.value) takeControl(); else startReplay(runSel.value); };
-await loadDesign(sel.value);
+await loadDesign(requestedDesign);
 // Gyropup's voice: speech bubbles over its head, spoken lines, a talk dock (character/talk.js)
 try {
   talk = (await import('./character/talk.js')).mountTalk({ stage, eyes, audio: { enabled: sfx.enabled, volume: sfx.volume }, getHead: () => state.robot?.turret?.group ?? state.robot?.base });
@@ -1290,7 +1242,7 @@ if (q.get('fov') === '1') { gun.showFov = true; fovToggle.checked = true; if (st
 // Only explicit run links show historical physics. Fresh visits demonstrate the current robot live.
 const runName = q.get('run') ?? 'none';
 const runKey = `${sel.value.split('/').pop().replace(/\.json$/, '')}/${runName}`;
-if (q.get('design') !== LEGACY_DESIGN && runName !== 'none' && sel.value !== '@designer' && !state.bench && [...runSel.options].some((o) => o.value === runKey)) {
+if (requestedDesign === sel.value && runName !== 'none' && !state.bench && [...runSel.options].some((o) => o.value === runKey)) {
   const key = runKey;
   runSel.value = key;
   await startReplay(key);

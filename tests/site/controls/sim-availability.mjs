@@ -22,18 +22,20 @@ export async function checkPublicAvailability({ page, base, out, engine }) {
     await page.goto(url, { waitUntil: 'networkidle' });
     await current('default current robot');
     const legacy = page.locator('#design-select option[value="designs/default.json"]');
-    assert.equal(await legacy.isDisabled(), true);
-    assert.match(await legacy.textContent(), /v1.*unavailable/);
-    // Simulate browser-restored form state: a disabled option is not a loader capability.
+    assert.equal(await legacy.count(), 0, 'No retired option in the public list');
+    // Simulate a browser extension restoring the old disabled form option.
     await page.evaluate(() => {
       localStorage.setItem('gyropup-design-v1', JSON.stringify({ name: 'Saved v1', file: 'designs/default.json' }));
       const select = document.querySelector('#design-select');
+      const stale = new Option('Saved v1', 'designs/default.json');
+      stale.disabled = true;
+      select.add(stale);
       select.value = 'designs/default.json'; select.dispatchEvent(new Event('change', { bubbles: true }));
     });
     await current('restored disabled value is rejected');
     const notice = page.locator('#sim-design-unavailable');
     await notice.waitFor({ state: 'visible' });
-    assert.match(await notice.textContent(), /v1 is unavailable.*current Gyropup/);
+    assert.match(await notice.textContent(), /serial.*retired.*five-bar/i);
     await notice.getByRole('button', { name: 'Keep playing' }).click();
     await notice.waitFor({ state: 'hidden' });
     await page.reload({ waitUntil: 'networkidle' });
@@ -59,8 +61,13 @@ export async function checkPublicAvailability({ page, base, out, engine }) {
     await current('forward cannot activate v1');
     assert.equal(new URL(page.url()).searchParams.get('design'), 'designs/default.json');
     await notice.waitFor({ state: 'visible' });
-    assert.equal(requests.some(path => path === '/designs/default.json' || path === '/exports/links/manifest.json' || /^\/exports\/sim\/(default|v2)\/drive\.json$/.test(path)), false,
-      'Public rejection does not fetch legacy design/rig or silently substitute a recorded drive');
+    // The earlier short name must not reinterpret a serial activity as a v2 recording.
+    await page.goto(url.replace('run=none', 'design=v1&run=drive'), { waitUntil: 'networkidle' });
+    await current('short v1 bookmark also rejects the retired activity');
+    await notice.waitFor({ state: 'visible' });
+    assert.equal(requests.some(path => path === '/designs/default.json' || path.startsWith('/exports/links/')
+      || path.startsWith('/exports/sim/default/') || path === '/exports/sim/v2/drive.json'), false,
+      'Public rejection does not fetch a retired file or silently substitute another recording');
     return { cases, requests };
   } finally { page.off('request', request); }
 }

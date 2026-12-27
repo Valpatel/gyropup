@@ -80,6 +80,65 @@ test('authored content navigation survives Markdown while site chrome stays remo
   }
 });
 
+test('the CAD directory leads with the five-bar and separates past studies in both formats', async () => {
+  for (const ext of ['html', 'md']) {
+    const page = await read('cad/index.'+ext);
+    const {document} = parseHTML(ext === 'md' ? marked.parse(page) : page);
+    const content = [...document.querySelectorAll('h1,h2,a')];
+    const at = name => content.findIndex(el => el.textContent.trim() === name);
+    const heading = at('Five-bar CAD');
+    const split = at('Retired serial study');
+    assert.ok(heading >= 0 && split > heading, ext);
+    for (const file of ['fivebar.py','build_leg.py']) {
+      const first = content.findIndex(el => el.getAttribute('href')?.endsWith(file));
+      assert.ok(first > heading && first < split, ext+' '+file);
+    }
+    for (const file of ['build.py','leg.py','cables.py','studies.py']) {
+      const href = ext === 'md' ? 'https://gyropup.com/cad/'+file : file;
+      const matches = content.map((el,i) => el.getAttribute('href') === href ? i : -1).filter(i => i >= 0);
+      assert.equal(matches.length, 1, ext+' '+file);
+      assert.ok(matches[0] > split, ext+' '+file);
+    }
+  }
+});
+
+test('the serial leg stays out of asset directories and generated discovery', async () => {
+  const old = ['hardware/designs/default.json','hardware/exports/sim/default','hardware/exports/links'];
+  const files = execFileSync('git', ['ls-files','-z','--',...old], {cwd:root}).toString().split('\0').filter(Boolean);
+  for (const source of old) assert.ok(files.some(f => f === source || f.startsWith(source+'/')), source);
+  for (const file of files) {
+    assert.equal(publicForSource(file), null, file);
+    await assert.rejects(stat(path.join(out, file.slice('hardware/'.length))), {code:'ENOENT'}, file);
+  }
+  for (const dir of ['exports/links', 'exports/sim/default']) {
+    await assert.rejects(stat(path.join(out, dir)), {code:'ENOENT'}, dir);
+  }
+  for (const key of ['designs/index','exports/index','exports/sim/index']) {
+    for (const extension of ['html','md']) {
+      const page = await read(key+'.'+extension);
+      assert.doesNotMatch(page, /(?:href=["']|\]\()(?:https:\/\/gyropup\.com)?(?:\/designs\/default\.json|\/exports\/(?:sim\/default|links)\/|(?:\.\/)?(?:default\.json|default\/|links\/))/);
+      if (key === 'designs/index') {
+        assert.match(page, /five-bar/i);
+        assert.match(page, /docs-agent-guide-md/);
+      }
+    }
+  }
+  for (const file of ['llms.txt','markdown-pages.json','site/models.json','sitemap.xml']) {
+    assert.doesNotMatch(await read(file), /(?:designs\/default\.json|exports\/sim\/default\/|exports\/links\/)/, file);
+  }
+  // Keep the hardware tree byte-pinned. Current instructions are authored
+  // with the simulator, including the guide at the old snapshot URL.
+  for (const [source, dest] of [['design-selection.md','designs/README.md'],['snapshots.md','exports/sim/README.md']]) {
+    assert.equal(publicForSource('software/simulation/'+source),dest);
+    assert.equal(await read(dest),await readFile(path.join(root,'software/simulation',source),'utf8'));
+  }
+  assert.equal(publicForSource('hardware/exports/sim/README.md'),null);
+  const current = JSON.parse(await read('exports/sim/v2/summary.json'));
+  assert.equal(current.design, 'v2');
+  assert.ok(current.scenarios.stand);
+  assert.ok(JSON.parse(await read('exports/sim/turret_box/manifest.json')).parts.length > 0);
+});
+
 test('public entry guides and directory links resolve while unpublished sources stay excluded', async () => {
   const discovery = await read('llms.txt');
   // Simulated tracked candidates exercise the exact map used by copy, docs,

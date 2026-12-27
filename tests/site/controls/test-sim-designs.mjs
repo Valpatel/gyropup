@@ -1,12 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { PUBLIC_DESIGNS, LEGACY_DESIGN, LEGACY_UNAVAILABLE, resolvePublicDesign } from '../../../software/site/designer/sim_designs.js';
+import { spawnSync } from 'node:child_process';
+import { publicForSource } from '../../../tools/site/source-layout.mjs';
+import { PUBLIC_DESIGNS, LEGACY_UNAVAILABLE, resolvePublicDesign } from '../../../software/site/designer/sim_designs.js';
 
-test('public availability keeps current robot and turret, disables v1', () => {
+const LEGACY_DESIGN = 'designs/default.json';
+
+test('public choices contain only the current robot and its independent bench', () => {
   assert.deepEqual(PUBLIC_DESIGNS.filter(d => d.available).map(d => d.file), ['v2', 'turret-box']);
-  assert.equal(PUBLIC_DESIGNS.find(d => d.file === LEGACY_DESIGN).available, false);
-  assert.match(LEGACY_UNAVAILABLE, /v1.*unavailable.*current Gyropup/);
+  assert.equal(PUBLIC_DESIGNS.some(d => d.file === LEGACY_DESIGN), false);
+  assert.match(LEGACY_UNAVAILABLE, /serial.*retired.*five-bar/i);
 });
 test('links and restored values cannot opt into the retired loader', () => {
   for (const value of [LEGACY_DESIGN, '@designer', 'v1', '../designs/default.json', '', null, undefined]) {
@@ -19,4 +23,29 @@ test('v1 design and procedural research source remain available', async () => {
   assert.ok(design.name);
   const source = await readFile(new URL('../../../software/site/designer/robot3d.js', import.meta.url), 'utf8');
   assert.match(source, /export function buildRobot/);
+});
+
+test('retired identities have no public mapping but adjacent designs still do', () => {
+  for (const source of ['hardware/designs/default.json', 'hardware/exports/sim/default/drive.mp4',
+                        'hardware/exports/sim/default/summary.json', 'hardware/exports/links/manifest.json',
+                        'hardware/exports/links/shin/part.stl']) {
+    assert.equal(publicForSource(source), null, source);
+  }
+  for (const path of ['exports/sim/v2/summary.json', 'exports/sim/turret_box/manifest.json',
+                       'exports/sim/default-other/preserved.json', 'exports/links-guide/diagram.svg',
+                       'designs/future.json']) {
+    assert.equal(publicForSource('hardware/' + path), path);
+  }
+});
+
+test('the historical layout estimator requires an explicit source file', () => {
+  const run = (...args) => spawnSync(process.execPath, ['tools/engineering/robot/derive.mjs', ...args],
+    {cwd: new URL('../../../', import.meta.url), encoding: 'utf8'});
+  const implicit = run();
+  assert.equal(implicit.status, 2);
+  assert.match(implicit.stderr, /five-bar/);
+  assert.equal(implicit.stdout, '');
+  const explicit = run('hardware/designs/default.json');
+  assert.equal(explicit.status, 0, explicit.stderr);
+  assert.ok(JSON.parse(explicit.stdout).mass.total_kg > 0);
 });
