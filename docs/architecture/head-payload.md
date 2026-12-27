@@ -20,4 +20,4 @@ This page is the contract between the two. The simulator holds the robot to it (
 | Reload | The dock pours counted balls into the hopper (D18; research/turret-launcher-study.md §8.4) | Gyropup sits down onto the dock, so the hopper's fill flap sits at a repeatable height and position |
 
 Changes to these numbers are made here and in `designs/*.json` (`head_payload`), then the suite is re-run
-(`tools/simulate.py --all`).
+with the [five-bar runner](https://github.com/Valpatel/gyropup/blob/dev/software/simulation/README.md).

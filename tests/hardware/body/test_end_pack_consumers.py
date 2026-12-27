@@ -128,12 +128,13 @@ def candidate_builder(v2, calls, *, model='different/model.xml'):
             file = root/name; file.parent.mkdir(parents=True, exist_ok=True); file.write_text('explicit non-native fixture')
         if not Path(model).is_absolute() and '..' not in Path(model).parts:
             file = root/model; file.parent.mkdir(parents=True, exist_ok=True); file.write_text('not MJCF: fixture only')
-        return {'files': files, 'design': 'fixture', 'name': 'Explicit non-native fixture', 'total_mass_kg': 1.,
+        return {'files': files, 'kind': 'fivebar', 'design': 'fixture', 'name': 'Explicit non-native fixture', 'total_mass_kg': 1.,
                 'mass_reconciles': True, 'estimates': ['fixture only'], 'wheel_motor': {'peak_nm': 10.}}
     return build
 
 
-def test_actual_simulate_cli_propagates_fresh_output_and_returned_paths(tmp_path):
+@pytest.mark.parametrize("flags", [[], ["--v2"]])
+def test_actual_simulate_cli_propagates_fresh_output_and_returned_paths(tmp_path, flags):
     v2 = actual_v2_helpers(); calls, runs = [], []
     v2.build = candidate_builder(v2, calls)
     scenarios = stub('software.simulation.scenarios', SCENARIOS={'stand': object()}, recoil_scenario=forbidden,
@@ -142,12 +143,13 @@ def test_actual_simulate_cli_propagates_fresh_output_and_returned_paths(tmp_path
                          'software.simulation.model': stub('software.simulation.model', build=forbidden)}):
         sim = load('end_pack_simulate_control', 'tools/engineering/robot/simulate.py')
         root = tmp_path/'candidate'
-        with patch.object(sys, 'argv', ['simulate', '--v2', '--out', str(root), '--only', 'stand', '--video']), \
+        with patch.object(sys, 'argv', ['simulate', *flags, '--out', str(root), '--only', 'stand', '--video']), \
              patch.dict('os.environ', {'GYROPUP_EXPORTS': str(ROOT/'hardware/exports')}):
             assert sim.main() == 1  # fake failing scenario remains failing
         assert calls == [root]
         assert runs == [(root/'different/model.xml', {'video': root/'scenarios/stand.mp4'})]
         summary = json.loads((root/'scenarios/summary.json').read_text())
+        assert summary['kind'] == 'fivebar'
         assert summary['passed'] == 0 and summary['physical_test'] is False
         assert summary['model_files']['rig_manifest'] == 'different/rig/manifest.json'
         assert (root/'evidence/body/sim-v2.json').is_file()
@@ -156,6 +158,25 @@ def test_actual_simulate_cli_propagates_fresh_output_and_returned_paths(tmp_path
         with patch.object(sys, 'argv', ['simulate', '--v2']), pytest.raises(SystemExit) as failure:
             sim.main()
         assert failure.value.code == 2
+
+
+@pytest.mark.parametrize('kind', [None, 'serial'])
+def test_simulate_rejects_wrong_mechanism_before_scenarios(tmp_path, kind):
+    v2 = actual_v2_helpers()
+    v2.build = lambda out: {'kind': kind}
+    scenarios = stub('software.simulation.scenarios', SCENARIOS={'stand': object()}, recoil_scenario=forbidden, run=forbidden)
+    with module_doubles({'software.simulation.robot_v2': v2, 'software.simulation.scenarios': scenarios}):
+        sim = load('retired_simulate', 'tools/engineering/robot/simulate.py')
+        with pytest.raises(ValueError, match='five-bar model'):
+            sim.simulate(out=tmp_path/'candidate')
+        for kwargs in ({'design': Path('default.json')}, {'v2': False}):
+            with pytest.raises(ValueError, match='archived'):
+                sim.simulate(out=tmp_path/'candidate', **kwargs)
+        for arg in ('default.json', '--all'):
+            with patch.object(sys, 'argv', ['simulate', arg, '--out', str(tmp_path/'candidate')]), pytest.raises(SystemExit) as failure:
+                sim.main()
+            assert failure.value.code == 2
+        assert not (tmp_path/'candidate').exists()
 
 
 @pytest.mark.parametrize('bad', ['../historical/model.xml', '/outside/model.xml', 'missing/model.xml'])
