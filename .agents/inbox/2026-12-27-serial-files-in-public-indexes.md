@@ -37,3 +37,25 @@ stable. Apply the site policy in `site-files.mjs` before copying, indexing
 or resolving links. The site builder itself is a declared input to the
 guide posters, so record an actual capture on reviewed source even when
 no change to the resulting pixels is expected.
+
+On 2026-12-27 the portal test counted 39 retired CAD originals as missing.
+Reconcile the complete tree at the served revision before checking public
+links. Of 1,380 originals, 604 have model links, 512 belong to guides, 224
+are display assets, one is prepared and 39 are archived. Pin that last tree
+independently. Check all 39 paths and the former index for HTTP 404.
+
+At `858d1ba0` the portal passed this inventory and exposed a stale reel.
+A new capture no longer loaded four retired designer modules. Compare the
+required set against the actual dependencies and reject recorded archived
+responses. Test source and served hashes separately. Changing only the
+served leg-limits hash passed the first correction at `ccc07e62`.
+
+```sh
+npm run test:highlight-media
+# a893c89b with its candidate media, 29 tests passed
+# full check against 480 original frames also rejected all 33 controls
+```
+
+The [capture record](../../docs/validation/landing-highlights.md) separates
+browser and encoder revisions. Keep the engineering studies tied to their
+original runs even when the public import graph changes.

@@ -8,7 +8,7 @@
     "seconds": 22,
     "audio": false
   },
-  "source_revision": "59f20f625fe1b8d0f321aa6231b64a0d810afaa0",
+  "source_revision": "a893c89b6960bf19468330bcce3a722b5cd81076",
   "source_hashes": {
     "hardware/__init__.py": "d6ddd9ce4ef273b82f43f315f09d11db1224f2b8298c9b0b3ea7dafb97280ba0",
     "hardware/cad/__init__.py": "d6ddd9ce4ef273b82f43f315f09d11db1224f2b8298c9b0b3ea7dafb97280ba0",
@@ -424,7 +424,6 @@
     "software/site/assets/robot-current/meshes/turret_plate_nuts.stl": "1d18880c0730c92495418322356bc37b84a7cdc4061ed7a71c9bcaa896f180f4",
     "software/site/assets/theme.css": "2495f47062a72293aeb029a17961546eefc39f242d681e9ff7d0a119c79986c5",
     "software/site/assets/theme.js": "55be43b5feb7f737dbabcc4987af243a74547f760073a05a8457c0d3e1496fb1",
-    "software/site/designer/cadrig.js": "a2cb4029ef786e0793c5eb0018e0aa8d919d829bde8c5d378c1b1480c457faaf",
     "software/site/designer/character/eyes.js": "3348578a121b75ab7425c3b6591e864b41b09512e67b642832e6c6b683d2e11b",
     "software/site/designer/character/lines.js": "f8ed47cb08ed12fa508830a4143d49400bf3b245002d5d29f547f844ad75a613",
     "software/site/designer/character/pronounce.js": "f020b66cdd10b9b78e9902df7e37c1bdc36f68faac8856215bc5d61569296cd1",
@@ -452,12 +451,9 @@
     "software/site/designer/kit/vendor/fonts/inter.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
     "software/site/designer/kit/vendor/fonts/jetbrains-mono.woff2": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
     "software/site/designer/kit/vendor/three/addons/controls/OrbitControls.js": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064",
-    "software/site/designer/kit/vendor/three/addons/geometries/RoundedBoxGeometry.js": "d20aeaf7077c459a8d952d215738d7b44fba028440bb862d84b622a34f0c80bb",
     "software/site/designer/kit/vendor/three/addons/loaders/STLLoader.js": "896d006a48b8f125385a485ccae154dadee801a953f0b45ceffe7ddd8a29ca93",
     "software/site/designer/kit/vendor/three/three.module.min.js": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
     "software/site/designer/leg_limits.js": "81fd036758493d9f8a80a9ccc4c0986868a32dde1e3f4641dad82204ebb27d70",
-    "software/site/designer/model.js": "2d655315f9d2acc9e1d02292c1225bd447528cbe64c2e3d737ab6f0b51d771a5",
-    "software/site/designer/robot3d.js": "ca84400fbeed7953d033b93e0f0bfcd7fbec393331930f57e54c8d49df96f194",
     "software/site/designer/robot_actions.css": "8c42900dc9001bd08877f5781eca5efe69ef3b2d1b5973ca90497f40f720b2fc",
     "software/site/designer/robot_actions.js": "edb5f4866e2d46fe8beb11301810ad9468660fd66587969c276e432e43530afd",
     "software/site/designer/robot_current_source.js": "5d329540b33fe01e9681d40a984538e6a04fd5623b461a5c6a95a7773feda3a4",
@@ -469,8 +465,8 @@
     "software/site/designer/sfx.js": "90db82703cb9d32c106992c1d67610056a319048d4030db77490642ce8c4dc55",
     "software/site/designer/sim-layout.css": "e2b76ffb77863adea51210749efb4e27641b8d8adc08bdc74608ff3da7173970",
     "software/site/designer/sim.html": "a70ed754168974b085e9e09de6b8672ac7b0d97ee5498a60195ef40fad5aa8c8",
-    "software/site/designer/sim.js": "ebc4f5024004417dfd893d1611ee1a1e1224284d6fb7856d468cfd2648924432",
-    "software/site/designer/sim_designs.js": "f96809302f296ca84b821e79f9c5d2cab41dab5bfa409fe0d2cc640f81e63635",
+    "software/site/designer/sim.js": "7183cdda9ea4edb7caa869ddb99a506355f2208b472e582895f2331fd96822ff",
+    "software/site/designer/sim_designs.js": "067b1f3786ccc01da23fbde0dce2210e54182d764b4843754134d374810b4f8e",
     "software/site/designer/sim_gamepad.js": "6c4867ed61d50e17e8a1fab6ebc46529ff9849dcecfdaf6c7f49ebb41f27af9d",
     "software/site/designer/turret3d.js": "e44ccb972c7d370657c4464f4c596ef40d638b91c48b714f740ac6289d185bbb",
     "software/site/designer/turret_bench.css": "77d4ab36125c5df22db86fafdc10a6d21470cee86c5e4201e50a3df7d9e79dc8",
@@ -485,7 +481,7 @@
     "tools/engineering/robot/robot_view.py": "2008d1b935203110c5218bb1fa8e660a94c7100ee3ef4a20622d6fc23920e40f",
     "tools/evidence/manufacturing/retained_fit_history.py": "47b05f0211f49aadd244f4670157df8f2b01288968d2a6f0dd0eee4791e69709",
     "tools/evidence/media/capture-highlights.mjs": "21f072b03137649f4a1147ed378eac93d2bd3b0a562119f4dbbdf81a3726a7a0",
-    "tools/evidence/media/check-highlights.py": "e3cb4f98c98cd20a5c9ccf94388c692b23899e414338825e44f97772d2c39306",
+    "tools/evidence/media/check-highlights.py": "48e016d7b87e585e7fbaa447c9c4fd77e4a3db46174f25679e0d9f4c4242e903",
     "tools/evidence/media/encode-highlights.py": "0ce8144b69740fe74759e7f320bb3d8d828c679112db2f1508e3d9215df50618",
     "tools/site/assembly/export_robot_guide.py": "cc9559130762af1f80feb656ac775126dc4760e6f5afc99daa237315abb37d6a",
     "tools/site/assembly/robot_current_print_acceptance.py": "d55f92494a1cd05bf6b1f1803de45a871a0486fb772aedce45c0f15438ac28ce",
@@ -740,23 +736,23 @@
   ],
   "outputs": {
     "gyropup-highlights.mp4": {
-      "sha256": "dce90a8b07c664bcfdac6c3789f8fc2ca64cafea2e7e12c93092843f53dc3bb9",
-      "bytes": 1953450
+      "sha256": "d9d0c20e87f3c7a7d7312c7097218f67c810f2e8f18bc58af46d87210c155370",
+      "bytes": 1950432
     },
     "gyropup-highlights.webm": {
-      "sha256": "1d5143fdbe6d72d304d3e5f8f513c27752ae63cc1f21990488fc35586ebd0141",
-      "bytes": 1627962
+      "sha256": "d162dbeec003313a285bcfec9a202879d866b12a3f20e2c32f98289951be3328",
+      "bytes": 1622800
     },
     "gyropup-highlights.webp": {
-      "sha256": "6ceaaf78f35b842080b4fdf2c076949d71bf7d60000fc851d02a45aa812bc69d",
-      "bytes": 33108
+      "sha256": "ed07ba42a3e8be3e488b81c7d723d3883465bcf2c9080ca3b7879be445b69c09",
+      "bytes": 33044
     },
     "capture-receipt.json": {
-      "sha256": "a237409dbe49c6d233b3d7456bef7bfaf2131916862a415ca9cd9ade5da1857c",
-      "bytes": 259837
+      "sha256": "45d298e969b9d40b6dc053e78fc2083117b496f6345bba4d73c69887efdc35b3",
+      "bytes": 258853
     },
     "capture-frames.json": {
-      "sha256": "1279db2957d7214821ee8168ef0bcd5814b951de2dcd6c851d98f321e0c6f783",
+      "sha256": "3b171ce2d1e9c17281209f3bc14ad83a9ba900dc579017593ea6204ba1ff2740",
       "bytes": 100989
     }
   }

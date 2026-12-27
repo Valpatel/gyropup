@@ -1,5 +1,23 @@
 # Landing highlights reel
 
+## Five-bar site capture, 2026-12-27
+
+For [#332](https://github.com/Valpatel/gyropup/issues/332), the browser recorded
+480 frames and 365 inputs from `858d1ba0776b229c15dc6ad0793db4f1bc9a5a43`,
+assets `d4449a4dd3e641c9e49d`. The simulator no longer imports the four retired
+serial modules. The checker requires the 38 active designer modules, the leg
+limits and the current simulation summary. It checks both source and served
+hashes for the leg limits. The capture lists selected successful responses.
+It cannot establish whether the browser attempted other requests.
+
+The final encode and frame checks used `a893c89b6960bf19468330bcce3a722b5cd81076`.
+Both video files cover 22 seconds. The two three-second engineering inserts
+come from the earlier isolated leg and E1 studies. The whole-robot footage
+still shows a scripted demonstration. No new physical qualification follows
+from this edit.
+
+## Footage and engineering limits
+
 Issue [104](https://github.com/Valpatel/gyropup/issues/104) replaces the old
 target-practice snapshot with a 22-second edit of current browser footage and
 explicitly labelled engineering studies. The public turret model is shared by the landing character and simulator; the Orin bench adds its enclosure
