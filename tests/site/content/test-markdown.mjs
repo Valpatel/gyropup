@@ -269,3 +269,15 @@ test('Markdown routes have the right MIME types and preserve HTML, downloads, HE
     assert.equal(response.status, 404, route);
   }
 });
+
+test('five-bar source is discoverable and retired training files remain outside the site', async () => {
+  const archive = 'software/archive/serial-leg';
+  const files = execFileSync('git', ['ls-files', '-z', archive], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+  assert.ok(files.includes(archive + '/learning/results/trained_model/robot.xml'));
+  assert.ok(files.includes(archive + '/model.py'));
+  for (const file of files) assert.equal(publicForSource(file), null, file);
+  assert.equal(publicForSource('software/simulation/robot_v2.py'), 'sim/robot_v2.py');
+  const guide = await read('docs/agent-guide.md');
+  assert.match(guide, /five-bar linkage/);
+  assert.match(guide, /software\/simulation\/README\.md/);
+});

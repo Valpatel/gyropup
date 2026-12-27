@@ -27,6 +27,12 @@ For each side `l` and `r`, check these features in the generated XML before usin
 | Passive knees | `knee_f_*` and `knee_r_*` have no actuators |
 | Shared axle | `apex_*` connects the lower links at the wheel and `wheel_*` has its own drive |
 
-A successful simulation cannot qualify hardware. The wheel mount awaits measurements.
+The four [RS-04s](../../hardware/actuators/rs04/README.md) drive the two upper arms on each side.
+Follow [#8](https://github.com/Valpatel/gyropup/issues/8) for leg work and
+[#116](https://github.com/Valpatel/gyropup/issues/116) for fit evidence. The four-screw
+carrier in CAD and the [proposed single-shaft hub](../../docs/legs/wheel-change-plan.md)
+require different mounts. [#24](https://github.com/Valpatel/gyropup/issues/24) tracks the hub
+measurements and clamp. A successful simulation cannot qualify hardware.
+
 The [retired serial-leg experiment](../archive/serial-leg/README.md) has incompatible
 joints. Existing exports describe their recorded revisions only.
