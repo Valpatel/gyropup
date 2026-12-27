@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { publicForSource } from '../../../tools/site/source-layout.mjs';
-import { PUBLIC_DESIGNS, LEGACY_UNAVAILABLE, resolvePublicDesign } from '../../../software/site/designer/sim_designs.js';
+import { PUBLIC_DESIGNS, LEGACY_UNAVAILABLE, resolvePublicDesign, isPublicReplay, matchesFiveBarRecording } from '../../../software/site/designer/sim_designs.js';
 
 const LEGACY_DESIGN = 'designs/default.json';
 
@@ -48,4 +48,33 @@ test('the historical layout estimator requires an explicit source file', () => {
   const explicit = run('hardware/designs/default.json');
   assert.equal(explicit.status, 0, explicit.stderr);
   assert.ok(JSON.parse(explicit.stdout).mass.total_kg > 0);
+});
+
+
+test('only named recordings on the active five-bar are selectable', () => {
+  const state = {modelKey:'v2', bench:false, summary:{scenarios:{drive:{}}}};
+  assert.equal(isPublicReplay('v2/drive', state), true);
+  for (const key of ['default/drive','v2/../default/drive','v2/missing','v2/toString','v2/drive?x',null])
+    assert.equal(isPublicReplay(key, state), false, String(key));
+  for (const edit of [{bench:true},{summary:null},{modelKey:'designs/default.json'}])
+    assert.equal(isPublicReplay('v2/drive', {...state,...edit}), false);
+});
+
+test('all stored five-bar runs match their scenario and distinct leg joints, no serial run does', async () => {
+  const load = async name => JSON.parse(await readFile(new URL('../../../hardware/exports/sim/'+name+'.json', import.meta.url)));
+  const {scenarios} = await load('v2/summary');
+  assert.ok(Object.keys(scenarios).includes('drive'));
+  for (const name of Object.keys(scenarios)) {
+    const key = 'v2/'+name;
+    const run = await load(key);
+    assert.ok(matchesFiveBarRecording(key, run), key);
+    assert.equal(matchesFiveBarRecording(key+'-other', run), false);
+    run.qpos_layout.knee_f_r = run.qpos_layout.knee_r_r;
+    assert.equal(matchesFiveBarRecording(key, run), false);
+  }
+  const retired = await load('default/summary');
+  assert.ok(Object.keys(retired.scenarios).includes('drive'));
+  for (const name of Object.keys(retired.scenarios)) {
+    assert.equal(matchesFiveBarRecording('v2/'+name, await load('default/'+name)), false, name);
+  }
 });

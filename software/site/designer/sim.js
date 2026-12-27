@@ -5,7 +5,7 @@ import { mountAppNav } from './kit/appnav.js';
 import { section, slider, chips, readouts, toggle, collapsiblePanel, overlayInsets } from './kit/panel.js';
 import { buildRobotV2 } from './robot_v2.js';
 import { robotIdentity } from './robot_identity.js';
-import { PUBLIC_DESIGNS, LEGACY_UNAVAILABLE, resolvePublicDesign } from './sim_designs.js';
+import { PUBLIC_DESIGNS, LEGACY_UNAVAILABLE, resolvePublicDesign, isPublicReplay, matchesFiveBarRecording } from './sim_designs.js';
 import { createEyes, eyesGlyph } from './character/eyes.js';
 import { INTRO, DEFAULT_INTRO } from './character/lines.js';   // spoken lines: one source with their voice clips
 import { BALL, BALL_SPIN, ballMesh, createBalls, TILT_STOPS, setTiltStops } from './turret3d.js';
@@ -538,6 +538,10 @@ function validateRecording(run) {
 }
 
 async function startReplay(key) {
+  if (key && !isPublicReplay(key, state)) {
+    runSel.value = state.replay?.key ?? '';
+    return;
+  }
   const request = ++replayRequest;
   if (!key) { stopReplay(); return; }
   ++designRequest;
@@ -551,6 +555,7 @@ async function startReplay(key) {
     run = await runCache.get(key);
     // Validate every field used by scene construction before switching the robot presentation.
     validateRecording(run);
+    if (!matchesFiveBarRecording(key, run)) throw new Error('Recording does not match the five-bar selection');
   } catch (error) {
     runCache.delete(key);
     if (request === replayRequest) {

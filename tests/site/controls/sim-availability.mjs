@@ -21,6 +21,21 @@ export async function checkPublicAvailability({ page, base, out, engine }) {
   try {
     await page.goto(url, { waitUntil: 'networkidle' });
     await current('default current robot');
+    // The run selector is separately restorable even if the design is current.
+    for (const key of ['default/drive','v2/../default/drive','v2/unknown']) {
+      const selected = await page.evaluate(key => {
+        const selector = document.querySelector('#run-select');
+        const option = new Option('Saved replay', key);
+        selector.add(option);
+        selector.value = key;
+        selector.dispatchEvent(new Event('change', { bubbles:true }));
+        const value = selector.value;
+        option.remove();
+        return value;
+      }, key);
+      assert.equal(selected, '', 'reject restored recording before fetch: '+key);
+      await current('restored recording rejected: '+key);
+    }
     const legacy = page.locator('#design-select option[value="designs/default.json"]');
     assert.equal(await legacy.count(), 0, 'No retired option in the public list');
     // Simulate a browser extension restoring the old disabled form option.
@@ -66,7 +81,7 @@ export async function checkPublicAvailability({ page, base, out, engine }) {
     await current('short v1 bookmark also rejects the retired activity');
     await notice.waitFor({ state: 'visible' });
     assert.equal(requests.some(path => path === '/designs/default.json' || path.startsWith('/exports/links/')
-      || path.startsWith('/exports/sim/default/') || path === '/exports/sim/v2/drive.json'), false,
+      || path.startsWith('/exports/sim/default/') || path === '/exports/sim/v2/drive.json' || path === '/exports/sim/v2/unknown.json'), false,
       'Public rejection does not fetch a retired file or silently substitute another recording');
     return { cases, requests };
   } finally { page.off('request', request); }

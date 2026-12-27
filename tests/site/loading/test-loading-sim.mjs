@@ -86,24 +86,26 @@ try {
  await page.unroute('**/exports/sim/v2/targets.json');
  let recordingAttempts=0;
  await page.route('**/exports/sim/v2/drive.json',async r=>{
-  ++recordingAttempts;if(recordingAttempts>4){await r.continue();return;}
+  ++recordingAttempts;if(recordingAttempts>6){await r.continue();return;}
   const response=await r.fetch(),run=await response.json();
   if(recordingAttempts===1)run.frames.qpos=[];
   if(recordingAttempts===2)run.props=[{name:'broken',type:6,pos:[],quat:[1,0,0,0],size:[1,1,1],rgba:[1,1,1,1]}];
   if(recordingAttempts===3)run.movers=[{pivot:[0,0,0],axis:[],qpos:0,geoms:[]}];
   if(recordingAttempts===4)run.qpos_layout.ball_bad=run.frames.qpos[0].length-1;
+  if(recordingAttempts===5)run.qpos_layout={base_free:0,hip_l:7,knee_l:8,wheel_l:9,hip_r:10,knee_r:11,wheel_r:12};
+  if(recordingAttempts===6)run.scenario='stand';
   await r.fulfill({json:run});
  });
  await page.selectOption('#run-select','v2/drive');
- for(let attempt=1;attempt<=4;attempt++) {
+ for(let attempt=1;attempt<=6;attempt++) {
   await page.waitForFunction(()=>document.getElementById('sim-loading').dataset.state==='error');
   assert.equal(recordingAttempts,attempt);
   assert.equal(await page.evaluate(()=>window.__sim.state.robot.presentation.mode==='current'&&!window.__sim.state.replay),true);
   assert.equal(await identity(),true);
-  if(attempt<4){const next=page.waitForResponse(r=>r.url().endsWith('/exports/sim/v2/drive.json'));await retry.click();await(await next).finished();}
+  if(attempt<6){const next=page.waitForResponse(r=>r.url().endsWith('/exports/sim/v2/drive.json'));await retry.click();await(await next).finished();}
  }
  await retry.click();await page.waitForFunction(()=>window.__sim.state.replay?.key==='v2/drive');await hidden();
- assert.equal(recordingAttempts,5);
+ assert.equal(recordingAttempts,7);
  assert.equal(await identity(),true);
  await page.locator('#robot-actions [data-action=reload]').click();assert.equal(await page.evaluate(()=>window.__sim.state.replay),null);
  // A stalled model switch times out, preserving live play; Retry refetches all
