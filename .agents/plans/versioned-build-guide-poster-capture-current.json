@@ -1,13 +1,13 @@
 {
-  "visual_sha256": "18fad50b2184fcf16ca1958f3ca87c1e6d68536e0616f636d5ca34d9d0209478",
-  "source_commit": "84f8b9b91c4af99203005e5d976c3f58d3c8c355",
+  "visual_sha256": "cecfa7d14b002ad39d069a46982e4dccabac56b29de48003b59e6b0ed9e5b4f3",
+  "source_commit": "eb21435678180875661587bb036bbed9e75a96a8",
   "version": {
-    "revision": "84f8b9b91c4af99203005e5d976c3f58d3c8c355",
-    "assets": "ae6d9334d1c66995f39e",
+    "revision": "eb21435678180875661587bb036bbed9e75a96a8",
+    "assets": "3c2008d4490d0ddcb6d0",
     "history": true,
-    "built": "2026-11-11T10:05:01.368Z"
+    "built": "2026-12-27T22:49:07.681Z"
   },
-  "browser": "155.0.8059.39",
+  "browser": "158.0.8127.107",
   "session_notice_acknowledged": true,
   "render": {
     "capture": "actual preserved WebGL canvas PNG readback after applyStep(id,{mode:ghost,explode:1,frame:true})",
@@ -190,7 +190,7 @@
       ],
       "camera": [
         0.19624228600365423,
-        0.32668266789435924,
+        0.3266826678943592,
         0.3900038097517772
       ],
       "target": [
