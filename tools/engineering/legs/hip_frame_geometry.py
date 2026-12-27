@@ -62,7 +62,7 @@ def preserve_construction_failure(out, error):
     try:
         exports = {}
         for name in ('unfilleted-local', 'source-back', 'rounded-local', 'retained-base',
-                     'rounded-addition', 'raw-finished', 'finished-local'):
+                     'trimmed-backing', 'rounded-addition', 'raw-finished', 'finished-local'):
             if name not in error.foot_shapes:
                 continue
             target = out / (name + '.brep')

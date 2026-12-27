@@ -548,6 +548,145 @@ class HipFootBlendError(RuntimeError):
         self.foot_shapes = shapes
 
 
+def _foot_topology(shape, name, *, single=True):
+    """Reject unsafe operands, including a BRepCheck-valid self-intersection."""
+    from OCP.BOPAlgo import BOPAlgo_CheckerSI
+    from OCP.BRep import BRep_Tool
+    from OCP.TopTools import TopTools_ListOfShape
+
+    solids = shape.Solids()
+    if not solids or (single and len(solids) != 1) or not shape.isValid():
+        raise ValueError(f'{name} has invalid topology ({len(solids)} solids)')
+    if not shape.Shells() or not all(BRep_Tool.IsClosed_s(s.wrapped) for s in shape.Shells()):
+        raise ValueError(f'{name} has an open shell')
+    args = TopTools_ListOfShape()
+    args.Append(shape.wrapped)
+    check = BOPAlgo_CheckerSI()
+    check.SetArguments(args)
+    check.SetRunParallel(False)
+    check.SetNonDestructive(True)
+    check.Perform()
+    if check.HasErrors() or check.HasWarnings() or check.DS().Interferences().Size():
+        raise ValueError(f'{name} failed the self-interference check')
+    peak = max(BRep_Tool.Tolerance_s(t.wrapped)
+               for t in shape.Vertices() + shape.Edges() + shape.Faces())
+    # The source polygon is rounded to four decimal places in mm. Never
+    # increase a BREP tolerance to heal the shape or to accept a clearance.
+    if not math.isfinite(peak) or peak > 1e-4:
+        raise ValueError(f'{name} exceeds the backing polygon precision ({peak} mm)')
+    return {'valid': True, 'solids': len(solids), 'max_tolerance_mm': peak, 'interferences': 0}
+
+
+def _foot_volume(shape, estimates=None):
+    """Adaptive surface integration for differences of full-frame volumes."""
+    from OCP.BRepGProp import BRepGProp
+    from OCP.GProp import GProp_GProps
+
+    props = GProp_GProps()
+    error = BRepGProp.VolumeProperties_s(shape.wrapped, props, 1e-10)
+    volume = props.Mass()
+    if not 0 <= error <= 1e-10 or not math.isfinite(volume) or volume <= 0:
+        raise ValueError('Invalid or unconverged backing-foot volume')
+    if estimates is not None:
+        estimates.append(error)
+    return volume
+
+
+def _foot_empty(shape, message):
+    if not shape.isValid() or shape.Solids() or shape.Volume() != 0:
+        raise ValueError(message)
+
+
+def _foot_corner_edge(x, z, plane, radius, normal):
+    """Exact rational quarter circle. Keep the pole as a surface of revolution.
+
+    Rotating a native circle here can give a horn torus (major = minor
+    radius). The failed operand had 14 mm vertex tolerances at such a corner.
+    The middle pole is the tangent intersection, with weight cos(45 degrees).
+    """
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge
+    from OCP.Geom import Geom_BezierCurve
+    from OCP.TColgp import TColgp_Array1OfPnt
+    from OCP.TColStd import TColStd_Array1OfReal
+    from OCP.gp import gp_Pnt
+
+    nx, nz = normal
+    poles = TColgp_Array1OfPnt(1, 3)
+    poles.SetValue(1, gp_Pnt(x, plane - radius, z))
+    poles.SetValue(2, gp_Pnt(x, plane, z))
+    poles.SetValue(3, gp_Pnt(x + radius * nx, plane, z + radius * nz))
+    weights = TColStd_Array1OfReal(1, 3)
+    for i, weight in enumerate((1., math.sqrt(.5), 1.), 1):
+        weights.SetValue(i, weight)
+    return BRepBuilderAPI_MakeEdge(Geom_BezierCurve(poles, weights)).Edge()
+
+
+def _rounded_foot(footprint, low, plane, radius, shoulder):
+    """Construct the complete backing before restoring the cylindrical cut.
+
+    A quarter cylinder follows each straight source edge. Sweep the same
+    profile between successive outward normals at the convex corners.
+    shoulder is the real offset solid used by the contact-ownership check.
+    """
+    from cadquery.occ_impl.shapes import TOLERANCE
+    from OCP.BRep import BRep_Tool
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism, BRepPrimAPI_MakeRevol
+    from OCP.gp import gp_Ax1, gp_Dir, gp_Pnt, gp_Vec
+
+    if (not math.isfinite(radius) or radius <= 0 or low >= plane - radius
+            or len(footprint) < 3 or footprint != _hull(footprint)):
+        raise ValueError('Expected a full-depth backing and source convex hull')
+
+    def on_plane(face, y):
+        box = face.BoundingBox()
+        return max(abs(box.ymin - y), abs(box.ymax - y)) <= TOLERANCE
+
+    block = yslab(footprint, low, plane - radius).val()
+    faces = [f for f in block.Faces() if not on_plane(f, plane - radius)]
+    faces.extend(f for f in shoulder.Faces() if not on_plane(f, plane))
+    land, = [f for f in shoulder.Faces() if on_plane(f, plane)]
+    inner = (cq.Workplane('XZ', origin=(0, plane, 0)).polyline(footprint)
+             .close().offset2D(radius, kind='arc').val())
+    faces.append(cq.Face.makeFromWires(land.outerWire(), [inner]))
+
+    edges = list(zip(footprint, footprint[1:] + footprint[:1]))
+    normals = []
+    for (x, z), (ex, ez) in edges:
+        dx, dz = ex - x, ez - z
+        length = math.hypot(dx, dz)
+        normals.append((dz / length, -dx / length))
+    t = radius / math.sqrt(2.)
+    for i, ((x, z), (ex, ez)) in enumerate(edges):
+        nx, nz = normals[i]
+        px, pz = normals[i - 1]
+        turn = math.atan2(px * nz - pz * nx, px * nx + pz * nz)
+        if not 0 < turn < math.pi:
+            raise ValueError('Backing-foot corner must be strictly convex')
+        arc = cq.Edge.makeThreePointArc(
+            (x, plane - radius, z),
+            (x + nx * (radius - t), plane - radius + t, z + nz * (radius - t)),
+            (x + nx * radius, plane, z + nz * radius))
+        side = BRepPrimAPI_MakePrism(arc.wrapped, gp_Vec(ex - x, 0, ez - z)).Shape()
+        axis = gp_Ax1(gp_Pnt(x, plane, z), gp_Dir(0, -1, 0))
+        edge = _foot_corner_edge(x, z, plane, radius, (px, pz))
+        corner = BRepPrimAPI_MakeRevol(edge, axis, turn, True).Shape()
+        faces.extend((cq.Shape.cast(side), cq.Shape.cast(corner)))
+
+    shell = cq.Shell.makeShell(faces)
+    if (shell.ShapeType() != 'Shell' or not BRep_Tool.IsClosed_s(shell.wrapped)
+            or len(shell.Faces()) != len(faces)):
+        raise ValueError('Backing-foot construction did not close with every face')
+    return cq.Solid.makeSolid(shell)
+
+
+def _foot_motor_cuts(mx, plane, radius):
+    """Keep the existing protected void and trim the entire backing to R66."""
+    low = plane - STOP_EAR_BACK - 1
+    void = ycyl(STOP_EAR_CLEAR - STOP_EAR_FILLET, low, plane + 1, mx)
+    cut = ycyl(STOP_EAR_CLEAR, low, plane + radius + 1, mx)
+    return void.val(), cut.val()
+
+
 def _backing_foot_blend(web, back, uncut_back, footprint, plane_y, radius, motor_void, motor_cut):
     """Blend the sharp outer back/web contact, owned by the actual source-built back.
 
@@ -607,56 +746,66 @@ def _backing_foot_blend(web, back, uncut_back, footprint, plane_y, radius, motor
                         'centre_mm': list(samples[1].toTuple()), 'source_owner': 'backing-block outer side'})
     if len(selected) != len(footprint):
         raise ValueError('Full source polygon backing-foot contact was not selected')
-    try:
-        rounded = local.fillet(radius, selected)
-    except Exception as error:
-        raise HipFootBlendError(
-            {'radius_mm': radius, 'edges': records, 'shoulder_width_mm': width, 'shoulder_depth_mm': radius,
-             'status': 'FAILED_CONSTRUCTION; no candidate qualification'},
-            {'unfilleted-local': local, 'source-back': uncut_back.val()}) from error
-    if not rounded.isValid() or len(rounded.Solids()) != 1:
-        raise ValueError('Backing-foot blend did not produce one valid solid')
-    removed, fillet_added = local.cut(rounded), rounded.cut(local)
-    if removed.Solids() or removed.Volume() != 0:
-        raise ValueError('Backing-foot blend removed retained supported material')
-    if fillet_added.Volume() <= 0:
-        raise ValueError('Backing-foot blend added no material')
-    # Retain only the rounded shoulder addition; restore the original 66 mm
-    # backing cut before union, independently of the smaller protected void.
-    added = rounded.cut(uncut_back.val()).cut(motor_cut)
-    intrusion = added.intersect(motor_void)
-    if intrusion.Solids() or intrusion.Volume() != 0:
-        raise ValueError('Backing-foot blend enters the retained motor-clearance region')
-    raw = finished = None
+    shapes = {'unfilleted-local': local, 'source-back': uncut_back.val(), 'retained-base': joined}
     join_state = {}
+    stage = 'rounded backing'
     try:
-        raw = joined.fuse(added)
-        join_state['before_refinement'] = {'valid': raw.isValid(), 'solids': len(raw.Solids())}
-        # Match Workplane.union's normal same-domain refinement; validity and
-        # complete finished-material/interface checks are still mandatory.
+        low = uncut_back.val().BoundingBox().ymin
+        rounded = _rounded_foot(footprint, low, plane_y, radius, shoulder.val())
+        shapes['rounded-local'] = rounded
+        _foot_topology(rounded, stage)
+        _foot_empty(local.cut(rounded), 'Backing-foot blend removed supported material')
+        estimates = []
+        fillet_added = _foot_volume(rounded, estimates) - _foot_volume(local, estimates)
+        if not math.isfinite(fillet_added) or fillet_added <= 0:
+            raise ValueError('Backing-foot blend added no material')
+
+        # Carry the complete backing through the original cylindrical cut.
+        # Subtracting its coincident source first created an invalid thin shell.
+        stage = 'full-depth motor cut'
+        bounds = motor_cut.BoundingBox()
+        if bounds.ymin >= low or bounds.ymax <= plane_y + radius:
+            raise ValueError('Motor cut does not span the complete backing')
+        support = rounded.cut(motor_cut)
+        shapes['trimmed-backing'] = support
+        _foot_topology(support, stage)
+        _foot_empty(support.intersect(motor_cut), 'Backing-foot cut left material inside the motor cylinder')
+
+        stage = 'post-blend rejoin'
+        raw = joined.fuse(support)
+        shapes['raw-finished'] = raw
+        join_state['before_refinement'] = _foot_topology(raw, 'Raw rejoin')
         finished = raw.clean()
-        join_state['after_refinement'] = {'valid': finished.isValid(), 'solids': len(finished.Solids())}
-        state = join_state['after_refinement']
-        if not state['valid']:
-            raise ValueError(f"Backing-foot rejoin is invalid after refinement (solids={state['solids']})")
-        if state['solids'] != 1:
-            raise ValueError(f"Backing-foot rejoin has {state['solids']} solids after refinement; expected one")
+        shapes['finished-local'] = finished
+        join_state['after_refinement'] = _foot_topology(finished, 'Refined rejoin')
+
+        stage = 'retained material and shoulder bounds'
+        removed = joined.cut(finished)
+        _foot_empty(removed, 'Backing-foot rejoin removed retained material')
+        added = finished.cut(joined)
+        shapes['rounded-addition'] = added
+        _foot_topology(added, 'Net shoulder growth', single=False)
+        gain = _foot_volume(added, estimates)
+        balance = _foot_volume(finished, estimates) - _foot_volume(joined, estimates) - gain
+        if abs(balance) > 1e-3:
+            raise ValueError('Backing-foot rejoin has inconsistent volume')
+        envelope = (cq.Workplane('XZ', origin=(0, plane_y + radius, 0))
+                    .polyline(footprint).close().offset2D(width, kind='arc').extrude(2 * radius).val())
+        _foot_empty(added.cut(envelope), 'Backing-foot growth escaped the shoulder')
+        intrusion = added.intersect(motor_void)
+        _foot_empty(intrusion, 'Backing-foot blend enters the retained motor-clearance region')
     except Exception as error:
-        shapes = {'unfilleted-local': local, 'source-back': uncut_back.val(),
-                  'rounded-local': rounded, 'retained-base': joined, 'rounded-addition': added}
-        if raw is not None:
-            shapes['raw-finished'] = raw
-        if finished is not None:
-            shapes['finished-local'] = finished
         raise HipFootBlendError(
-            {'radius_mm': radius, 'edges': records, 'stage': 'post-blend rejoin',
+            {'radius_mm': radius, 'edges': records, 'stage': stage,
              'shoulder_width_mm': width, 'shoulder_depth_mm': radius, 'join_state': join_state,
              'status': 'FAILED_CONSTRUCTION; no candidate qualification'}, shapes) from error
     return cq.Workplane(obj=finished), {'radius_mm': radius, 'edges': records,
                                       'shoulder_land_mm': STOP_FOOT_LAND, 'shoulder_width_mm': width,
-                                      'shoulder_depth_mm': radius, 'fillet_added_mm3': fillet_added.Volume(),
+                                      'shoulder_depth_mm': radius, 'fillet_added_mm3': fillet_added,
                                       'join_state': join_state,
-                                      'removed_mm3': removed.Volume(), 'added_mm3': added.Volume(),
+                                      'removed_mm3': removed.Volume(), 'added_mm3': gain,
+                                      'volume_residual_mm3': balance,
+                                      'max_relative_volume_error_estimate': max(estimates),
                                       'motor_void_intrusion_mm3': intrusion.Volume()}
 
 
@@ -731,8 +880,7 @@ def hip_frame(foot_diagnostics=None):
                 ring = cq.Workplane('XY').polyline(prof).close().revolve(360, (mx, 0, 0), (mx, 1, 0))
                 if foot_radius:
                     # Preserve the smallest radius reached by the existing motor-side round.
-                    motor_void = ycyl(rc - f, yf0 - STOP_EAR_BACK - 1, yf0 + 1, mx).val()
-                    motor_cut = ycyl(rc, yf0 - foot_radius - 1, yf0 + foot_radius + 1, mx).val()
+                    motor_void, motor_cut = _foot_motor_cuts(mx, yf0, foot_radius)
                     web, report = _backing_foot_blend(
                         web, back, uncut_back, blk, yf0, foot_radius, motor_void, motor_cut)
                     foot_reports.append(dict(report, side=sx, motor_x_mm=mx))

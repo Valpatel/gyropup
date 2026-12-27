@@ -1,5 +1,9 @@
 # Whole-foot blend: next geometry-only question
 
+**27 December 2026. Saved-part study only.** The [backing replay](../../inbox/2026-12-27-check-self-interference-before-rejoining.md) exercises the retained positive-side operand and a reflected copy. It does not establish a complete candidate or replace the failed historical collection. The existing collector is pinned to that earlier run. Use a separately reviewed input set before a new comparison.
+
+## Previous study proposal
+
 Unreleased candidate source based on the accepted STEP inspection at source 2251f009 (independent review: issue #8 comment 6714990049). No native candidate geometry, interface or FEA result is accepted yet.
 
 The imported web motor-side face is one large planar face at y=-25.1mm, with an outer wire spanning several regions and many hole wires. Near the positive-x knee-out hotspot, the foot boundary includes short planar segments at x119.97..122.23mm,z43.40..50.09mm and an existing circular/conical motor-side blend. The face is not an isolated closed foot loop. Imported numerical IDs are evidence only and must not be used as selectors in the parametric producer.
