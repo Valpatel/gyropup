@@ -1,3 +1,4 @@
+// Archived serial-leg loader for historical research. Use robot_v2.js for the five-bar.
 // The real CAD on the 3D pages: the meshes cad/build.py exports per link (exports/links/), posed by the physics joint
 // angles. CAD frame: millimetres, x forward, y left, z up, origin on the hip axis, legs hanging straight down; this
 // page's frame is (y, z, x) in metres. The right leg is the left one mirrored.

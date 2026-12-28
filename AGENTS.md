@@ -17,6 +17,11 @@ a policy, a render or evidence. Each side has **two body-mounted RS-04s**, two p
 knees and a separately driven wheel at the closed apex. Check the actual joints, drives
 and closure on both sides. A working policy or a file named `default` is insufficient.
 Use [the current simulator](software/simulation/README.md) and its fresh output.
+Read the [design selection note](software/simulation/design-selection.md) before using a
+`default` path. `hardware/designs/default.json` preserves shared settings and historical
+serial geometry. For a new leg use `build_leg.py`. The defaults in `build.py`,
+`studies.py` and `cables.py` belong to the retired study.
+
 The [serial leg](software/archive/serial-leg/README.md) is retired. Preserve historical
 artifacts as evidence of their own revision. Use the [wheel section and intake check](docs/research/wheel-interface/README.md)
 to distinguish the four-bolt carrier from the D69 single-shaft wheel. The two
