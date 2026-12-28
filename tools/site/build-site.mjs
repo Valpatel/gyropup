@@ -12,7 +12,8 @@ import { collectStatus, createReader, renderBoard, shallowHistory } from './stat
 import { collectTimeline, gitIn, imagePaths, previewPaths, timelinePreview, renderTimeline, subsystemOf } from './timeline.mjs';
 import { OPEN_FOLDS, enhanceDocument, notebookDocuments } from './doc-page.mjs';
 import { verifyRigFiles } from '../evidence/media/rig-media.mjs';
-import {publicForSource,publicDirectoryForSource,sourceForPublic,publicationFiles,markRetiredCatalogLinks} from './source-layout.mjs';
+import {publicForSource,publicDirectoryForSource,sourceForPublic,markRetiredCatalogLinks} from './source-layout.mjs';
+import {siteFiles} from './site-files.mjs';
 const root = path.resolve(import.meta.dirname, '../..');
 const out = path.join(root, 'dist');
 const sourceFile=p=>path.join(root,sourceForPublic(p));
@@ -25,7 +26,7 @@ await mkdir(out, { recursive: true });
 // Only repository assets, never local credentials, untracked runs or vendor downloads.
 // New web source is copied explicitly; all evidence and downloadable files must be committed.
 const sourceTracked=execFileSync('git',['ls-files','-z'],{cwd:root}).toString().split('\0').filter(Boolean);
-const published=publicationFiles(sourceTracked);
+const published=siteFiles(sourceTracked);
 const tracked=[...published.keys()];
 const roots = ['designer/', 'exports/', 'catalog/', 'designs/', 'docs/', 'research/', 'cad/', 'sim/', 'hardware/', 'firmware/'];
 // The public repository's dossier sources keep their former unpublished-site boundary.
@@ -33,20 +34,14 @@ const dossierSource = file => file === 'docs/dossier' || file.startsWith('docs/d
 for (const file of tracked) {
   if ((!roots.some(r => file.startsWith(r))&&!file.startsWith('web/')) || dossierSource(file) || ['docs/handoff.md', 'designer/home.html'].includes(file) || /(?:^|\/)(?:AGENTS|CLAUDE)\.md$/.test(file)) continue;
   const dest = path.join(out, file); await mkdir(path.dirname(dest), { recursive: true });
-  if ((await stat(sourceFile(file))).size > 25 * 1024 * 1024) throw new Error(`Cloudflare file limit: ${file}`);
-  await cp(sourceFile(file), dest);
+  const source = path.join(root, published.get(file));
+  if ((await stat(source)).size > 25 * 1024 * 1024) throw new Error(`Cloudflare file limit: ${file}`);
+  await cp(source, dest);
 }
 for (const file of ['LICENSE', 'README.md']) await cp(path.join(root, file), path.join(out, file));
 await cp(sourceFile('designer/home.html'), path.join(out, 'index.html'));
 // Web assets use the same tracked source/public contract; no untracked directory copy.
-// The full local CAD workflow can use licensed vendor downloads. The shared static bundle cannot.
-// Mark the legacy rig unavailable as a whole, so its complete procedural model is used instead.
-const legacy = JSON.parse(await read('exports/links/manifest.json'));
-if (Object.values(legacy.links).flat().some(p => !tracked.includes('exports/links/'+p.file))) {
-  legacy.available = false;
-  legacy.note = 'Legacy preview uses the procedural model; licensed vendor meshes stay local.';
-}
-await writeFile(path.join(out,'exports/links/manifest.json'), JSON.stringify(legacy));
+// Serial link meshes and their manifest stay outside the publication map.
 const images = JSON.parse(await read('catalog/images.json'));
 for (const image of Object.values(images)) {
   if (image.path && !tracked.includes(image.path)) image.path = null;
@@ -163,10 +158,24 @@ const hw = docs.filter(d => folded(d.file));
 const hardwareFold = hw.length ? `<details class="decision" id="hardware-folders"><summary>Hardware folders and deployment (${hw.length} pages)</summary><ul class="document-list">${hw.map(docItem).join('')}</ul></details>` : '';
 const notebook = `<h1>The design notebook.</h1><p class="doc-lede">Follow the decisions, research, and work behind Gyropup. These are evolving engineering notes, not finished product specifications.</p><div class="notebook-links"><a href="/designer/progress.html">Progress & test reports ↗</a><a href="/designer/build.html">Parts & build files ↗</a><a href="#decisions">Decisions ↓</a></div><h2 id="documents">Documents</h2>${notebookDocuments(docs.filter(d=>!folded(d.file)).map(docItem))}${hardwareFold}<h2 id="decisions">Design decisions</h2>${decisions.slice().reverse().map(d=>`<details class="decision"><summary><span>${esc(d.id)}</span> ${esc(d.title)}</summary><p>${esc(d.decision)}</p><p>${esc(d.why)}</p><small>${esc(d.date)} · ${esc(d.status)}</small></details>`).join('')}`;
 await writeFile(path.join(out,'site/index.html'), frame('Design notebook', notebook).replace("root:'../../'", "root:'../'"));
+// These pinned programs reproduce the serial study. Keep citations working,
+// without putting the old top-level builder ahead of the five-bar entry point.
+const serialPrograms = new Set(['build.py', 'leg.py', 'cables.py', 'studies.py']);
+const listing = names => `<ul>${names.map(f => `<li><a href="${esc(f)}">${esc(f)}</a></li>`).join('')}</ul>`;
 // Static equivalents of local file listings keep the existing Build page's file links working.
 for (const [dir, files] of directories) {
   if (files.includes('index.html')) continue;
-  const body = `<h1>${esc(dir)}</h1><p>Published design artifacts. Return to <a href="/designer/build.html">Build</a> or <a href="/designer/progress.html">Progress</a> for context.</p><ul>${files.sort().map(f => `<li><a href="${esc(f)}">${esc(f)}</a></li>`).join('')}</ul>`;
+  const guide = '<a href="/site/pages/docs-agent-guide-md.html">design guide</a>';
+  const heading = {
+    cad: `<h1>Five-bar CAD</h1><p>Start with <a href="fivebar.py">the leg geometry</a> and <a href="build_leg.py">the five-bar builder</a>. The ${guide} lists the checks still needed before fabrication.</p>`,
+    designs: `<h1>Gyropup five-bar</h1><p>Each side has two hip motors and two passive knees. Read the ${guide} or <a href="/designer/sim.html">open the simulator</a>. The serial leg is retired.</p>`,
+    'exports/sim': `<h1>Recorded simulations</h1><p>Choose <a href="v2/">v2 for the five-bar leg</a>. These recordings describe the model used for each run. Check the ${guide} for current geometry.</p>`,
+  }[dir] ?? `<h1>${esc(dir)}</h1><p>Published design artifacts. Return to <a href="/designer/build.html">Build</a> or <a href="/designer/progress.html">Progress</a> for context.</p>`;
+  const archived = f => dir === 'cad' && serialPrograms.has(f);
+  const sorted = [...files].sort();
+  const serial = sorted.filter(archived);
+  const body = heading + listing(sorted.filter(f => !archived(f))) + (serial.length ?
+    '<h2>Retired serial study</h2><p>These programs reproduce historical results for the previous leg.</p>' + listing(serial) : '');
   const depth = '../'.repeat(dir.split('/').length);
   await writeFile(path.join(out,dir,'index.html'), frame('Design files',body).replace("root:'../../'", `root:'${depth}'`));
 }

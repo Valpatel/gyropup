@@ -19,8 +19,8 @@ ASSETS=ROOT/'software/site/assets/build-guides'
 # The historical seals below still bind every other byte, including all PNGs/meshes.
 TURRET='turret-wip-4866459e2abd'
 PRIOR_VISUAL='6e012c3390e004f36669a7e69ef6efaca15d2226e8570cee05124e5d0e286f38'
-CAPTURE_RECEIPT='f39c542df55683cd3fad921431f2704549c26d24236474ada2d13143db9250f6'
-CAPTURE_SOURCE='84f8b9b91c4af99203005e5d976c3f58d3c8c355'
+CAPTURE_RECEIPT='4d182f91ff46f861dece1b45a4ee569fa9cf499a8e7a4d5485a90844f22f2368'
+CAPTURE_SOURCE='eb21435678180875661587bb036bbed9e75a96a8'
 
 def current_visual_contract():
     return json.loads(subprocess.check_output(['node',str(ROOT/'tools/site/assembly/poster-contract.mjs')],cwd=ROOT))

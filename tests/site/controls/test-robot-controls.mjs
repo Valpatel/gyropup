@@ -213,6 +213,6 @@ try {
  }
  assert.deepEqual(errors, []);
  console.log(process.env.ROBOT_CONTROL_CASE === 'availability'
-  ? `PASS ${engine.name()}: public v1 disabled; current fallback, unavailable notice, direct URL, restored selection, reload and history`
-  : `PASS ${engine.name()}: public v1 disabled; fresh delayed-CSS startup framing, stable stats overlay, current robot desktop+touch play/pause, fire/burst/reload from replay, current-model live demo/pause, stable scene/conversation, daylight sky, defaults/opt-outs and 6 phone/tablet layouts`);
+  ? `PASS ${engine.name()}: serial option retired; current fallback, unavailable notice, direct URL, restored selection, reload and history`
+  : `PASS ${engine.name()}: serial option retired; fresh delayed-CSS startup framing, stable stats overlay, current robot desktop+touch play/pause, fire/burst/reload from replay, current-model live demo/pause, stable scene/conversation, daylight sky, defaults/opt-outs and 6 phone/tablet layouts`);
 } finally {await browser.close();}

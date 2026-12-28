@@ -195,7 +195,19 @@ try{
  assert.equal(preparedModels.size,1,'Only the reviewed content-addressed hip project is separate from engineering originals');
  phase('all original inventory and adjacent download links');const expectedModels=committed.filter(file=>/\.(stl|step|stp|3mf)$/i.test(file)).map(publicForSource).filter(Boolean).map(file=>'/'+file).filter(file=>!presentationModels.has(file)&&!preparedModels.has(file)).sort();
  assert.ok(expectedModels.length>0,'Served revision contains original CAD files');
- assert.deepEqual(inventory.files.map(file=>file.path).sort(),expectedModels,'Every committed engineering original appears exactly once');
+ const retiredTree=execFileSync('git',['rev-parse',version.revision+':hardware/exports/links'],{cwd:new URL('../../../',import.meta.url),encoding:'utf8'}).trim();
+ // Only the frozen serial-link tree can be accounted for as archived.
+ // Derive its paths from Git independently of the site publication filter.
+ assert.equal(retiredTree,'8e3d26f19d8a1b7a471ee78764ca134362aef5cb','Retired links and their manifest are unchanged');
+ const archived=committed.filter(file=>file.startsWith('hardware/exports/links/')&&file.endsWith('.stl')).map(file=>'/'+publicForSource(file));
+ assert.equal(archived.length,39);
+ for(const file of [...archived,'/exports/links/manifest.json']){
+  const response=await context.request.get(base+file);
+  try{assert.equal(response.status(),404,file+' is archived and must stay out of downloads');}
+  finally{await response.dispose();}
+ }
+ const published=inventory.files.map(file=>file.path);
+ assert.deepEqual([...published,...archived].sort(),expectedModels,'Every committed engineering original appears exactly once in downloads or the frozen archive');
  for(const file of inventory.files)assert.equal(file.format,file.path.split('.').pop().toLowerCase());
  // Every published original has its own adjacent directory preview and unchanged download.
  const directories=new Map();for(const file of inventory.files){const dir=file.path.slice(0,file.path.lastIndexOf('/')+1);if(!directories.has(dir))directories.set(dir,[]);directories.get(dir).push(file);}
