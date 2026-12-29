@@ -24,7 +24,7 @@ async function fetcher(url, {signal}) {
   return new Response(await readFile(new URL(path, site), {signal}));
 }
 
-const {poses, groups} = await json(process.stdin);
+const {poses, groups, candidate} = await json(process.stdin);
 const robot = await buildCurrentRobot('https://fixture.invalid/', {source: CURRENT_ROBOT_SOURCE, fetcher});
 const rad = Math.PI / 180;
 function pose({leg_mm, pitch_deg, roll_mm, wheel_deg}) {
@@ -44,36 +44,41 @@ function sample(attribute, object, indices) {
 
 try {
   assert.equal(robot.parts.length, 228);
-  pose(poses[0]);
-  const probes = {};
-  for (const [name, {indices, axes}] of Object.entries(groups)) {
-    const {mesh, owner} = robot.parts.find(part => part.mesh.name === name);
-    const side = name[0];
-    assert.equal(owner, side + '.apex_point');
-    assert.equal(mesh.parent, robot.owners[owner]);
-    const carrier = robot.parts.find(part => part.mesh.name === side + '.wheel_link');
-    assert.equal(carrier.mesh.parent, robot.owners[side + '.wheel_link']);
-    // Keep the retained STL attached to its original owner. Localize independent
-    // native axis probes under each real frame once at home, just like the loader.
-    const samples = {retained: () => sample(mesh.geometry.attributes.position, mesh, indices)};
-    for (const role of ['wheel_link', 'apex_point', 'wheel']) {
-      const parent = robot.owners[side + '.' + role];
-      const points = new Float32BufferAttribute(axes.flatMap(([x, y, z]) => [y / 1000, z / 1000, x / 1000]), 3);
-      points.applyMatrix4(parent.matrixWorld.clone().invert());
-      samples[role] = () => sample(points, parent, axes.map((_, i) => i));
+  if (candidate) {
+    const {captureCarrier} = await import('./capture-carrier.mjs');
+    process.stdout.write(JSON.stringify(await captureCarrier(robot, candidate, pose, sample)));
+  } else {
+    pose(poses[0]);
+    const probes = {};
+    for (const [name, {indices, axes}] of Object.entries(groups)) {
+      const {mesh, owner} = robot.parts.find(part => part.mesh.name === name);
+      const side = name[0];
+      assert.equal(owner, side + '.apex_point');
+      assert.equal(mesh.parent, robot.owners[owner]);
+      const carrier = robot.parts.find(part => part.mesh.name === side + '.wheel_link');
+      assert.equal(carrier.mesh.parent, robot.owners[side + '.wheel_link']);
+      // Keep the retained STL attached to its original owner. Localize independent
+      // native axis probes under each real frame once at home, just like the loader.
+      const samples = {retained: () => sample(mesh.geometry.attributes.position, mesh, indices)};
+      for (const role of ['wheel_link', 'apex_point', 'wheel']) {
+        const parent = robot.owners[side + '.' + role];
+        const points = new Float32BufferAttribute(axes.flatMap(([x, y, z]) => [y / 1000, z / 1000, x / 1000]), 3);
+        points.applyMatrix4(parent.matrixWorld.clone().invert());
+        samples[role] = () => sample(points, parent, axes.map((_, i) => i));
+      }
+      probes[name] = samples;
     }
-    probes[name] = samples;
+    function snapshot(p) {
+      pose(p);
+      return Object.entries(probes).map(([name, samples]) => ({
+        id: p.id, name,
+        points: Object.fromEntries(Object.entries(samples).map(([key, read]) => [key, read()])),
+      }));
+    }
+    const rows = poses.flatMap(snapshot);
+    assert.deepEqual(snapshot(poses[0]), rows.slice(0, Object.keys(probes).length));
+    process.stdout.write(JSON.stringify(rows));
   }
-  function snapshot(p) {
-    pose(p);
-    return Object.entries(probes).map(([name, samples]) => ({
-      id: p.id, name,
-      points: Object.fromEntries(Object.entries(samples).map(([key, read]) => [key, read()])),
-    }));
-  }
-  const rows = poses.flatMap(snapshot);
-  assert.deepEqual(snapshot(poses[0]), rows.slice(0, Object.keys(probes).length));
-  process.stdout.write(JSON.stringify(rows));
 } finally {
   robot.dispose();
 }
