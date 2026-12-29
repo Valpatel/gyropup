@@ -102,3 +102,36 @@ itself also changed to support exact candidate revisions.
 This is model evidence for one four-bolt reference. It cannot qualify a hub,
 a D69 interface, a print or a complete assembly. Do not replace historical
 meshes, source digests, drawing provenance or owner lists from this test.
+
+### Check the retained hip print separately
+
+Repeat a sampled surface comparison in the same checkout, after recording
+both original collector digests. The utility verifies the two collections
+and the unchanged sampler and print frame before and after the measurement.
+It undoes the module transform for each side before using the original
+print transform. Keep the JSON separate from any guide acceptance file.
+
+```sh
+python -IB tests/site/models/measure_carrier_hips.py \
+  --control "$work/control" --control-sha256 "$CONTROL_SHA" \
+  --candidate "$work/candidate" --candidate-sha256 "$CANDIDATE_SHA" \
+  > "$work/hip-samples.json"
+python -B -m pytest -q tests/site/models/test_carrier_hips.py
+```
+
+On 2026-12-29 two runs with the paired exports agreed on both sides.
+Sampling every mesh vertex and face centre gave these maxima.
+
+| Direction | Samples per side | Maximum in mm, rounded up |
+| --- | ---: | ---: |
+| Original to placed candidate | 44,470 | 0.156971 |
+| Placed candidate to original | 19,828 | 0.136655 |
+
+Both directions met the existing 0.3011 mm comparison limit. Each
+deliberate 3 mm shift exceeded it. An unrelated sampler error must stop
+the command. The diagnostic digest for the recorded inputs was
+`27cf21950178154cd9545327ca49b0e7b03d2d0a444f390da091f12b8de64b58`.
+
+These are sampled distances. The unexamined surface between sample points,
+manufacturing clearances, load and physical fit remain open. The accepted
+earlier collection and the print's own engineering record remain unchanged.
