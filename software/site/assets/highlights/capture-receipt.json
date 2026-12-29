@@ -4,13 +4,13 @@
     "file": "web/robot-current/manifest.json",
     "sha256": "3183870617a7ca3182c4a79a2afd8890a546ac2a3353cacc98e5295a63e64fe3"
   },
-  "sourceRevision": "59f20f625fe1b8d0f321aa6231b64a0d810afaa0",
+  "sourceRevision": "858d1ba0776b229c15dc6ad0793db4f1bc9a5a43",
   "recipeSha256": "21f072b03137649f4a1147ed378eac93d2bd3b0a562119f4dbbdf81a3726a7a0",
   "width": 1280,
   "height": 720,
   "fps": 30,
   "seed": 1042026,
-  "browser": "155.0.8059.39",
+  "browser": "158.0.8127.107",
   "locationContracts": {
     "tools/site/source-layout.mjs": "9f9ba1dfd638e5fa83ecd1b49100b638f3b22db827122de742e34558dd3d7b4c",
     "tools/site/source-layout.json": "da14426ba66d03195bb8566ae61371b38ba3ad7a19e39e7030509542d9d9902c",
@@ -44,23 +44,23 @@
         ],
         "distance": 1.3205307222804197,
         "parts": [
-          "pan_spacer",
-          "pan_pinion",
-          "tilt_yoke",
           "base_board_carrier",
+          "pan_spacer",
           "pan_base",
           "pan_ring",
+          "pan_pinion",
+          "tilt_yoke",
           "cradle",
           "horn_boss",
           "pivot_spacer",
-          "flywheel",
           "cartridge_body",
+          "flywheel",
           "flywheel_m",
-          "flywheel_tyre",
           "flywheel_tyre_m",
+          "flywheel_tyre",
           "dial",
-          "hopper",
           "hopper_lid",
+          "hopper",
           "hopper_flap",
           "barrel",
           "laser_mount",
@@ -68,53 +68,53 @@
           "ring_carrier",
           "ring_driver",
           "board_bay",
-          "board_bay_lid",
           "pan_servo",
-          "pan_bearing",
+          "board_bay_lid",
           "pan_bearing_inner",
+          "pan_bearing",
           "circlip_50",
           "pan_clamp",
-          "stop_lug",
-          "cradle_plate_r",
           "cradle_plate_l",
+          "cradle_plate_r",
           "slip_ring",
+          "stop_lug",
           "slip_ring_rotor",
-          "ring_coupling",
           "ring_leads_rotor",
+          "ring_coupling",
           "base_board",
           "base_board_screws",
-          "base_carrier_screws",
           "base_board_inserts",
+          "base_carrier_screws",
           "base_carrier_inserts",
-          "turret_board",
           "index_magnet",
           "hall_switch",
+          "turret_board",
           "dt_receptacle",
           "dt_plug",
-          "tilt_servo",
           "tilt_bearing",
           "tilt_bearing_inner",
+          "tilt_servo",
           "shoulder_screw",
           "flywheel_motor_l",
           "flywheel_motor_r",
-          "cartridge_board",
           "esc_l",
-          "esc_r",
+          "cartridge_board",
           "ct_thumbscrew",
+          "esc_r",
           "feed_motor",
           "laser",
           "laser_screws",
-          "laser_inserts",
           "hopper_inserts",
+          "laser_inserts",
           "box_deck",
           "intake_shroud",
           "pod_cover",
           "pod_xt60",
-          "pod_switch",
-          "pod_fuse",
-          "pod_pendant",
           "pod_usb",
           "pod_wago",
+          "pod_fuse",
+          "pod_pendant",
+          "pod_switch",
           "lid_screw_1",
           "lid_screw_2",
           "lid_screw_3",
@@ -995,12 +995,12 @@
         ],
         "distance": 1.023311538353007,
         "parts": [
-          "pan_spacer",
           "base_board_carrier",
-          "tilt_yoke",
-          "pan_pinion",
-          "pan_base",
+          "pan_spacer",
           "pan_ring",
+          "pan_pinion",
+          "tilt_yoke",
+          "pan_base",
           "cradle",
           "horn_boss",
           "pivot_spacer",
@@ -1018,17 +1018,17 @@
           "bumper_ring",
           "ring_carrier",
           "ring_driver",
-          "board_bay_lid",
           "board_bay",
+          "board_bay_lid",
           "pan_servo",
           "pan_bearing",
           "pan_bearing_inner",
           "circlip_50",
           "pan_clamp",
           "cradle_plate_l",
-          "stop_lug",
           "cradle_plate_r",
           "slip_ring",
+          "stop_lug",
           "slip_ring_rotor",
           "ring_coupling",
           "ring_leads_rotor",
@@ -1040,15 +1040,15 @@
           "turret_board",
           "index_magnet",
           "hall_switch",
-          "dt_receptacle",
           "dt_plug",
           "tilt_servo",
           "tilt_bearing",
+          "dt_receptacle",
           "tilt_bearing_inner",
           "shoulder_screw",
           "flywheel_motor_l",
-          "flywheel_motor_r",
           "cartridge_board",
+          "flywheel_motor_r",
           "esc_l",
           "esc_r",
           "feed_motor",
@@ -1057,12 +1057,12 @@
           "laser_screws",
           "laser_inserts",
           "hopper_inserts",
-          "intake_shroud",
           "box_deck",
-          "pod_xt60",
+          "intake_shroud",
           "pod_cover",
-          "pod_switch",
           "pod_fuse",
+          "pod_switch",
+          "pod_xt60",
           "pod_pendant",
           "pod_usb",
           "pod_wago",
@@ -1070,11 +1070,11 @@
           "lid_screw_2",
           "lid_screw_3",
           "lid_screw_4",
-          "j501_base",
-          "j501_cover",
+          "j501_front_no_gmsl",
           "j501_side_hatch",
           "j501_rear_io",
-          "j501_front_no_gmsl"
+          "j501_base",
+          "j501_cover"
         ]
       },
       "observations": [
@@ -1717,28 +1717,28 @@
       "info": {
         "bounds": [
           -0.8200000017881394,
-          -0.0014324804201453212,
-          -0.2876412737273588,
+          -0.0014344698947255374,
+          -0.28764131369656204,
           0.8200000017881394,
-          0.9396201906558342,
+          0.9396961327588469,
           3.025000000372529
         ],
         "center": [
           0,
-          0.46909385511784446,
-          1.368679363322585
+          0.4691308314320607,
+          1.3686793433379836
         ],
         "size": [
           1.6400000035762787,
-          0.9410526710759796,
-          3.312641274099888
+          0.9411306026535724,
+          3.312641314069091
         ],
-        "distance": 5.220326811463897,
+        "distance": 5.220438721936217,
         "parts": [
-          "floor_tray",
           "cheek_left",
-          "belly_plate",
           "cheek_right",
+          "floor_tray",
+          "belly_plate",
           "deck",
           "compute_pallet",
           "post_1",
@@ -1757,9 +1757,9 @@
           "plate_post_2",
           "plate_post_3",
           "plate_post_4",
-          "bus_insulator_1",
           "bus_bar_1",
           "bus_bar_2",
+          "bus_insulator_1",
           "bus_insulator_2",
           "dcdc_bracket",
           "end_pack_holder_front",
@@ -1773,15 +1773,15 @@
           "frame_screws_right",
           "cheek_nuts_right",
           "shell_side_l_front",
-          "ear_bracket_l",
           "shell_side_l_rear",
+          "ear_bracket_l",
           "shell_side_r_front",
           "shell_side_r_rear",
           "ear_bracket_r",
           "shell_front",
           "shell_rear",
-          "shell_hatch",
           "shell_door",
+          "shell_hatch",
           "d435_cradle_front",
           "d435_cradle_rear",
           "fan_duct",
@@ -1794,8 +1794,8 @@
           "item.j501_carrier",
           "item.agx_module",
           "item.agx_spreader",
-          "item.agx_cooler",
           "item.j501_standoff_15_16.5",
+          "item.agx_cooler",
           "item.j501_standoff_165_16.5",
           "item.j501_standoff_15_146.5",
           "item.j501_standoff_165_146.5",
@@ -1803,8 +1803,8 @@
           "item.plate_vesc_l",
           "item.plate_main_switch",
           "item.plate_shunt",
-          "item.power_dcdc",
           "item.plate_mrbf_block",
+          "item.power_dcdc",
           "item.plate_fuses",
           "item.plate_mcu_board",
           "item.plate_buck_5v",
@@ -1816,9 +1816,9 @@
           "item.battery_adapter_front",
           "item.battery_adapter_rear",
           "L.hip_frame",
-          "R.hip_frame",
           "L.output_adapter_front",
           "R.output_adapter_front",
+          "R.hip_frame",
           "L.output_adapter_rear",
           "R.output_adapter_rear",
           "L.upper_link_front",
@@ -1836,9 +1836,9 @@
           "L.stop_sleeve_3",
           "R.stop_sleeve_3",
           "L.stop_sleeve_4",
+          "R.apex_spacer",
           "R.stop_sleeve_4",
           "L.apex_spacer",
-          "R.apex_spacer",
           "L.motor_front",
           "R.motor_front",
           "L.bearing_61812_front",
@@ -1880,8 +1880,8 @@
           "L.apex_circlip",
           "R.apex_circlip",
           "L.stop_posts",
-          "R.stop_posts",
           "L.screws_lugs",
+          "R.stop_posts",
           "R.screws_lugs",
           "L.screws_links",
           "R.screws_links",
@@ -1892,14 +1892,14 @@
           "L.washers_wheel",
           "R.washers_wheel",
           "L.wheel_tyre",
-          "R.wheel_tyre",
           "L.wheel_hub",
-          "item.vlp16_housing",
+          "R.wheel_tyre",
           "R.wheel_hub",
-          "turret.pan_ring",
-          "turret.base_board_carrier",
+          "item.vlp16_housing",
           "item.vlp16_window",
           "turret.pan_base",
+          "turret.base_board_carrier",
+          "turret.pan_ring",
           "turret.pan_spacer",
           "turret.pan_pinion",
           "turret.tilt_yoke",
@@ -1907,12 +1907,12 @@
           "turret.horn_boss",
           "turret.pivot_spacer",
           "turret.cartridge_body",
-          "turret.flywheel",
-          "turret.flywheel_2",
           "turret.flywheel_tyre",
+          "turret.flywheel_2",
+          "turret.flywheel",
           "turret.flywheel_tyre_2",
-          "turret.hopper",
           "turret.dial",
+          "turret.hopper",
           "turret.hopper_lid",
           "turret.hopper_flap",
           "turret.barrel",
@@ -1925,18 +1925,18 @@
           "turret.pan_servo",
           "turret.pan_bearing",
           "turret.pan_bearing_inner",
-          "turret.circlip_50",
           "turret.pan_clamp",
-          "turret.cradle_plate_r",
+          "turret.circlip_50",
           "turret.cradle_plate_l",
+          "turret.cradle_plate_r",
           "turret.stop_lug",
+          "turret.ring_coupling",
           "turret.slip_ring",
           "turret.slip_ring_rotor",
-          "turret.ring_coupling",
           "turret.ring_leads_rotor",
           "turret.base_board",
-          "turret.base_carrier_screws",
           "turret.base_board_screws",
+          "turret.base_carrier_screws",
           "turret.base_board_inserts",
           "turret.base_carrier_inserts",
           "turret.turret_board",
@@ -1953,17 +1953,17 @@
           "turret.cartridge_board",
           "turret.esc_l",
           "turret.esc_r",
-          "turret.feed_motor",
           "turret.ct_thumbscrew",
           "turret.laser",
+          "turret.feed_motor",
           "turret.laser_screws",
           "turret.laser_inserts",
           "turret.hopper_inserts"
         ],
         "turretParts": [
-          "turret.pan_ring",
-          "turret.base_board_carrier",
           "turret.pan_base",
+          "turret.base_board_carrier",
+          "turret.pan_ring",
           "turret.pan_spacer",
           "turret.pan_pinion",
           "turret.tilt_yoke",
@@ -1971,12 +1971,12 @@
           "turret.horn_boss",
           "turret.pivot_spacer",
           "turret.cartridge_body",
-          "turret.flywheel",
-          "turret.flywheel_2",
           "turret.flywheel_tyre",
+          "turret.flywheel_2",
+          "turret.flywheel",
           "turret.flywheel_tyre_2",
-          "turret.hopper",
           "turret.dial",
+          "turret.hopper",
           "turret.hopper_lid",
           "turret.hopper_flap",
           "turret.barrel",
@@ -1989,18 +1989,18 @@
           "turret.pan_servo",
           "turret.pan_bearing",
           "turret.pan_bearing_inner",
-          "turret.circlip_50",
           "turret.pan_clamp",
-          "turret.cradle_plate_r",
+          "turret.circlip_50",
           "turret.cradle_plate_l",
+          "turret.cradle_plate_r",
           "turret.stop_lug",
+          "turret.ring_coupling",
           "turret.slip_ring",
           "turret.slip_ring_rotor",
-          "turret.ring_coupling",
           "turret.ring_leads_rotor",
           "turret.base_board",
-          "turret.base_carrier_screws",
           "turret.base_board_screws",
+          "turret.base_carrier_screws",
           "turret.base_board_inserts",
           "turret.base_carrier_inserts",
           "turret.turret_board",
@@ -2017,9 +2017,9 @@
           "turret.cartridge_board",
           "turret.esc_l",
           "turret.esc_r",
-          "turret.feed_motor",
           "turret.ct_thumbscrew",
           "turret.laser",
+          "turret.feed_motor",
           "turret.laser_screws",
           "turret.laser_inserts",
           "turret.hopper_inserts"
@@ -2027,9 +2027,9 @@
         "presentation": {
           "mode": "current",
           "robotId": "collection266",
-          "bodySource": "http://127.0.0.1:44357/web/robot-current/manifest.json",
-          "legSource": "http://127.0.0.1:44357/web/robot-current/manifest.json",
-          "turretSource": "http://127.0.0.1:44357/web/robot-current/manifest.json",
+          "bodySource": "http://127.0.0.1:40977/web/robot-current/manifest.json",
+          "legSource": "http://127.0.0.1:40977/web/robot-current/manifest.json",
+          "turretSource": "http://127.0.0.1:40977/web/robot-current/manifest.json",
           "nativeSource": "3a40891962b0b0a04625e070700f1d130bea3c7b",
           "collectionSha256": "7c2f1905474a8c89bdc477ea472f5c826e57c674aa222f2134f6a0a4138d5a67"
         }
@@ -2180,7 +2180,7 @@
         },
         {
           "frame": 11,
-          "shots": 1,
+          "shots": 0,
           "hits": 0,
           "targetsDown": 0,
           "error": null,
@@ -4383,28 +4383,28 @@
       "frames": 90,
       "info": {
         "bounds": [
-          -0.24544847857315794,
-          -0.00021456915572534707,
-          -0.28680750458019333,
-          0.25747867060436985,
-          0.932782210348582,
-          0.2867937896110266
+          -0.24543098599130256,
+          -0.0002165652142128438,
+          -0.28680750605663746,
+          0.2575183302274496,
+          0.932856485051614,
+          0.28679379110948994
         ],
         "center": [
-          0.0060150960156059585,
-          0.4662838205964283,
-          -0.000006857484583372431
+          0.006043672118073509,
+          0.46631995991870057,
+          -0.00000685747357376254
         ],
         "size": [
-          0.5029271491775278,
-          0.9329967795043074,
-          0.5736012941912199
+          0.5029493162187522,
+          0.9330730502658269,
+          0.5736012971661274
         ],
-        "distance": 2.220245348381675,
+        "distance": 2.2203751694667755,
         "parts": [
           "cheek_left",
-          "floor_tray",
           "cheek_right",
+          "floor_tray",
           "belly_plate",
           "deck",
           "compute_pallet",
@@ -4413,8 +4413,8 @@
           "post_3",
           "post_4",
           "riser",
-          "turret_plate_nuts",
           "turret_plate",
+          "turret_plate_nuts",
           "isolator_1",
           "isolator_2",
           "isolator_3",
@@ -4451,8 +4451,8 @@
           "shell_hatch",
           "d435_cradle_front",
           "d435_cradle_rear",
-          "eyes_clip",
           "fan_duct",
+          "eyes_clip",
           "ear_pod_l",
           "ear_pod_r",
           "d435_front",
@@ -4482,16 +4482,16 @@
           "item.battery_rear",
           "item.battery_adapter_front",
           "item.battery_adapter_rear",
-          "L.output_adapter_front",
+          "R.hip_frame",
           "L.hip_frame",
           "R.output_adapter_front",
-          "R.hip_frame",
+          "L.output_adapter_front",
           "L.output_adapter_rear",
           "R.output_adapter_rear",
           "L.upper_link_front",
           "R.upper_link_front",
-          "L.upper_link_rear",
           "L.front_link",
+          "L.upper_link_rear",
           "R.upper_link_rear",
           "R.front_link",
           "L.wheel_link",
@@ -4510,8 +4510,8 @@
           "R.motor_front",
           "L.bearing_61812_front",
           "R.bearing_61812_front",
-          "R.motor_rear",
           "L.motor_rear",
+          "R.motor_rear",
           "L.bearing_61812_rear",
           "R.bearing_61812_rear",
           "L.knee_bearing_front_in",
@@ -4519,16 +4519,16 @@
           "L.knee_bearing_front_out",
           "R.knee_bearing_front_out",
           "L.knee_pin_front",
-          "R.knee_pin_front",
           "L.knee_washer_front",
+          "R.knee_pin_front",
           "R.knee_washer_front",
           "L.knee_spacer_front",
           "R.knee_spacer_front",
-          "L.knee_bearing_rear_in",
           "R.knee_bearing_rear_in",
+          "L.knee_bearing_rear_in",
           "L.knee_bearing_rear_out",
-          "R.knee_bearing_rear_out",
           "L.knee_pin_rear",
+          "R.knee_bearing_rear_out",
           "R.knee_pin_rear",
           "L.knee_washer_rear",
           "R.knee_washer_rear",
@@ -4548,10 +4548,10 @@
           "R.apex_circlip",
           "L.stop_posts",
           "R.stop_posts",
-          "L.screws_lugs",
+          "L.screws_links",
           "R.screws_lugs",
           "R.screws_links",
-          "L.screws_links",
+          "L.screws_lugs",
           "L.screws_outputs",
           "R.screws_outputs",
           "L.screws_wheel",
@@ -4564,24 +4564,24 @@
           "R.wheel_hub",
           "item.vlp16_housing",
           "item.vlp16_window",
-          "turret.base_board_carrier",
           "turret.pan_base",
-          "turret.pan_spacer",
+          "turret.base_board_carrier",
           "turret.pan_ring",
+          "turret.pan_spacer",
           "turret.pan_pinion",
           "turret.tilt_yoke",
           "turret.cradle",
           "turret.horn_boss",
           "turret.pivot_spacer",
-          "turret.cartridge_body",
           "turret.flywheel",
+          "turret.cartridge_body",
           "turret.flywheel_2",
           "turret.flywheel_tyre",
           "turret.flywheel_tyre_2",
-          "turret.dial",
           "turret.hopper",
-          "turret.hopper_flap",
+          "turret.dial",
           "turret.hopper_lid",
+          "turret.hopper_flap",
           "turret.barrel",
           "turret.laser_mount",
           "turret.bumper_ring",
@@ -4592,10 +4592,10 @@
           "turret.pan_servo",
           "turret.pan_bearing",
           "turret.pan_bearing_inner",
-          "turret.circlip_50",
           "turret.pan_clamp",
-          "turret.cradle_plate_l",
+          "turret.circlip_50",
           "turret.cradle_plate_r",
+          "turret.cradle_plate_l",
           "turret.stop_lug",
           "turret.slip_ring",
           "turret.slip_ring_rotor",
@@ -4603,13 +4603,13 @@
           "turret.ring_leads_rotor",
           "turret.base_board",
           "turret.base_board_screws",
-          "turret.base_carrier_screws",
           "turret.base_board_inserts",
           "turret.base_carrier_inserts",
+          "turret.base_carrier_screws",
           "turret.turret_board",
           "turret.index_magnet",
-          "turret.hall_switch",
           "turret.dt_receptacle",
+          "turret.hall_switch",
           "turret.dt_plug",
           "turret.tilt_servo",
           "turret.tilt_bearing",
@@ -4620,32 +4620,32 @@
           "turret.cartridge_board",
           "turret.esc_l",
           "turret.esc_r",
-          "turret.feed_motor",
           "turret.ct_thumbscrew",
+          "turret.feed_motor",
           "turret.laser",
           "turret.laser_screws",
           "turret.laser_inserts",
           "turret.hopper_inserts"
         ],
         "turretParts": [
-          "turret.base_board_carrier",
           "turret.pan_base",
-          "turret.pan_spacer",
+          "turret.base_board_carrier",
           "turret.pan_ring",
+          "turret.pan_spacer",
           "turret.pan_pinion",
           "turret.tilt_yoke",
           "turret.cradle",
           "turret.horn_boss",
           "turret.pivot_spacer",
-          "turret.cartridge_body",
           "turret.flywheel",
+          "turret.cartridge_body",
           "turret.flywheel_2",
           "turret.flywheel_tyre",
           "turret.flywheel_tyre_2",
-          "turret.dial",
           "turret.hopper",
-          "turret.hopper_flap",
+          "turret.dial",
           "turret.hopper_lid",
+          "turret.hopper_flap",
           "turret.barrel",
           "turret.laser_mount",
           "turret.bumper_ring",
@@ -4656,10 +4656,10 @@
           "turret.pan_servo",
           "turret.pan_bearing",
           "turret.pan_bearing_inner",
-          "turret.circlip_50",
           "turret.pan_clamp",
-          "turret.cradle_plate_l",
+          "turret.circlip_50",
           "turret.cradle_plate_r",
+          "turret.cradle_plate_l",
           "turret.stop_lug",
           "turret.slip_ring",
           "turret.slip_ring_rotor",
@@ -4667,13 +4667,13 @@
           "turret.ring_leads_rotor",
           "turret.base_board",
           "turret.base_board_screws",
-          "turret.base_carrier_screws",
           "turret.base_board_inserts",
           "turret.base_carrier_inserts",
+          "turret.base_carrier_screws",
           "turret.turret_board",
           "turret.index_magnet",
-          "turret.hall_switch",
           "turret.dt_receptacle",
+          "turret.hall_switch",
           "turret.dt_plug",
           "turret.tilt_servo",
           "turret.tilt_bearing",
@@ -4684,8 +4684,8 @@
           "turret.cartridge_board",
           "turret.esc_l",
           "turret.esc_r",
-          "turret.feed_motor",
           "turret.ct_thumbscrew",
+          "turret.feed_motor",
           "turret.laser",
           "turret.laser_screws",
           "turret.laser_inserts",
@@ -4694,9 +4694,9 @@
         "presentation": {
           "mode": "current",
           "robotId": "collection266",
-          "bodySource": "http://127.0.0.1:44357/web/robot-current/manifest.json",
-          "legSource": "http://127.0.0.1:44357/web/robot-current/manifest.json",
-          "turretSource": "http://127.0.0.1:44357/web/robot-current/manifest.json",
+          "bodySource": "http://127.0.0.1:40977/web/robot-current/manifest.json",
+          "legSource": "http://127.0.0.1:40977/web/robot-current/manifest.json",
+          "turretSource": "http://127.0.0.1:40977/web/robot-current/manifest.json",
           "nativeSource": "3a40891962b0b0a04625e070700f1d130bea3c7b",
           "collectionSha256": "7c2f1905474a8c89bdc477ea472f5c826e57c674aa222f2134f6a0a4138d5a67"
         }
@@ -5877,7 +5877,7 @@
   ],
   "inputs": {
     "/designer/sim.html": {
-      "servedSha256": "152d85f950edb6febcfd1502e6bc95030160844db47448a3a82d1db559e58aa8",
+      "servedSha256": "68948aed8d1eb4765ee24f20cfcd6b063a6e7588bbc63448e712c340c2a7167c",
       "bytes": 17067,
       "repoSha256": "a70ed754168974b085e9e09de6b8672ac7b0d97ee5498a60195ef40fad5aa8c8"
     },
@@ -5887,7 +5887,7 @@
       "repoSha256": "2495f47062a72293aeb029a17961546eefc39f242d681e9ff7d0a119c79986c5"
     },
     "/designer/kit/hud.css": {
-      "servedSha256": "c498c74ec73ac1b9df91d28516037032931d4fa913c35e0bdf4eda7ceb09cb29",
+      "servedSha256": "4f3484c4e5a382bdde2ab28f35d980ec7431ed7633aa3e1dfa85b0a8bc928e99",
       "bytes": 10537,
       "repoSha256": "aeac277ae41f294f3642488c654816e9a9e1180158b4ea61f0db81958e5891ae"
     },
@@ -5906,6 +5906,11 @@
       "bytes": 1891,
       "repoSha256": "da20076647bed183307a18908c57432699386de2005444fa37a072b70d1ac2f2"
     },
+    "/web/theme.js": {
+      "servedSha256": "55be43b5feb7f737dbabcc4987af243a74547f760073a05a8457c0d3e1496fb1",
+      "bytes": 2706,
+      "repoSha256": "55be43b5feb7f737dbabcc4987af243a74547f760073a05a8457c0d3e1496fb1"
+    },
     "/web/prototype-notice.css": {
       "servedSha256": "9454789c6427d72af28f35611c58b3fad45fea9c0fb14051bec76e0bc4013078",
       "bytes": 8417,
@@ -5915,11 +5920,6 @@
       "servedSha256": "1a01e37f2bc7e74b7a79bc7b4416eb1a8e701039328809db061bf2ad7e20de05",
       "bytes": 437,
       "repoSha256": "1a01e37f2bc7e74b7a79bc7b4416eb1a8e701039328809db061bf2ad7e20de05"
-    },
-    "/web/theme.js": {
-      "servedSha256": "55be43b5feb7f737dbabcc4987af243a74547f760073a05a8457c0d3e1496fb1",
-      "bytes": 2706,
-      "repoSha256": "55be43b5feb7f737dbabcc4987af243a74547f760073a05a8457c0d3e1496fb1"
     },
     "/web/model-links.js": {
       "servedSha256": "ffb3fc044b2ce527840b0209c13074c3c7ccb187fd7bf47ff9b971311e643e2c",
@@ -5932,14 +5932,14 @@
       "repoSha256": "370598d683904c2b656052fa0c5d42dac758e6d3e1289a049a38abfeda3647a1"
     },
     "/designer/kit/vendor/fonts/fonts.css": {
-      "servedSha256": "0fc1a63580a8bc45ee0e1d47abf2b0e479034c87cbf05d7466c337b7fc8fe86b",
+      "servedSha256": "aa13b65bb32f6ab84eafe77ca3bcf7060738aa18785dfe2aae6945ded3e82e17",
       "bytes": 578,
       "repoSha256": "932aa60781252a65af3910916858ecb16b4a49600fe7f3625d9b4a5299315b64"
     },
     "/designer/sim.js": {
-      "servedSha256": "ebc4f5024004417dfd893d1611ee1a1e1224284d6fb7856d468cfd2648924432",
-      "bytes": 76443,
-      "repoSha256": "ebc4f5024004417dfd893d1611ee1a1e1224284d6fb7856d468cfd2648924432"
+      "servedSha256": "7183cdda9ea4edb7caa869ddb99a506355f2208b472e582895f2331fd96822ff",
+      "bytes": 73366,
+      "repoSha256": "7183cdda9ea4edb7caa869ddb99a506355f2208b472e582895f2331fd96822ff"
     },
     "/designer/kit/vendor/fonts/jetbrains-mono.woff2": {
       "servedSha256": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
@@ -5951,11 +5951,6 @@
       "bytes": 48256,
       "repoSha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
     },
-    "/designer/kit/appnav.js": {
-      "servedSha256": "1f4630c749cdb3344faa8d7a7461acf70b6ab47cf7be5444533c99b753912e45",
-      "bytes": 8299,
-      "repoSha256": "1f4630c749cdb3344faa8d7a7461acf70b6ab47cf7be5444533c99b753912e45"
-    },
     "/designer/robot_identity.js": {
       "servedSha256": "30e1825ce24539c082d927a7f8b0b243104ff0e8735fc0c55ab24c0e962f4fad",
       "bytes": 1032,
@@ -5966,10 +5961,10 @@
       "bytes": 5870,
       "repoSha256": "7e42b66f9474150876eb9d737d6f67a36974f8180d7e47a6af1459fccbfcd044"
     },
-    "/designer/robot3d.js": {
-      "servedSha256": "ca84400fbeed7953d033b93e0f0bfcd7fbec393331930f57e54c8d49df96f194",
-      "bytes": 20018,
-      "repoSha256": "ca84400fbeed7953d033b93e0f0bfcd7fbec393331930f57e54c8d49df96f194"
+    "/designer/kit/appnav.js": {
+      "servedSha256": "1f4630c749cdb3344faa8d7a7461acf70b6ab47cf7be5444533c99b753912e45",
+      "bytes": 8299,
+      "repoSha256": "1f4630c749cdb3344faa8d7a7461acf70b6ab47cf7be5444533c99b753912e45"
     },
     "/designer/robot_v2.js": {
       "servedSha256": "fee243b1b163fcf096a0fc328b74592ad2fdc1d8b859e0fe0d8b36d5985b512d",
@@ -5977,14 +5972,9 @@
       "repoSha256": "fee243b1b163fcf096a0fc328b74592ad2fdc1d8b859e0fe0d8b36d5985b512d"
     },
     "/designer/sim_designs.js": {
-      "servedSha256": "f96809302f296ca84b821e79f9c5d2cab41dab5bfa409fe0d2cc640f81e63635",
-      "bytes": 799,
-      "repoSha256": "f96809302f296ca84b821e79f9c5d2cab41dab5bfa409fe0d2cc640f81e63635"
-    },
-    "/designer/cadrig.js": {
-      "servedSha256": "a2cb4029ef786e0793c5eb0018e0aa8d919d829bde8c5d378c1b1480c457faaf",
-      "bytes": 6327,
-      "repoSha256": "a2cb4029ef786e0793c5eb0018e0aa8d919d829bde8c5d378c1b1480c457faaf"
+      "servedSha256": "067b1f3786ccc01da23fbde0dce2210e54182d764b4843754134d374810b4f8e",
+      "bytes": 1552,
+      "repoSha256": "067b1f3786ccc01da23fbde0dce2210e54182d764b4843754134d374810b4f8e"
     },
     "/designer/character/eyes.js": {
       "servedSha256": "3348578a121b75ab7425c3b6591e864b41b09512e67b642832e6c6b683d2e11b",
@@ -6001,20 +5991,15 @@
       "bytes": 14055,
       "repoSha256": "e44ccb972c7d370657c4464f4c596ef40d638b91c48b714f740ac6289d185bbb"
     },
-    "/designer/model.js": {
-      "servedSha256": "2d655315f9d2acc9e1d02292c1225bd447528cbe64c2e3d737ab6f0b51d771a5",
-      "bytes": 25007,
-      "repoSha256": "2d655315f9d2acc9e1d02292c1225bd447528cbe64c2e3d737ab6f0b51d771a5"
-    },
     "/web/favicon.svg": {
       "servedSha256": "e3953b25dd73a3d149695dfaf39532cbbff0a0eaa0f6a6ad953e4ad02e1019ad",
       "bytes": 1109,
       "repoSha256": "e3953b25dd73a3d149695dfaf39532cbbff0a0eaa0f6a6ad953e4ad02e1019ad"
     },
-    "/designer/sfx.js": {
-      "servedSha256": "90db82703cb9d32c106992c1d67610056a319048d4030db77490642ce8c4dc55",
-      "bytes": 36566,
-      "repoSha256": "90db82703cb9d32c106992c1d67610056a319048d4030db77490642ce8c4dc55"
+    "/designer/kit/loading.js": {
+      "servedSha256": "3890e96c2cdc1905a1c612be312aaabc6de09b3ea9f41c513c01108f7f159ada",
+      "bytes": 3777,
+      "repoSha256": "3890e96c2cdc1905a1c612be312aaabc6de09b3ea9f41c513c01108f7f159ada"
     },
     "/designer/robot_actions.js": {
       "servedSha256": "edb5f4866e2d46fe8beb11301810ad9468660fd66587969c276e432e43530afd",
@@ -6026,75 +6011,70 @@
       "bytes": 3168,
       "repoSha256": "fe4924d4ce2b41957750f8bdbec0a6d24f3f032dfed5639c6c8ac4408528597c"
     },
-    "/designer/kit/loading.js": {
-      "servedSha256": "3890e96c2cdc1905a1c612be312aaabc6de09b3ea9f41c513c01108f7f159ada",
-      "bytes": 3777,
-      "repoSha256": "3890e96c2cdc1905a1c612be312aaabc6de09b3ea9f41c513c01108f7f159ada"
-    },
-    "/designer/leg_limits.js": {
-      "servedSha256": "81fd036758493d9f8a80a9ccc4c0986868a32dde1e3f4641dad82204ebb27d70",
-      "bytes": 7260,
-      "repoSha256": "81fd036758493d9f8a80a9ccc4c0986868a32dde1e3f4641dad82204ebb27d70"
-    },
-    "/designer/kit/vendor/three/addons/geometries/RoundedBoxGeometry.js": {
-      "servedSha256": "d20aeaf7077c459a8d952d215738d7b44fba028440bb862d84b622a34f0c80bb",
-      "bytes": 4625,
-      "repoSha256": "d20aeaf7077c459a8d952d215738d7b44fba028440bb862d84b622a34f0c80bb"
+    "/designer/sfx.js": {
+      "servedSha256": "90db82703cb9d32c106992c1d67610056a319048d4030db77490642ce8c4dc55",
+      "bytes": 36566,
+      "repoSha256": "90db82703cb9d32c106992c1d67610056a319048d4030db77490642ce8c4dc55"
     },
     "/designer/kit/stage.js": {
       "servedSha256": "35bf7af6c2b8836446afbbf1726e87c86d6eb9c91249de3c99855100136389f1",
       "bytes": 13493,
       "repoSha256": "9c79a56096dc505b26ef35e990e4f04218ac40cceeaefd42ad958242ff38f3ac"
     },
-    "/designer/kit/vendor/three/addons/loaders/STLLoader.js": {
-      "servedSha256": "896d006a48b8f125385a485ccae154dadee801a953f0b45ceffe7ddd8a29ca93",
-      "bytes": 10029,
-      "repoSha256": "896d006a48b8f125385a485ccae154dadee801a953f0b45ceffe7ddd8a29ca93"
+    "/designer/leg_limits.js": {
+      "servedSha256": "81fd036758493d9f8a80a9ccc4c0986868a32dde1e3f4641dad82204ebb27d70",
+      "bytes": 7260,
+      "repoSha256": "81fd036758493d9f8a80a9ccc4c0986868a32dde1e3f4641dad82204ebb27d70"
     },
     "/designer/robot_kinematics.js": {
       "servedSha256": "55b3628c1f820fc4748fa223bf110635accaf662d746375076a22cde3c95033b",
       "bytes": 1060,
       "repoSha256": "55b3628c1f820fc4748fa223bf110635accaf662d746375076a22cde3c95033b"
     },
-    "/designer/current_turret.js": {
-      "servedSha256": "77bab0f6cdc450dbe7703e77744708a35d3636bed7873e3e40a884726f20d6a0",
-      "bytes": 7276,
-      "repoSha256": "77bab0f6cdc450dbe7703e77744708a35d3636bed7873e3e40a884726f20d6a0"
-    },
     "/designer/robot_sensors.js": {
       "servedSha256": "59b2d81595899191362594631ad138a986796bc7d3cd1c9e9c62908c0541869f",
       "bytes": 3265,
       "repoSha256": "59b2d81595899191362594631ad138a986796bc7d3cd1c9e9c62908c0541869f"
     },
-    "/designer/robot_current_source.js": {
-      "servedSha256": "5d329540b33fe01e9681d40a984538e6a04fd5623b461a5c6a95a7773feda3a4",
-      "bytes": 236,
-      "repoSha256": "5d329540b33fe01e9681d40a984538e6a04fd5623b461a5c6a95a7773feda3a4"
+    "/designer/current_turret.js": {
+      "servedSha256": "77bab0f6cdc450dbe7703e77744708a35d3636bed7873e3e40a884726f20d6a0",
+      "bytes": 7276,
+      "repoSha256": "77bab0f6cdc450dbe7703e77744708a35d3636bed7873e3e40a884726f20d6a0"
     },
-    "/designer/robot_presentations.js": {
-      "servedSha256": "c76e67b7cd16544ac0c7e29c473dff6df7abeeb65347c2d5a866fcfc8699b872",
-      "bytes": 4730,
-      "repoSha256": "c76e67b7cd16544ac0c7e29c473dff6df7abeeb65347c2d5a866fcfc8699b872"
-    },
-    "/designer/current_robot.js": {
-      "servedSha256": "c70f96ec131edef32bdffb7d23621e15d5d45b394f7f3c219f104b7845ac385d",
-      "bytes": 14469,
-      "repoSha256": "c70f96ec131edef32bdffb7d23621e15d5d45b394f7f3c219f104b7845ac385d"
+    "/designer/kit/vendor/three/addons/loaders/STLLoader.js": {
+      "servedSha256": "896d006a48b8f125385a485ccae154dadee801a953f0b45ceffe7ddd8a29ca93",
+      "bytes": 10029,
+      "repoSha256": "896d006a48b8f125385a485ccae154dadee801a953f0b45ceffe7ddd8a29ca93"
     },
     "/designer/kit/vendor/three/three.module.min.js": {
       "servedSha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
       "bytes": 670681,
       "repoSha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
     },
-    "/designer/kit/smooth_zoom.js": {
-      "servedSha256": "bc03b15d77d2ebf689273be96c3007363e7ed86f94aa86c5e545811e3ac45c70",
-      "bytes": 2574,
-      "repoSha256": "bc03b15d77d2ebf689273be96c3007363e7ed86f94aa86c5e545811e3ac45c70"
+    "/designer/robot_presentations.js": {
+      "servedSha256": "c76e67b7cd16544ac0c7e29c473dff6df7abeeb65347c2d5a866fcfc8699b872",
+      "bytes": 4730,
+      "repoSha256": "c76e67b7cd16544ac0c7e29c473dff6df7abeeb65347c2d5a866fcfc8699b872"
+    },
+    "/designer/robot_current_source.js": {
+      "servedSha256": "5d329540b33fe01e9681d40a984538e6a04fd5623b461a5c6a95a7773feda3a4",
+      "bytes": 236,
+      "repoSha256": "5d329540b33fe01e9681d40a984538e6a04fd5623b461a5c6a95a7773feda3a4"
+    },
+    "/designer/current_robot.js": {
+      "servedSha256": "c70f96ec131edef32bdffb7d23621e15d5d45b394f7f3c219f104b7845ac385d",
+      "bytes": 14469,
+      "repoSha256": "c70f96ec131edef32bdffb7d23621e15d5d45b394f7f3c219f104b7845ac385d"
     },
     "/designer/kit/vendor/three/addons/controls/OrbitControls.js": {
       "servedSha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064",
       "bytes": 29868,
       "repoSha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064"
+    },
+    "/designer/kit/smooth_zoom.js": {
+      "servedSha256": "bc03b15d77d2ebf689273be96c3007363e7ed86f94aa86c5e545811e3ac45c70",
+      "bytes": 2574,
+      "repoSha256": "bc03b15d77d2ebf689273be96c3007363e7ed86f94aa86c5e545811e3ac45c70"
     },
     "/designer/kit/assembly/guide.js": {
       "servedSha256": "4d2d4bc138665a4dfd171f2f3b4419e34e24da846f0e9100701a06d884604367",
@@ -6141,25 +6121,15 @@
       "bytes": 81346,
       "repoSha256": "02a7384b877f4af3adef5090be0feffe2e4ac9c10acfc51e8f202469f1f74b71"
     },
-    "/exports/sim/turret_box/pan_spacer.stl": {
-      "servedSha256": "767862d0b1c5457447451b487f87893f70fd6d92b5c08a690c28ca95db81c3f0",
-      "bytes": 25284,
-      "repoSha256": "767862d0b1c5457447451b487f87893f70fd6d92b5c08a690c28ca95db81c3f0"
-    },
-    "/exports/sim/turret_box/pan_pinion.stl": {
-      "servedSha256": "813b0ae7875a591b9aa6fd5c40adb270c17ec47576d3a5f8493108e1030ebdf7",
-      "bytes": 164684,
-      "repoSha256": "813b0ae7875a591b9aa6fd5c40adb270c17ec47576d3a5f8493108e1030ebdf7"
-    },
-    "/exports/sim/turret_box/tilt_yoke.stl": {
-      "servedSha256": "b2604c2bd46b0dfd7dbe09adc4648082b82802d8d9fd5c7cee3f2722440bea9b",
-      "bytes": 308184,
-      "repoSha256": "b2604c2bd46b0dfd7dbe09adc4648082b82802d8d9fd5c7cee3f2722440bea9b"
-    },
     "/exports/sim/turret_box/base_board_carrier.stl": {
       "servedSha256": "b5e65ffc2e5912d1e5fb8a6af8d3cbaa00cb7675f65a4a066badd91d2074cb5b",
       "bytes": 114284,
       "repoSha256": "b5e65ffc2e5912d1e5fb8a6af8d3cbaa00cb7675f65a4a066badd91d2074cb5b"
+    },
+    "/exports/sim/turret_box/pan_spacer.stl": {
+      "servedSha256": "767862d0b1c5457447451b487f87893f70fd6d92b5c08a690c28ca95db81c3f0",
+      "bytes": 25284,
+      "repoSha256": "767862d0b1c5457447451b487f87893f70fd6d92b5c08a690c28ca95db81c3f0"
     },
     "/exports/sim/turret_box/pan_base.stl": {
       "servedSha256": "e6c7b413103054d1fec7450d2d6511bb6665fd42b3167f80d099e8d0c5ecd8c6",
@@ -6171,30 +6141,40 @@
       "bytes": 374084,
       "repoSha256": "b8f3a1da167be501326ad764f364411fa1f1af345b05f163ac8aeb5d84185ec1"
     },
+    "/exports/sim/turret_box/pan_pinion.stl": {
+      "servedSha256": "813b0ae7875a591b9aa6fd5c40adb270c17ec47576d3a5f8493108e1030ebdf7",
+      "bytes": 164684,
+      "repoSha256": "813b0ae7875a591b9aa6fd5c40adb270c17ec47576d3a5f8493108e1030ebdf7"
+    },
+    "/exports/sim/turret_box/tilt_yoke.stl": {
+      "servedSha256": "b2604c2bd46b0dfd7dbe09adc4648082b82802d8d9fd5c7cee3f2722440bea9b",
+      "bytes": 308184,
+      "repoSha256": "b2604c2bd46b0dfd7dbe09adc4648082b82802d8d9fd5c7cee3f2722440bea9b"
+    },
     "/exports/sim/turret_box/cradle.stl": {
       "servedSha256": "fc785651c0c2b138aa3450bd982ebbae8ae814c2fb07d846d16951142e3290dd",
       "bytes": 116684,
       "repoSha256": "fc785651c0c2b138aa3450bd982ebbae8ae814c2fb07d846d16951142e3290dd"
-    },
-    "/exports/sim/turret_box/horn_boss.stl": {
-      "servedSha256": "2f15d2bc58b23d87844daa6fe2a5df860250dc544fa585ca9b45702c6b3efc60",
-      "bytes": 51284,
-      "repoSha256": "2f15d2bc58b23d87844daa6fe2a5df860250dc544fa585ca9b45702c6b3efc60"
     },
     "/exports/sim/turret_box/pivot_spacer.stl": {
       "servedSha256": "f8808fa2538a123d433bdb1f11cc2bd7f6815e315b8d7a734ea74cba916c1630",
       "bytes": 25284,
       "repoSha256": "f8808fa2538a123d433bdb1f11cc2bd7f6815e315b8d7a734ea74cba916c1630"
     },
+    "/exports/sim/turret_box/horn_boss.stl": {
+      "servedSha256": "2f15d2bc58b23d87844daa6fe2a5df860250dc544fa585ca9b45702c6b3efc60",
+      "bytes": 51284,
+      "repoSha256": "2f15d2bc58b23d87844daa6fe2a5df860250dc544fa585ca9b45702c6b3efc60"
+    },
+    "/exports/sim/turret_box/cartridge_body.stl": {
+      "servedSha256": "777ec8152d87f95daca3fe4a38b63f3406b9a2d9071ec568132658e64f708af6",
+      "bytes": 633684,
+      "repoSha256": "777ec8152d87f95daca3fe4a38b63f3406b9a2d9071ec568132658e64f708af6"
+    },
     "/exports/sim/turret_box/flywheel.stl": {
       "servedSha256": "3f7a9f58bcb420e150f6bb5bc737b633f07f55686d29c3b47b5adfe30217b081",
       "bytes": 29484,
       "repoSha256": "3f7a9f58bcb420e150f6bb5bc737b633f07f55686d29c3b47b5adfe30217b081"
-    },
-    "/exports/sim/turret_box/flywheel_tyre.stl": {
-      "servedSha256": "bef7b5943b4c71b6247b40726dde280ab5b27d082f952d2481cd2b913498bdf1",
-      "bytes": 16884,
-      "repoSha256": "bef7b5943b4c71b6247b40726dde280ab5b27d082f952d2481cd2b913498bdf1"
     },
     "/exports/sim/turret_box/flywheel_m.stl": {
       "servedSha256": "28cb2d4c9b3ee706e76154e6093e0270050c182139eee9e720fc5b75da13d87a",
@@ -6206,15 +6186,20 @@
       "bytes": 16884,
       "repoSha256": "bdefd70d688d63c08c1b2cddf9a164fb3dfaef17c880c2061c286be0a2ac789a"
     },
+    "/exports/sim/turret_box/flywheel_tyre.stl": {
+      "servedSha256": "bef7b5943b4c71b6247b40726dde280ab5b27d082f952d2481cd2b913498bdf1",
+      "bytes": 16884,
+      "repoSha256": "bef7b5943b4c71b6247b40726dde280ab5b27d082f952d2481cd2b913498bdf1"
+    },
     "/exports/sim/turret_box/dial.stl": {
       "servedSha256": "747c9beb8ce984e100f5cead5c4f1e87da82cce856b00facb737fdf4e53363b5",
       "bytes": 124884,
       "repoSha256": "747c9beb8ce984e100f5cead5c4f1e87da82cce856b00facb737fdf4e53363b5"
     },
-    "/exports/sim/turret_box/cartridge_body.stl": {
-      "servedSha256": "777ec8152d87f95daca3fe4a38b63f3406b9a2d9071ec568132658e64f708af6",
-      "bytes": 633684,
-      "repoSha256": "777ec8152d87f95daca3fe4a38b63f3406b9a2d9071ec568132658e64f708af6"
+    "/exports/sim/turret_box/hopper_lid.stl": {
+      "servedSha256": "81820009e0bda11d95a5932178d9b46296510bfe82f3fb87263348b2bd14a60d",
+      "bytes": 99284,
+      "repoSha256": "81820009e0bda11d95a5932178d9b46296510bfe82f3fb87263348b2bd14a60d"
     },
     "/exports/sim/turret_box/hopper.stl": {
       "servedSha256": "51eedcf5187fac296619bdec473b082b535099fb7ced0813581d65a9e6938c43",
@@ -6226,20 +6211,15 @@
       "bytes": 22484,
       "repoSha256": "e7081ed1e282ae41d6a28c93c7697e631490408823e378013067ffcff1c86a32"
     },
-    "/exports/sim/turret_box/hopper_lid.stl": {
-      "servedSha256": "81820009e0bda11d95a5932178d9b46296510bfe82f3fb87263348b2bd14a60d",
-      "bytes": 99284,
-      "repoSha256": "81820009e0bda11d95a5932178d9b46296510bfe82f3fb87263348b2bd14a60d"
+    "/exports/sim/turret_box/barrel.stl": {
+      "servedSha256": "b2c1685547859c328fe3e15d5253e9c52580940c6b230405d91aabc6e693cf8c",
+      "bytes": 96784,
+      "repoSha256": "b2c1685547859c328fe3e15d5253e9c52580940c6b230405d91aabc6e693cf8c"
     },
     "/exports/sim/turret_box/laser_mount.stl": {
       "servedSha256": "999f8a6297d822ea7de537d0da460596eee44cc568d8137b02c2b5b23a5cd6bb",
       "bytes": 104784,
       "repoSha256": "999f8a6297d822ea7de537d0da460596eee44cc568d8137b02c2b5b23a5cd6bb"
-    },
-    "/exports/sim/turret_box/barrel.stl": {
-      "servedSha256": "b2c1685547859c328fe3e15d5253e9c52580940c6b230405d91aabc6e693cf8c",
-      "bytes": 96784,
-      "repoSha256": "b2c1685547859c328fe3e15d5253e9c52580940c6b230405d91aabc6e693cf8c"
     },
     "/exports/sim/turret_box/bumper_ring.stl": {
       "servedSha256": "5c4b34592d0a649b70c839fa44ff1d412b77eaec6f1051e761dd69ddcd18e483",
@@ -6256,11 +6236,6 @@
       "bytes": 45284,
       "repoSha256": "7fecea689680baaef9812fb0dbc98438600f5f4096dc5e3d455c7c82b4c52e3e"
     },
-    "/exports/sim/turret_box/board_bay_lid.stl": {
-      "servedSha256": "bfe64593cd0061e37e6074e4d83aabe23dcf36a270b31aa7123fa6f24edc7482",
-      "bytes": 12484,
-      "repoSha256": "bfe64593cd0061e37e6074e4d83aabe23dcf36a270b31aa7123fa6f24edc7482"
-    },
     "/exports/sim/turret_box/board_bay.stl": {
       "servedSha256": "667e34b614bad21f56378680f3ab7e60350056394fc1002fb330d4be2e901282",
       "bytes": 137684,
@@ -6270,6 +6245,16 @@
       "servedSha256": "31eee127b22aee6e8ea7c0e60f98be21fac42e26953df44fd439fd1291b5dce7",
       "bytes": 20684,
       "repoSha256": "31eee127b22aee6e8ea7c0e60f98be21fac42e26953df44fd439fd1291b5dce7"
+    },
+    "/exports/sim/turret_box/board_bay_lid.stl": {
+      "servedSha256": "bfe64593cd0061e37e6074e4d83aabe23dcf36a270b31aa7123fa6f24edc7482",
+      "bytes": 12484,
+      "repoSha256": "bfe64593cd0061e37e6074e4d83aabe23dcf36a270b31aa7123fa6f24edc7482"
+    },
+    "/exports/sim/turret_box/pan_bearing_inner.stl": {
+      "servedSha256": "5781f47a620e882dbca51662ef8be79923b37b425e2ede04054e0b11b76e08db",
+      "bytes": 16884,
+      "repoSha256": "5781f47a620e882dbca51662ef8be79923b37b425e2ede04054e0b11b76e08db"
     },
     "/exports/sim/turret_box/pan_bearing.stl": {
       "servedSha256": "2d21384bedc5d34882c3047b69ac6192b19c7fd011450336fd4e5fa3b3945322",
@@ -6281,20 +6266,15 @@
       "bytes": 22484,
       "repoSha256": "9b86035e26d244e1cce1a3ed2d8dee00ef9a19f38f207ea13f24f40bd94da27e"
     },
-    "/exports/sim/turret_box/pan_bearing_inner.stl": {
-      "servedSha256": "5781f47a620e882dbca51662ef8be79923b37b425e2ede04054e0b11b76e08db",
-      "bytes": 16884,
-      "repoSha256": "5781f47a620e882dbca51662ef8be79923b37b425e2ede04054e0b11b76e08db"
-    },
     "/exports/sim/turret_box/pan_clamp.stl": {
       "servedSha256": "41edf7d1c9ba45bab274695bd55303e2bf6eb39d8eae922b5573ba72ac8e51fa",
       "bytes": 83484,
       "repoSha256": "41edf7d1c9ba45bab274695bd55303e2bf6eb39d8eae922b5573ba72ac8e51fa"
     },
-    "/exports/sim/turret_box/stop_lug.stl": {
-      "servedSha256": "fa46179bc32f6f2ebd8b443a87aa0c8b999033105f9a7dab27ae40805726172d",
-      "bytes": 25684,
-      "repoSha256": "fa46179bc32f6f2ebd8b443a87aa0c8b999033105f9a7dab27ae40805726172d"
+    "/exports/sim/turret_box/cradle_plate_l.stl": {
+      "servedSha256": "bec2c93cbc0d6360bc3da9ef65ece94b892ef675a7b924472d89abc1de2c5a25",
+      "bytes": 121284,
+      "repoSha256": "bec2c93cbc0d6360bc3da9ef65ece94b892ef675a7b924472d89abc1de2c5a25"
     },
     "/exports/sim/turret_box/cradle_plate_r.stl": {
       "servedSha256": "b1383a08f471051ebd798887be08623100795f54d127c942845e8fddd0bb0086",
@@ -6305,6 +6285,11 @@
       "servedSha256": "1d8e208f276dfa4503541d079d4e8b81614eb9de0b747c75a45855cf8aa33d62",
       "bytes": 16684,
       "repoSha256": "1d8e208f276dfa4503541d079d4e8b81614eb9de0b747c75a45855cf8aa33d62"
+    },
+    "/exports/sim/turret_box/stop_lug.stl": {
+      "servedSha256": "fa46179bc32f6f2ebd8b443a87aa0c8b999033105f9a7dab27ae40805726172d",
+      "bytes": 25684,
+      "repoSha256": "fa46179bc32f6f2ebd8b443a87aa0c8b999033105f9a7dab27ae40805726172d"
     },
     "/exports/sim/turret_box/slip_ring_rotor.stl": {
       "servedSha256": "9278231204a19898ee2b61958537ea1a32613560a7666a81cd836fc424d04037",
@@ -6321,11 +6306,6 @@
       "bytes": 33684,
       "repoSha256": "1c56b19b40c8264e3251d1130c6d832b1100623dc5fbf31b3948972075eb52f5"
     },
-    "/exports/sim/turret_box/cradle_plate_l.stl": {
-      "servedSha256": "bec2c93cbc0d6360bc3da9ef65ece94b892ef675a7b924472d89abc1de2c5a25",
-      "bytes": 121284,
-      "repoSha256": "bec2c93cbc0d6360bc3da9ef65ece94b892ef675a7b924472d89abc1de2c5a25"
-    },
     "/exports/sim/turret_box/base_board.stl": {
       "servedSha256": "332e660ebbb9c2d64c3347007435c16987449480d2b4d0889b92ea2ba659c51f",
       "bytes": 40684,
@@ -6336,35 +6316,25 @@
       "bytes": 71284,
       "repoSha256": "5714b5671b299587ae5d8566252e39e6553038a489a73d0a6fdf013915fbde05"
     },
-    "/exports/sim/turret_box/base_carrier_screws.stl": {
-      "servedSha256": "01dd7e0d390695df505117291ab9021030b04c2a9ab03c44ff60ebecab6df3e7",
-      "bytes": 71284,
-      "repoSha256": "01dd7e0d390695df505117291ab9021030b04c2a9ab03c44ff60ebecab6df3e7"
-    },
     "/exports/sim/turret_box/base_board_inserts.stl": {
       "servedSha256": "7e62cb42e5c439002ff827c5de5e6b3b34c3ca5c4f075b4f183f0d7672fc8bca",
       "bytes": 67284,
       "repoSha256": "7e62cb42e5c439002ff827c5de5e6b3b34c3ca5c4f075b4f183f0d7672fc8bca"
     },
-    "/exports/sim/turret_box/base_carrier_inserts.stl": {
-      "servedSha256": "3c2a2eb1a32527dbfba21a7419ae223fc9eab72e013f77cc12a6e48c9a5262f1",
-      "bytes": 67284,
-      "repoSha256": "3c2a2eb1a32527dbfba21a7419ae223fc9eab72e013f77cc12a6e48c9a5262f1"
-    },
-    "/exports/sim/turret_box/turret_board.stl": {
-      "servedSha256": "7f940e6d05216891baed76704919b23da7bdbbd5c323dcbd732e80932eece323",
-      "bytes": 69084,
-      "repoSha256": "7f940e6d05216891baed76704919b23da7bdbbd5c323dcbd732e80932eece323"
+    "/exports/sim/turret_box/index_magnet.stl": {
+      "servedSha256": "b7fdf5248c405ca731dce2e55072904833e5164a50ccb2af0c261107a1582228",
+      "bytes": 8284,
+      "repoSha256": "b7fdf5248c405ca731dce2e55072904833e5164a50ccb2af0c261107a1582228"
     },
     "/exports/sim/turret_box/hall_switch.stl": {
       "servedSha256": "7080d0d027e32403a036b13a2aceafb31fd228a7bf2240c1e736a771d931d95a",
       "bytes": 684,
       "repoSha256": "7080d0d027e32403a036b13a2aceafb31fd228a7bf2240c1e736a771d931d95a"
     },
-    "/exports/sim/turret_box/index_magnet.stl": {
-      "servedSha256": "b7fdf5248c405ca731dce2e55072904833e5164a50ccb2af0c261107a1582228",
-      "bytes": 8284,
-      "repoSha256": "b7fdf5248c405ca731dce2e55072904833e5164a50ccb2af0c261107a1582228"
+    "/exports/sim/turret_box/base_carrier_screws.stl": {
+      "servedSha256": "01dd7e0d390695df505117291ab9021030b04c2a9ab03c44ff60ebecab6df3e7",
+      "bytes": 71284,
+      "repoSha256": "01dd7e0d390695df505117291ab9021030b04c2a9ab03c44ff60ebecab6df3e7"
     },
     "/exports/sim/turret_box/dt_receptacle.stl": {
       "servedSha256": "0e436b19a1c1dabd5605a3744760b4f7a16f8bff160cd067c66643dcd94773af",
@@ -6376,10 +6346,15 @@
       "bytes": 1084,
       "repoSha256": "ebfbd7c35f242e6d8a123b8b6c9e0be10f66a9a45400d13a746c44c8172ec64f"
     },
-    "/exports/sim/turret_box/tilt_servo.stl": {
-      "servedSha256": "12a10874ac27721475d08ba9bc6463fd07f74d7bc506a84a2c0d35a0e45adca8",
-      "bytes": 20684,
-      "repoSha256": "12a10874ac27721475d08ba9bc6463fd07f74d7bc506a84a2c0d35a0e45adca8"
+    "/exports/sim/turret_box/turret_board.stl": {
+      "servedSha256": "7f940e6d05216891baed76704919b23da7bdbbd5c323dcbd732e80932eece323",
+      "bytes": 69084,
+      "repoSha256": "7f940e6d05216891baed76704919b23da7bdbbd5c323dcbd732e80932eece323"
+    },
+    "/exports/sim/turret_box/base_carrier_inserts.stl": {
+      "servedSha256": "3c2a2eb1a32527dbfba21a7419ae223fc9eab72e013f77cc12a6e48c9a5262f1",
+      "bytes": 67284,
+      "repoSha256": "3c2a2eb1a32527dbfba21a7419ae223fc9eab72e013f77cc12a6e48c9a5262f1"
     },
     "/exports/sim/turret_box/tilt_bearing.stl": {
       "servedSha256": "9bb667ae3e0ddff782cfb196e31dc97614ac69709d1d3120882d58c4f14330a0",
@@ -6390,6 +6365,11 @@
       "servedSha256": "0055271dd6db32546c315d669cac48ed536d45d330aaa8fc8be121e250728b65",
       "bytes": 16884,
       "repoSha256": "0055271dd6db32546c315d669cac48ed536d45d330aaa8fc8be121e250728b65"
+    },
+    "/exports/sim/turret_box/tilt_servo.stl": {
+      "servedSha256": "12a10874ac27721475d08ba9bc6463fd07f74d7bc506a84a2c0d35a0e45adca8",
+      "bytes": 20684,
+      "repoSha256": "12a10874ac27721475d08ba9bc6463fd07f74d7bc506a84a2c0d35a0e45adca8"
     },
     "/exports/sim/turret_box/shoulder_screw.stl": {
       "servedSha256": "b072039d30f95ff9f852e7467855b22d0794b5928d7edabb737edb280128aa67",
@@ -6416,15 +6396,15 @@
       "bytes": 684,
       "repoSha256": "8cc013dd96e24cf12f67cd0db26cd21af1f8120954896c39c4fb4beaf3705036"
     },
-    "/exports/sim/turret_box/esc_r.stl": {
-      "servedSha256": "b60dbd3221adb253c7dc6f8ca51da6bbb939e93ce1a75c4aeb649cef2cd6f1c1",
-      "bytes": 684,
-      "repoSha256": "b60dbd3221adb253c7dc6f8ca51da6bbb939e93ce1a75c4aeb649cef2cd6f1c1"
-    },
     "/exports/sim/turret_box/ct_thumbscrew.stl": {
       "servedSha256": "a37acd10de534137dd999285af8f271a66df067d04518870d5e88fe926fc72d2",
       "bytes": 16684,
       "repoSha256": "a37acd10de534137dd999285af8f271a66df067d04518870d5e88fe926fc72d2"
+    },
+    "/exports/sim/turret_box/esc_r.stl": {
+      "servedSha256": "b60dbd3221adb253c7dc6f8ca51da6bbb939e93ce1a75c4aeb649cef2cd6f1c1",
+      "bytes": 684,
+      "repoSha256": "b60dbd3221adb253c7dc6f8ca51da6bbb939e93ce1a75c4aeb649cef2cd6f1c1"
     },
     "/exports/sim/turret_box/feed_motor.stl": {
       "servedSha256": "36c7235730be59cace50c6206327f7a2ee7734f34b7569dd6ad8db2e107c5e0d",
@@ -6441,15 +6421,15 @@
       "bytes": 24684,
       "repoSha256": "2286a1a86fa2524f1edee276e1fc5506425a6e49d3516ce8196262c759b69262"
     },
-    "/exports/sim/turret_box/laser_inserts.stl": {
-      "servedSha256": "b6ee5a71c3e91f15e123a2ff51fdb4f7c6bed0e82b75aa94ae323a94b1b6057a",
-      "bytes": 33684,
-      "repoSha256": "b6ee5a71c3e91f15e123a2ff51fdb4f7c6bed0e82b75aa94ae323a94b1b6057a"
-    },
     "/exports/sim/turret_box/hopper_inserts.stl": {
       "servedSha256": "dc4851af1a041a5967819d8f77f49cb98e83e2cfa577a40fe26ad906c43493d7",
       "bytes": 50484,
       "repoSha256": "dc4851af1a041a5967819d8f77f49cb98e83e2cfa577a40fe26ad906c43493d7"
+    },
+    "/exports/sim/turret_box/laser_inserts.stl": {
+      "servedSha256": "b6ee5a71c3e91f15e123a2ff51fdb4f7c6bed0e82b75aa94ae323a94b1b6057a",
+      "bytes": 33684,
+      "repoSha256": "b6ee5a71c3e91f15e123a2ff51fdb4f7c6bed0e82b75aa94ae323a94b1b6057a"
     },
     "/exports/sim/turret_box/box_deck.stl": {
       "servedSha256": "b2a2fbf1f8c367d8eb245667a75465eadd16ec193c21f878cf650fe781134a69",
@@ -6461,15 +6441,25 @@
       "bytes": 139484,
       "repoSha256": "753db627e5f9517c579a164a28ca849f87f46cea2a615ed5d001c6f27b523291"
     },
+    "/exports/sim/turret_box/pod_cover.stl": {
+      "servedSha256": "281585a98a490188ac611d7b61242682dd8d0389fa736f298997b905f29db33c",
+      "bytes": 77484,
+      "repoSha256": "281585a98a490188ac611d7b61242682dd8d0389fa736f298997b905f29db33c"
+    },
     "/exports/sim/turret_box/pod_xt60.stl": {
       "servedSha256": "672aac85c5c1c6df2920decae5f4c62ba0f5a2f420e4f88455c2b772ebb8cd66",
       "bytes": 684,
       "repoSha256": "672aac85c5c1c6df2920decae5f4c62ba0f5a2f420e4f88455c2b772ebb8cd66"
     },
-    "/exports/sim/turret_box/pod_switch.stl": {
-      "servedSha256": "d1e8061523c99314dd28a1c465f0c6acfbc257769c90008f854b2c15bb6e9e0e",
+    "/exports/sim/turret_box/pod_usb.stl": {
+      "servedSha256": "6765c265ec01158b60b036c5d6ab4b128d31f9b8b9dc2160902dd63deab8acbe",
       "bytes": 684,
-      "repoSha256": "d1e8061523c99314dd28a1c465f0c6acfbc257769c90008f854b2c15bb6e9e0e"
+      "repoSha256": "6765c265ec01158b60b036c5d6ab4b128d31f9b8b9dc2160902dd63deab8acbe"
+    },
+    "/exports/sim/turret_box/pod_wago.stl": {
+      "servedSha256": "d774d431dc1b30bcf1410fd9d2739d635e3d409eef939dd8d2350d307ea66f2a",
+      "bytes": 684,
+      "repoSha256": "d774d431dc1b30bcf1410fd9d2739d635e3d409eef939dd8d2350d307ea66f2a"
     },
     "/exports/sim/turret_box/pod_fuse.stl": {
       "servedSha256": "223b9e45f8e233211fb12822909c76109400330de7af7da281d2cdc20e5273d1",
@@ -6481,20 +6471,10 @@
       "bytes": 684,
       "repoSha256": "0dfa4586b0dc382bc3e8d5687aa4ca6206701a60475e2e256844063db9bc8d7c"
     },
-    "/exports/sim/turret_box/pod_cover.stl": {
-      "servedSha256": "281585a98a490188ac611d7b61242682dd8d0389fa736f298997b905f29db33c",
-      "bytes": 77484,
-      "repoSha256": "281585a98a490188ac611d7b61242682dd8d0389fa736f298997b905f29db33c"
-    },
-    "/exports/sim/turret_box/pod_usb.stl": {
-      "servedSha256": "6765c265ec01158b60b036c5d6ab4b128d31f9b8b9dc2160902dd63deab8acbe",
+    "/exports/sim/turret_box/pod_switch.stl": {
+      "servedSha256": "d1e8061523c99314dd28a1c465f0c6acfbc257769c90008f854b2c15bb6e9e0e",
       "bytes": 684,
-      "repoSha256": "6765c265ec01158b60b036c5d6ab4b128d31f9b8b9dc2160902dd63deab8acbe"
-    },
-    "/exports/sim/turret_box/pod_wago.stl": {
-      "servedSha256": "d774d431dc1b30bcf1410fd9d2739d635e3d409eef939dd8d2350d307ea66f2a",
-      "bytes": 684,
-      "repoSha256": "d774d431dc1b30bcf1410fd9d2739d635e3d409eef939dd8d2350d307ea66f2a"
+      "repoSha256": "d1e8061523c99314dd28a1c465f0c6acfbc257769c90008f854b2c15bb6e9e0e"
     },
     "/exports/sim/turret_box/lid_screw_1.stl": {
       "servedSha256": "0e8a09778dc6580a06875db42ceab167c5742af5ed1a5291eba394518a8414a9",
@@ -6516,11 +6496,6 @@
       "bytes": 16684,
       "repoSha256": "50a697cef2d8f69da6e2b4b1526e67fd7f077bf762a9376a998c931df4814359"
     },
-    "/exports/sim/turret_box/j501_side_hatch.stl": {
-      "servedSha256": "abcf1d6d13cded51e6598565851ffc87fd03b0cc07377033ab5a8a82469c9fe1",
-      "bytes": 42684,
-      "repoSha256": "abcf1d6d13cded51e6598565851ffc87fd03b0cc07377033ab5a8a82469c9fe1"
-    },
     "/exports/sim/turret_box/j501_front_no_gmsl.stl": {
       "servedSha256": "0c924692974360c348a629fd0a1f41e0cef87ce43eac11979ba1001161edd2a3",
       "bytes": 400084,
@@ -6530,6 +6505,11 @@
       "servedSha256": "7941a3c7329ff8398ee1c44f063f697338a5df7f52b5a58fac916003ed8677f6",
       "bytes": 399984,
       "repoSha256": "7941a3c7329ff8398ee1c44f063f697338a5df7f52b5a58fac916003ed8677f6"
+    },
+    "/exports/sim/turret_box/j501_side_hatch.stl": {
+      "servedSha256": "abcf1d6d13cded51e6598565851ffc87fd03b0cc07377033ab5a8a82469c9fe1",
+      "bytes": 42684,
+      "repoSha256": "abcf1d6d13cded51e6598565851ffc87fd03b0cc07377033ab5a8a82469c9fe1"
     },
     "/exports/sim/turret_box/j501_cover.stl": {
       "servedSha256": "2886914f7c99ce01301d06d3cd22acdbf2876c49dcae07412aabbc404d3cd5b8",
@@ -6551,15 +6531,15 @@
       "bytes": 3190,
       "repoSha256": "f020b66cdd10b9b78e9902df7e37c1bdc36f68faac8856215bc5d61569296cd1"
     },
-    "/designer/character/talk.css": {
-      "servedSha256": "de4e533d2c1c147bfe15331e96be02fedf68aeb015fd24d978c97f8e2de376f8",
-      "bytes": 9796,
-      "repoSha256": "de4e533d2c1c147bfe15331e96be02fedf68aeb015fd24d978c97f8e2de376f8"
-    },
     "/designer/sim_gamepad.js": {
       "servedSha256": "6c4867ed61d50e17e8a1fab6ebc46529ff9849dcecfdaf6c7f49ebb41f27af9d",
       "bytes": 8036,
       "repoSha256": "6c4867ed61d50e17e8a1fab6ebc46529ff9849dcecfdaf6c7f49ebb41f27af9d"
+    },
+    "/designer/character/talk.css": {
+      "servedSha256": "de4e533d2c1c147bfe15331e96be02fedf68aeb015fd24d978c97f8e2de376f8",
+      "bytes": 9796,
+      "repoSha256": "de4e533d2c1c147bfe15331e96be02fedf68aeb015fd24d978c97f8e2de376f8"
     },
     "/designer/kit/gamepad/index.js": {
       "servedSha256": "7fc398896d82c5184b1488d8b27ae73c89653fd7ea4c1d8765c1c5ee4c15eefc",
@@ -6596,25 +6576,25 @@
       "bytes": 647900,
       "repoSha256": "3183870617a7ca3182c4a79a2afd8890a546ac2a3353cacc98e5295a63e64fe3"
     },
-    "/web/robot-current/meshes/floor_tray.stl": {
-      "servedSha256": "7059bd1083e121c2ee167db6870bda2e8b1dd1ba8a2d63cd7ec86de00ba9fa7e",
-      "bytes": 238084,
-      "repoSha256": "7059bd1083e121c2ee167db6870bda2e8b1dd1ba8a2d63cd7ec86de00ba9fa7e"
-    },
     "/web/robot-current/meshes/cheek_left.stl": {
       "servedSha256": "44ae1db5cdfe3cdad535d45c0d9bf04c9563caa92c45777bdb2a07ba26106ecd",
       "bytes": 276484,
       "repoSha256": "44ae1db5cdfe3cdad535d45c0d9bf04c9563caa92c45777bdb2a07ba26106ecd"
     },
-    "/web/robot-current/meshes/belly_plate.stl": {
-      "servedSha256": "85d739b5efb252123c977e1d08fe71c7eb5efa2fe9b380f661df523499d32404",
-      "bytes": 148084,
-      "repoSha256": "85d739b5efb252123c977e1d08fe71c7eb5efa2fe9b380f661df523499d32404"
-    },
     "/web/robot-current/meshes/cheek_right.stl": {
       "servedSha256": "bcbf60762830b42d8097e683d74f90e60a5ba3a6f478382d6800320298f1ce8b",
       "bytes": 276484,
       "repoSha256": "bcbf60762830b42d8097e683d74f90e60a5ba3a6f478382d6800320298f1ce8b"
+    },
+    "/web/robot-current/meshes/floor_tray.stl": {
+      "servedSha256": "7059bd1083e121c2ee167db6870bda2e8b1dd1ba8a2d63cd7ec86de00ba9fa7e",
+      "bytes": 238084,
+      "repoSha256": "7059bd1083e121c2ee167db6870bda2e8b1dd1ba8a2d63cd7ec86de00ba9fa7e"
+    },
+    "/web/robot-current/meshes/belly_plate.stl": {
+      "servedSha256": "85d739b5efb252123c977e1d08fe71c7eb5efa2fe9b380f661df523499d32404",
+      "bytes": 148084,
+      "repoSha256": "85d739b5efb252123c977e1d08fe71c7eb5efa2fe9b380f661df523499d32404"
     },
     "/web/robot-current/meshes/deck.stl": {
       "servedSha256": "f3b56e3794363637ec7231318490a3e19a64d873f34ffd4bd90e71c06be54f57",
@@ -6706,11 +6686,6 @@
       "bytes": 26284,
       "repoSha256": "ea734771213eec5b58a12ce448917cbd6eaa9ba1ff4d31b8b4fbb5148241d600"
     },
-    "/web/robot-current/meshes/bus_insulator_1.stl": {
-      "servedSha256": "454973e6b24d589c4b679ae861f1c5707e2e22a46b13013ff95e9ca5291fbbb0",
-      "bytes": 106284,
-      "repoSha256": "454973e6b24d589c4b679ae861f1c5707e2e22a46b13013ff95e9ca5291fbbb0"
-    },
     "/web/robot-current/meshes/bus_bar_1.stl": {
       "servedSha256": "0d165115864b823e1d024e413c2006c8038dcd627c09c16261bccf0b79909a20",
       "bytes": 60884,
@@ -6720,6 +6695,11 @@
       "servedSha256": "6eb2567446b0576afb304a7e94aca1b2202a74ee73d2c8353943b9145736bf45",
       "bytes": 60884,
       "repoSha256": "6eb2567446b0576afb304a7e94aca1b2202a74ee73d2c8353943b9145736bf45"
+    },
+    "/web/robot-current/meshes/bus_insulator_1.stl": {
+      "servedSha256": "454973e6b24d589c4b679ae861f1c5707e2e22a46b13013ff95e9ca5291fbbb0",
+      "bytes": 106284,
+      "repoSha256": "454973e6b24d589c4b679ae861f1c5707e2e22a46b13013ff95e9ca5291fbbb0"
     },
     "/web/robot-current/meshes/bus_insulator_2.stl": {
       "servedSha256": "196351b199b3c97bd0a65677548115d82dbfce7030eb8f06f5c123de4078611a",
@@ -6786,15 +6766,15 @@
       "bytes": 148084,
       "repoSha256": "7c0837cc4d0537ed4e37ed63985f0dac74096aaa1e9ca82d83e21bcde407acc1"
     },
-    "/web/robot-current/meshes/ear_bracket_l.stl": {
-      "servedSha256": "1022646f52196efbfd4c64ff571f7f653b8039da8f24ca84c2fd31ee1c82553c",
-      "bytes": 47484,
-      "repoSha256": "1022646f52196efbfd4c64ff571f7f653b8039da8f24ca84c2fd31ee1c82553c"
-    },
     "/web/robot-current/meshes/shell_side_l_rear.stl": {
       "servedSha256": "a3b3510a39cf3ca37b55947e2f8b65c656356d83c823b2175aca71e88f036ba8",
       "bytes": 244484,
       "repoSha256": "a3b3510a39cf3ca37b55947e2f8b65c656356d83c823b2175aca71e88f036ba8"
+    },
+    "/web/robot-current/meshes/ear_bracket_l.stl": {
+      "servedSha256": "1022646f52196efbfd4c64ff571f7f653b8039da8f24ca84c2fd31ee1c82553c",
+      "bytes": 47484,
+      "repoSha256": "1022646f52196efbfd4c64ff571f7f653b8039da8f24ca84c2fd31ee1c82553c"
     },
     "/web/robot-current/meshes/shell_side_r_front.stl": {
       "servedSha256": "de2fa4fbf478d22e90c0d92d413cf50e3c7ed5ef0508ccb817219874d520978b",
@@ -6821,15 +6801,15 @@
       "bytes": 136884,
       "repoSha256": "18cfe9d6a99b85a86b8d76ce0e96c115422d5a17cffe6b370a67b3269499cb6b"
     },
-    "/web/robot-current/meshes/shell_hatch.stl": {
-      "servedSha256": "1d0f41d8049a22f480c2652047bda598e8a0f740043c224ca3b04f9e8c59ad16",
-      "bytes": 26684,
-      "repoSha256": "1d0f41d8049a22f480c2652047bda598e8a0f740043c224ca3b04f9e8c59ad16"
-    },
     "/web/robot-current/meshes/shell_door.stl": {
       "servedSha256": "10a400615e10e617dd1723f537f9c43d1f85daf5daeba696a7ad51cbdd02f2b5",
       "bytes": 43884,
       "repoSha256": "10a400615e10e617dd1723f537f9c43d1f85daf5daeba696a7ad51cbdd02f2b5"
+    },
+    "/web/robot-current/meshes/shell_hatch.stl": {
+      "servedSha256": "1d0f41d8049a22f480c2652047bda598e8a0f740043c224ca3b04f9e8c59ad16",
+      "bytes": 26684,
+      "repoSha256": "1d0f41d8049a22f480c2652047bda598e8a0f740043c224ca3b04f9e8c59ad16"
     },
     "/web/robot-current/meshes/d435_cradle_front.stl": {
       "servedSha256": "118891ea50e1939c8647a740b0f3ffbd0c5d2c6df5ff898651de3dd282af78b0",
@@ -6891,15 +6871,15 @@
       "bytes": 684,
       "repoSha256": "92dfc839ad87e19dc81e3ae486ee3672c628d15641cdca5165efc3bf5e251664"
     },
-    "/web/robot-current/meshes/item__agx_cooler.stl": {
-      "servedSha256": "32bcac3e13221c5558c5a304c680fbed63cfaa13236addd0d2435b0a0e07b4e2",
-      "bytes": 684,
-      "repoSha256": "32bcac3e13221c5558c5a304c680fbed63cfaa13236addd0d2435b0a0e07b4e2"
-    },
     "/web/robot-current/meshes/item__j501_standoff_15_16__5.stl": {
       "servedSha256": "7bae3405f9f3a984f108f7ec97350550e718f41db6cf0a41bd8a8f26b2e90a41",
       "bytes": 684,
       "repoSha256": "7bae3405f9f3a984f108f7ec97350550e718f41db6cf0a41bd8a8f26b2e90a41"
+    },
+    "/web/robot-current/meshes/item__agx_cooler.stl": {
+      "servedSha256": "32bcac3e13221c5558c5a304c680fbed63cfaa13236addd0d2435b0a0e07b4e2",
+      "bytes": 684,
+      "repoSha256": "32bcac3e13221c5558c5a304c680fbed63cfaa13236addd0d2435b0a0e07b4e2"
     },
     "/web/robot-current/meshes/item__j501_standoff_165_16__5.stl": {
       "servedSha256": "1ada73bfd9e72f6a831f15d50aba9a86ebbca013d018ecfb248c39b050003bdb",
@@ -6936,15 +6916,15 @@
       "bytes": 684,
       "repoSha256": "ce007a976cfc0fd18f5c3ea120df269ad688ebb104d4028af01a11b9fa41f6ed"
     },
-    "/web/robot-current/meshes/item__power_dcdc.stl": {
-      "servedSha256": "a8846e257f1ffde7892bc9511da5038e8a35f1199512335770324f68c2d3bc52",
-      "bytes": 684,
-      "repoSha256": "a8846e257f1ffde7892bc9511da5038e8a35f1199512335770324f68c2d3bc52"
-    },
     "/web/robot-current/meshes/item__plate_mrbf_block.stl": {
       "servedSha256": "4d4e99fb44013898ba978eddc29970367a9acf4a9273de06bcd9425249661bcc",
       "bytes": 684,
       "repoSha256": "4d4e99fb44013898ba978eddc29970367a9acf4a9273de06bcd9425249661bcc"
+    },
+    "/web/robot-current/meshes/item__power_dcdc.stl": {
+      "servedSha256": "a8846e257f1ffde7892bc9511da5038e8a35f1199512335770324f68c2d3bc52",
+      "bytes": 684,
+      "repoSha256": "a8846e257f1ffde7892bc9511da5038e8a35f1199512335770324f68c2d3bc52"
     },
     "/web/robot-current/meshes/item__plate_fuses.stl": {
       "servedSha256": "05c5206cf7f264380c244625ca435e5027853898e21eacae9ae987a690415649",
@@ -6996,25 +6976,25 @@
       "bytes": 684,
       "repoSha256": "6c39d120b77d79a87d0316cef6db7b170572b759a61f175c8a354fdc0c8aa8c8"
     },
-    "/web/robot-current/meshes/L__hip_frame.stl": {
-      "servedSha256": "adb8677e0019433add3d72da790868dad86d4ef62aa998c3aebf967f8ecc2e9f",
-      "bytes": 662484,
-      "repoSha256": "adb8677e0019433add3d72da790868dad86d4ef62aa998c3aebf967f8ecc2e9f"
-    },
-    "/web/robot-current/meshes/R__hip_frame.stl": {
-      "servedSha256": "67dcab28c26d65fcbc6deaa854658147e6ceff18ba9db34a93a4f40b723aae52",
-      "bytes": 662484,
-      "repoSha256": "67dcab28c26d65fcbc6deaa854658147e6ceff18ba9db34a93a4f40b723aae52"
-    },
     "/web/robot-current/meshes/L__output_adapter_front.stl": {
       "servedSha256": "9a9c50a9fd3baa59b0d584723f5f9be35e07f049a82bdcc0a3eb28650094f0ca",
       "bytes": 296584,
       "repoSha256": "9a9c50a9fd3baa59b0d584723f5f9be35e07f049a82bdcc0a3eb28650094f0ca"
     },
+    "/web/robot-current/meshes/L__hip_frame.stl": {
+      "servedSha256": "adb8677e0019433add3d72da790868dad86d4ef62aa998c3aebf967f8ecc2e9f",
+      "bytes": 662484,
+      "repoSha256": "adb8677e0019433add3d72da790868dad86d4ef62aa998c3aebf967f8ecc2e9f"
+    },
     "/web/robot-current/meshes/R__output_adapter_front.stl": {
       "servedSha256": "895e7da4a2db32008207f4673dd53a068862011e6f435c0f0b69f9f828578e42",
       "bytes": 296584,
       "repoSha256": "895e7da4a2db32008207f4673dd53a068862011e6f435c0f0b69f9f828578e42"
+    },
+    "/web/robot-current/meshes/R__hip_frame.stl": {
+      "servedSha256": "67dcab28c26d65fcbc6deaa854658147e6ceff18ba9db34a93a4f40b723aae52",
+      "bytes": 662484,
+      "repoSha256": "67dcab28c26d65fcbc6deaa854658147e6ceff18ba9db34a93a4f40b723aae52"
     },
     "/web/robot-current/meshes/L__output_adapter_rear.stl": {
       "servedSha256": "4b6d4dbb158703de53358f489389dbfebbe798b088b464d67b421f88ee0f8062",
@@ -7061,15 +7041,15 @@
       "bytes": 165184,
       "repoSha256": "4848998ab00fa52cc5a55bb7a0614ac4023a4109aa40e6f8feb15d0a646aedf2"
     },
-    "/web/robot-current/meshes/L__stop_sleeve_1.stl": {
-      "servedSha256": "9b2c00afff971a04e3dc73530a6f501d86d29154f8fb55f9ece7b9c9723b8f8a",
-      "bytes": 16684,
-      "repoSha256": "9b2c00afff971a04e3dc73530a6f501d86d29154f8fb55f9ece7b9c9723b8f8a"
-    },
     "/web/robot-current/meshes/R__wheel_link.stl": {
       "servedSha256": "f809311155e1dc4d860fec81bb388fecad9ad9eac5b61dcc77d6d6b8f71f2e47",
       "bytes": 165184,
       "repoSha256": "f809311155e1dc4d860fec81bb388fecad9ad9eac5b61dcc77d6d6b8f71f2e47"
+    },
+    "/web/robot-current/meshes/L__stop_sleeve_1.stl": {
+      "servedSha256": "9b2c00afff971a04e3dc73530a6f501d86d29154f8fb55f9ece7b9c9723b8f8a",
+      "bytes": 16684,
+      "repoSha256": "9b2c00afff971a04e3dc73530a6f501d86d29154f8fb55f9ece7b9c9723b8f8a"
     },
     "/web/robot-current/meshes/R__stop_sleeve_1.stl": {
       "servedSha256": "9500ea86d04a61dd4eb5cf8a87385a56b9694df1de864cb3fd6152faaa3c012e",
@@ -7101,6 +7081,11 @@
       "bytes": 16684,
       "repoSha256": "2be86e6de774a136220e054bf67529fbe870861c30af51c07a65d1ce2e3403c1"
     },
+    "/web/robot-current/meshes/R__apex_spacer.stl": {
+      "servedSha256": "b5ccb2686662e2c9d36d4cecc0287aad3299576fa4e2c4959ed7a1d2c4c37c64",
+      "bytes": 16884,
+      "repoSha256": "b5ccb2686662e2c9d36d4cecc0287aad3299576fa4e2c4959ed7a1d2c4c37c64"
+    },
     "/web/robot-current/meshes/R__stop_sleeve_4.stl": {
       "servedSha256": "cf0d7d2cc40630528a7b64083732a298fedf224e5c931195b8b2a5eea2cb1bd8",
       "bytes": 16684,
@@ -7110,11 +7095,6 @@
       "servedSha256": "77ab9e8fa7f3a6cc83b76bc7581f71f0751b765595bdde569d0ae36f643a8b88",
       "bytes": 16884,
       "repoSha256": "77ab9e8fa7f3a6cc83b76bc7581f71f0751b765595bdde569d0ae36f643a8b88"
-    },
-    "/web/robot-current/meshes/R__apex_spacer.stl": {
-      "servedSha256": "b5ccb2686662e2c9d36d4cecc0287aad3299576fa4e2c4959ed7a1d2c4c37c64",
-      "bytes": 16884,
-      "repoSha256": "b5ccb2686662e2c9d36d4cecc0287aad3299576fa4e2c4959ed7a1d2c4c37c64"
     },
     "/web/robot-current/meshes/L__motor_front.stl": {
       "servedSha256": "f9cb266260840ccd91909e8d11aa515b36e009794666b5fb6d41fb71cdc094cb",
@@ -7321,15 +7301,15 @@
       "bytes": 32884,
       "repoSha256": "b907581e302a81c041f61ee9216f9e1d31d4185e197b4cef45be03886e1a1ba4"
     },
-    "/web/robot-current/meshes/R__stop_posts.stl": {
-      "servedSha256": "af80bb13935cf7a723d06070009774fc0914e2da41167636cb57512f884ad9d4",
-      "bytes": 32884,
-      "repoSha256": "af80bb13935cf7a723d06070009774fc0914e2da41167636cb57512f884ad9d4"
-    },
     "/web/robot-current/meshes/L__screws_lugs.stl": {
       "servedSha256": "36578f419554725f9f9d811ef04cf1c5b2f74bdb944699d7e9e780681f89ba3b",
       "bytes": 332084,
       "repoSha256": "36578f419554725f9f9d811ef04cf1c5b2f74bdb944699d7e9e780681f89ba3b"
+    },
+    "/web/robot-current/meshes/R__stop_posts.stl": {
+      "servedSha256": "af80bb13935cf7a723d06070009774fc0914e2da41167636cb57512f884ad9d4",
+      "bytes": 32884,
+      "repoSha256": "af80bb13935cf7a723d06070009774fc0914e2da41167636cb57512f884ad9d4"
     },
     "/web/robot-current/meshes/R__screws_lugs.stl": {
       "servedSha256": "09fa23212205a051142471e7f0d3f7927e84f3b4e423aabda97b3232720faad8",
@@ -7381,35 +7361,25 @@
       "bytes": 16884,
       "repoSha256": "62d01ddbc12ab80beb4d91292d33ba39eb297fe52a4d67f9b7413d5d3fd3edfa"
     },
-    "/web/robot-current/meshes/R__wheel_tyre.stl": {
-      "servedSha256": "1ad087113ec1af6acde22527d25a3bfb49bf5ec368f3493f8d9fd75eb5b5ec0f",
-      "bytes": 16884,
-      "repoSha256": "1ad087113ec1af6acde22527d25a3bfb49bf5ec368f3493f8d9fd75eb5b5ec0f"
-    },
     "/web/robot-current/meshes/L__wheel_hub.stl": {
       "servedSha256": "7ba20d8e561585a9f44b5a4f4adcdb5cdf209dd0b7cba98fca22ed5fad8e1c05",
       "bytes": 16684,
       "repoSha256": "7ba20d8e561585a9f44b5a4f4adcdb5cdf209dd0b7cba98fca22ed5fad8e1c05"
     },
-    "/web/robot-current/meshes/item__vlp16_housing.stl": {
-      "servedSha256": "dd634218f8876423f7f691f1e4084de588c69963d3788ba0b5a2afe2d7ab7656",
-      "bytes": 76584,
-      "repoSha256": "dd634218f8876423f7f691f1e4084de588c69963d3788ba0b5a2afe2d7ab7656"
+    "/web/robot-current/meshes/R__wheel_tyre.stl": {
+      "servedSha256": "1ad087113ec1af6acde22527d25a3bfb49bf5ec368f3493f8d9fd75eb5b5ec0f",
+      "bytes": 16884,
+      "repoSha256": "1ad087113ec1af6acde22527d25a3bfb49bf5ec368f3493f8d9fd75eb5b5ec0f"
     },
     "/web/robot-current/meshes/R__wheel_hub.stl": {
       "servedSha256": "96e4288e84ffe8a5d1599d258168107d835546410b1beb2bdcc98583e7bbf994",
       "bytes": 16684,
       "repoSha256": "96e4288e84ffe8a5d1599d258168107d835546410b1beb2bdcc98583e7bbf994"
     },
-    "/web/robot-current/meshes/turret__pan_ring.stl": {
-      "servedSha256": "22ef3542f6b7e824316d1a0542783f1efc3287d524d544122cea534081e09f04",
-      "bytes": 374084,
-      "repoSha256": "22ef3542f6b7e824316d1a0542783f1efc3287d524d544122cea534081e09f04"
-    },
-    "/web/robot-current/meshes/turret__base_board_carrier.stl": {
-      "servedSha256": "7fcd172f276f72de55c68c02555662c63043240c52a5c2c8075857de4256d8f2",
-      "bytes": 114284,
-      "repoSha256": "7fcd172f276f72de55c68c02555662c63043240c52a5c2c8075857de4256d8f2"
+    "/web/robot-current/meshes/item__vlp16_housing.stl": {
+      "servedSha256": "dd634218f8876423f7f691f1e4084de588c69963d3788ba0b5a2afe2d7ab7656",
+      "bytes": 76584,
+      "repoSha256": "dd634218f8876423f7f691f1e4084de588c69963d3788ba0b5a2afe2d7ab7656"
     },
     "/web/robot-current/meshes/item__vlp16_window.stl": {
       "servedSha256": "b8701104e7e5601166c28d6e03a0289e30b03e4ca664e7fda5ccf3aadf730b29",
@@ -7420,6 +7390,16 @@
       "servedSha256": "4a0d9915e184f1027e522fadd95b46a565de2e050625de0bec22cd0091b88139",
       "bytes": 501384,
       "repoSha256": "4a0d9915e184f1027e522fadd95b46a565de2e050625de0bec22cd0091b88139"
+    },
+    "/web/robot-current/meshes/turret__base_board_carrier.stl": {
+      "servedSha256": "7fcd172f276f72de55c68c02555662c63043240c52a5c2c8075857de4256d8f2",
+      "bytes": 114284,
+      "repoSha256": "7fcd172f276f72de55c68c02555662c63043240c52a5c2c8075857de4256d8f2"
+    },
+    "/web/robot-current/meshes/turret__pan_ring.stl": {
+      "servedSha256": "22ef3542f6b7e824316d1a0542783f1efc3287d524d544122cea534081e09f04",
+      "bytes": 374084,
+      "repoSha256": "22ef3542f6b7e824316d1a0542783f1efc3287d524d544122cea534081e09f04"
     },
     "/web/robot-current/meshes/turret__pan_spacer.stl": {
       "servedSha256": "36805824bb8be4d67bc46b648c617610b3aa4217c33ca4733744928773bebe3a",
@@ -7451,40 +7431,40 @@
       "bytes": 25284,
       "repoSha256": "7e8dabd826c722eb74666285a4b1d41303cd43a7a3cef74b3af49cdd442c970a"
     },
+    "/web/robot-current/meshes/turret__flywheel_tyre.stl": {
+      "servedSha256": "fbbc099048366066ef68e31755868c7593ac8146dda9a45a99dc2368c94babc8",
+      "bytes": 16884,
+      "repoSha256": "fbbc099048366066ef68e31755868c7593ac8146dda9a45a99dc2368c94babc8"
+    },
     "/web/robot-current/meshes/turret__cartridge_body.stl": {
       "servedSha256": "9a1af77b4c26ce2693808e80747d4b9f8fb511d3fb5c1832e2bdf1fc4c4f1200",
       "bytes": 634384,
       "repoSha256": "9a1af77b4c26ce2693808e80747d4b9f8fb511d3fb5c1832e2bdf1fc4c4f1200"
-    },
-    "/web/robot-current/meshes/turret__flywheel.stl": {
-      "servedSha256": "f67be44d8bbebd0bcd533e4caa77c56742b949c6e3f6b25b57c6f2e50f2ebd81",
-      "bytes": 29484,
-      "repoSha256": "f67be44d8bbebd0bcd533e4caa77c56742b949c6e3f6b25b57c6f2e50f2ebd81"
     },
     "/web/robot-current/meshes/turret__flywheel_2.stl": {
       "servedSha256": "eb834abb726e3a07412c2bb734b7b94dd21e5cae2fb77f2b11bc8d1e88b37551",
       "bytes": 29484,
       "repoSha256": "eb834abb726e3a07412c2bb734b7b94dd21e5cae2fb77f2b11bc8d1e88b37551"
     },
-    "/web/robot-current/meshes/turret__flywheel_tyre.stl": {
-      "servedSha256": "fbbc099048366066ef68e31755868c7593ac8146dda9a45a99dc2368c94babc8",
-      "bytes": 16884,
-      "repoSha256": "fbbc099048366066ef68e31755868c7593ac8146dda9a45a99dc2368c94babc8"
+    "/web/robot-current/meshes/turret__flywheel.stl": {
+      "servedSha256": "f67be44d8bbebd0bcd533e4caa77c56742b949c6e3f6b25b57c6f2e50f2ebd81",
+      "bytes": 29484,
+      "repoSha256": "f67be44d8bbebd0bcd533e4caa77c56742b949c6e3f6b25b57c6f2e50f2ebd81"
     },
     "/web/robot-current/meshes/turret__flywheel_tyre_2.stl": {
       "servedSha256": "03c9d3c1a04a6bf0cb104978aa5785021c8887297b865d93d7bc00d4b38768e7",
       "bytes": 16884,
       "repoSha256": "03c9d3c1a04a6bf0cb104978aa5785021c8887297b865d93d7bc00d4b38768e7"
     },
-    "/web/robot-current/meshes/turret__hopper.stl": {
-      "servedSha256": "2cdd1200cc1688bc314ac1cdfc42658474b1cb8083be79ab0d39c8c41a8fb523",
-      "bytes": 91784,
-      "repoSha256": "2cdd1200cc1688bc314ac1cdfc42658474b1cb8083be79ab0d39c8c41a8fb523"
-    },
     "/web/robot-current/meshes/turret__dial.stl": {
       "servedSha256": "c6b954749163b536122a1cf20597775103cd48ca784ccf709f2c7b6e5ec0c5c7",
       "bytes": 124884,
       "repoSha256": "c6b954749163b536122a1cf20597775103cd48ca784ccf709f2c7b6e5ec0c5c7"
+    },
+    "/web/robot-current/meshes/turret__hopper.stl": {
+      "servedSha256": "2cdd1200cc1688bc314ac1cdfc42658474b1cb8083be79ab0d39c8c41a8fb523",
+      "bytes": 91784,
+      "repoSha256": "2cdd1200cc1688bc314ac1cdfc42658474b1cb8083be79ab0d39c8c41a8fb523"
     },
     "/web/robot-current/meshes/turret__hopper_lid.stl": {
       "servedSha256": "35b5a0c80c106ef70272bfe9be641a05ef56586902a2817f8b4fd520ef541efb",
@@ -7546,30 +7526,35 @@
       "bytes": 16884,
       "repoSha256": "1429bb8846146746667ed0ff30a13c25de9c62287f7f2a086c6cbc87862cdf0e"
     },
-    "/web/robot-current/meshes/turret__circlip_50.stl": {
-      "servedSha256": "b4c8d53fcc9f525e1aecd833656907fa23d6629a4a875f04e38de06fcee0b6c4",
-      "bytes": 22484,
-      "repoSha256": "b4c8d53fcc9f525e1aecd833656907fa23d6629a4a875f04e38de06fcee0b6c4"
-    },
     "/web/robot-current/meshes/turret__pan_clamp.stl": {
       "servedSha256": "731cad4e3ecdeb05f36fe85c4d21ad98ff80ccaf1dd081f6b3602a754816ec61",
       "bytes": 83484,
       "repoSha256": "731cad4e3ecdeb05f36fe85c4d21ad98ff80ccaf1dd081f6b3602a754816ec61"
     },
-    "/web/robot-current/meshes/turret__cradle_plate_r.stl": {
-      "servedSha256": "61de08825a0aa83b6eb5f6ae1b30415031759e580501b39b5cedfd6f622fbd52",
-      "bytes": 87084,
-      "repoSha256": "61de08825a0aa83b6eb5f6ae1b30415031759e580501b39b5cedfd6f622fbd52"
+    "/web/robot-current/meshes/turret__circlip_50.stl": {
+      "servedSha256": "b4c8d53fcc9f525e1aecd833656907fa23d6629a4a875f04e38de06fcee0b6c4",
+      "bytes": 22484,
+      "repoSha256": "b4c8d53fcc9f525e1aecd833656907fa23d6629a4a875f04e38de06fcee0b6c4"
     },
     "/web/robot-current/meshes/turret__cradle_plate_l.stl": {
       "servedSha256": "2da2e8cbb70a49da2b0ee871766596b09f523574d7a10279ef33e7440b7411b8",
       "bytes": 121284,
       "repoSha256": "2da2e8cbb70a49da2b0ee871766596b09f523574d7a10279ef33e7440b7411b8"
     },
+    "/web/robot-current/meshes/turret__cradle_plate_r.stl": {
+      "servedSha256": "61de08825a0aa83b6eb5f6ae1b30415031759e580501b39b5cedfd6f622fbd52",
+      "bytes": 87084,
+      "repoSha256": "61de08825a0aa83b6eb5f6ae1b30415031759e580501b39b5cedfd6f622fbd52"
+    },
     "/web/robot-current/meshes/turret__stop_lug.stl": {
       "servedSha256": "19896bc1014e75d120cabb8ac29be907a0ddd63399a297c199c8e650a5b74c55",
       "bytes": 25684,
       "repoSha256": "19896bc1014e75d120cabb8ac29be907a0ddd63399a297c199c8e650a5b74c55"
+    },
+    "/web/robot-current/meshes/turret__ring_coupling.stl": {
+      "servedSha256": "2aeadc71dbdd8b4a3517714aec79d198518884db4a357bc60f69ee32b3bdc1ee",
+      "bytes": 33684,
+      "repoSha256": "2aeadc71dbdd8b4a3517714aec79d198518884db4a357bc60f69ee32b3bdc1ee"
     },
     "/web/robot-current/meshes/turret__slip_ring.stl": {
       "servedSha256": "f27ad8172fc74b7051cb47deacdf96408aa178e1da844b743859e949be8cf5fa",
@@ -7581,11 +7566,6 @@
       "bytes": 8284,
       "repoSha256": "8fa93fee971657e031e0a013f3a3ad1c542ace42ef6c4a17c94df0eecb8286a1"
     },
-    "/web/robot-current/meshes/turret__ring_coupling.stl": {
-      "servedSha256": "2aeadc71dbdd8b4a3517714aec79d198518884db4a357bc60f69ee32b3bdc1ee",
-      "bytes": 33684,
-      "repoSha256": "2aeadc71dbdd8b4a3517714aec79d198518884db4a357bc60f69ee32b3bdc1ee"
-    },
     "/web/robot-current/meshes/turret__ring_leads_rotor.stl": {
       "servedSha256": "570e07a1cce56a824a1fa701c1486d0798b8a30532f441615dc8ba7ea60c7a79",
       "bytes": 25334,
@@ -7596,15 +7576,15 @@
       "bytes": 40684,
       "repoSha256": "50eedb19b7f5fdca21600d929ec6d8c84278340c0acb35c1d93c3ddba9ff8ad6"
     },
-    "/web/robot-current/meshes/turret__base_carrier_screws.stl": {
-      "servedSha256": "37cc25fa10096c8e11ece24d301b6d659de673ced511e3b350e5a97e59213be4",
-      "bytes": 71284,
-      "repoSha256": "37cc25fa10096c8e11ece24d301b6d659de673ced511e3b350e5a97e59213be4"
-    },
     "/web/robot-current/meshes/turret__base_board_screws.stl": {
       "servedSha256": "982032e7362d646e4adf32fc1ab5590e55a66bf425d9c4d25a0f11a110a528ad",
       "bytes": 71284,
       "repoSha256": "982032e7362d646e4adf32fc1ab5590e55a66bf425d9c4d25a0f11a110a528ad"
+    },
+    "/web/robot-current/meshes/turret__base_carrier_screws.stl": {
+      "servedSha256": "37cc25fa10096c8e11ece24d301b6d659de673ced511e3b350e5a97e59213be4",
+      "bytes": 71284,
+      "repoSha256": "37cc25fa10096c8e11ece24d301b6d659de673ced511e3b350e5a97e59213be4"
     },
     "/web/robot-current/meshes/turret__base_board_inserts.stl": {
       "servedSha256": "381ebb8e3930d83b6491e6f91cd7477abdc34bb7f30ae5fe220d310138528175",
@@ -7686,11 +7666,6 @@
       "bytes": 684,
       "repoSha256": "a2c08b3722cae5f13744a0556714f57672ef0066366d3bc81204aa4093d3f814"
     },
-    "/web/robot-current/meshes/turret__feed_motor.stl": {
-      "servedSha256": "c738066713a3f5aa7aef23eedc688d2d50a139ea27c17777f2b4befd5048a1da",
-      "bytes": 20684,
-      "repoSha256": "c738066713a3f5aa7aef23eedc688d2d50a139ea27c17777f2b4befd5048a1da"
-    },
     "/web/robot-current/meshes/turret__ct_thumbscrew.stl": {
       "servedSha256": "7acc47ab16cc8fd1e36e6da895959c579cbfcf685f2e40650b76093331c624f6",
       "bytes": 16684,
@@ -7700,6 +7675,11 @@
       "servedSha256": "d9975d3f314d65bf8644bc199cb53dac6bb5e3237a5089ab762f8a24633c6822",
       "bytes": 8284,
       "repoSha256": "d9975d3f314d65bf8644bc199cb53dac6bb5e3237a5089ab762f8a24633c6822"
+    },
+    "/web/robot-current/meshes/turret__feed_motor.stl": {
+      "servedSha256": "c738066713a3f5aa7aef23eedc688d2d50a139ea27c17777f2b4befd5048a1da",
+      "bytes": 20684,
+      "repoSha256": "c738066713a3f5aa7aef23eedc688d2d50a139ea27c17777f2b4befd5048a1da"
     },
     "/web/robot-current/meshes/turret__laser_screws.stl": {
       "servedSha256": "cd47d0e53a30376a9633540ad2f8dbb1bded7505383502dcfd4cf3ee9340f904",
@@ -7723,9 +7703,9 @@
     }
   },
   "servedVersion": {
-    "revision": "59f20f625fe1b8d0f321aa6231b64a0d810afaa0",
-    "assets": "b3ca9eca4488d331b16e",
-    "history": false,
-    "built": "2026-11-11T05:16:49.560Z"
+    "revision": "858d1ba0776b229c15dc6ad0793db4f1bc9a5a43",
+    "assets": "d4449a4dd3e641c9e49d",
+    "history": true,
+    "built": "2026-12-27T23:13:31.331Z"
   }
 }

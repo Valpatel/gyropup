@@ -10,6 +10,7 @@ import json
 import runpy
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.parse import urlsplit
 import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -28,7 +29,7 @@ class HighlightLimits(unittest.TestCase):
         digest = hashlib.sha256(b'fixture limits').hexdigest()
         self.key = mapping(LIMIT.lstrip('/'))
         self.revision = 'a' * 40
-        self.scope = {'ROOT': ROOT, 'source_for_public': mapping,
+        self.scope = {'ROOT': ROOT, 'urlsplit': urlsplit, 'source_for_public': mapping,
                       'project_path': lambda name: Path(name),
                       'read': lambda path: {'parts': [], 'body': [], 'links': {}},
                       'full_revision': lambda v: isinstance(v, str) and len(v) == 40,
@@ -59,6 +60,28 @@ class HighlightLimits(unittest.TestCase):
     def test_actual_required_set_includes_public_design_policy(self):
         self.assertIn('/designer/sim_designs.js', self.actual_required({'asset_hashes': {}}))
 
+    def test_required_inputs_follow_the_active_five_bar_simulator(self):
+        required = self.actual_required({'asset_hashes': {}})
+        for name in ('sim.js', 'sim_designs.js', 'robot_v2.js', 'leg_limits.js', 'sim_gamepad.js',
+                     'kit/gamepad/control.js', 'character/lines.js', 'character/pronounce.js'):
+            self.assertIn('/designer/' + name, required)
+        for path in ('/exports/leg/limits.json', '/exports/sim/v2/summary.json'):
+            self.assertIn(path, required)
+
+    def test_retired_inputs_cannot_be_optional_even_without_an_input_hash(self):
+        for name in ('/designer/robot3d.js', '/designer/model.js', '/designer/cadrig.js',
+                     '/designer/cadrig.js?v=1',
+                     '/designer/kit/vendor/three/addons/geometries/RoundedBoxGeometry.js',
+                     '/exports/links/manifest.json', '/exports/sim/default/summary.json',
+                     '/designs/default.json'):
+            with self.subTest(name=name):
+                self.capture['inputs'][name] = {}
+                try:
+                    with self.assertRaisesRegex(ValueError, 'Retired'):
+                        self.check()
+                finally:
+                    del self.capture['inputs'][name]
+
     def test_actual_guard_accepts_equal_served_limits(self):
         self.check()
 
@@ -66,6 +89,18 @@ class HighlightLimits(unittest.TestCase):
         self.capture['inputs'].pop(LIMIT)
         self.hashes.pop(self.key)
         with self.assertRaisesRegex(ValueError, 'Required renderer or manifest-derived mesh missing'):
+            self.check()
+
+    def test_leg_limit_response_must_match_the_recorded_bytes(self):
+        leg = '/exports/leg/limits.json'
+        key = 'hardware/exports/leg/limits.json'
+        self.hashes[key] = self.hashes[self.key]
+        self.scope['expected_sources'] = lambda capture, current: {self.key, key}
+        self.scope['required_capture_inputs'] = lambda current: {LIMIT, leg}
+        self.capture['inputs'][leg] = self.capture['inputs'][LIMIT].copy()
+        self.check()
+        self.capture['inputs'][leg]['servedSha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'Served simulation differs: /exports/leg/limits.json'):
             self.check()
 
     def test_correct_repo_hash_cannot_hide_wrong_served_limits(self):

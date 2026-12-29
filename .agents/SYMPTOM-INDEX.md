@@ -5,6 +5,8 @@
 | Symptom | Canonical guidance |
 | --- | --- |
 | Wheel screws clear the clash sweep but miss the rotating bores | [Check the carrier frame and stand fastener length](inbox/2026-12-27-carrier-bores-own-the-fasteners.md) |
+| A retired mechanism is still offered by a directory, default file or estimator | [Check published indexes](inbox/2026-12-27-serial-files-in-public-indexes.md) |
+| A Markdown-only edit triggers “Recorded hardware tree changed” in docs-art-freshness | [Check the whole hardware tree, including READMEs](inbox/2026-12-27-hardware-docs-share-the-design-pin.md) |
 | A working policy, model or replay drives a knee or lacks the two apex closures | [Check the five-bar topology before selecting a model](inbox/2026-12-27-check-the-loop-before-using-a-policy.md) |
 | A current Print disclosure stalls at native actionability despite stationary visible samples | [Explicit pointer and keyboard coverage with exact-target checks](inbox/2026-11-10-browser-harnesses-need-current-and-archive-bindings.md#2026-11-11--diversify-redundant-print-disclosure-input-coverage) |
 | A container build stops at Git dubious ownership before browser arms start | [Mounted workspace Git identity](inbox/2026-11-11-mounted-workspaces-need-git-identity.md) |

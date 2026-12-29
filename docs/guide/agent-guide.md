@@ -13,8 +13,13 @@ Gyropup uses a **five-bar linkage** on each side. Two motors turn the upper arms
 body. Both knees pivot freely and the lower links meet at the driven wheel. A model with
 one driven hip and one driven knee per side belongs to a retired experiment. When checking
 a replay, look for the two closed loops as well as the motor count. Check the
-[RS-04 fit record](../legs/rs04-mounting-fit.md) and [wheel plan](../legs/wheel-change-plan.md)
+[RS-04 fit record](../legs/rs04-mounting-fit.md) and [wheel section](../research/wheel-interface/README.md)
 before inferring anything about a particular mount.
+
+[Design selection](https://github.com/Valpatel/gyropup/blob/dev/software/simulation/design-selection.md)
+explains why `default.json` is still in the source tree. The five-bar uses shared
+settings from that file. Its geometry comes from `fivebar.py`. For recordings,
+`exports/sim/v2` is the five-bar snapshot. `exports/sim/default` is historical serial data.
 
 ## Reading order
 
