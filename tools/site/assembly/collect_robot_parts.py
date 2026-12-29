@@ -5,6 +5,7 @@ worker never calls robot.export/render or writes manufacturing products.
 """
 from __future__ import annotations
 import argparse
+import hashlib
 import importlib.metadata
 import importlib.util
 import json
@@ -33,10 +34,29 @@ def git(root,*args):
     return subprocess.check_output(['git','-c','safe.directory='+str(root),'-C',str(root),*args],text=True).strip()
 
 
+def fresh_source(root, helper, revision):
+    """Measure a new native input set without rebinding any cached collection."""
+    if not revision or git(root, 'rev-parse', 'HEAD') != revision:
+        raise ValueError('Specify the full checked-out candidate commit')
+    if git(root, 'status', '--porcelain', '--untracked-files=all'):
+        raise ValueError('A clean immutable candidate checkout is required')
+    files = helper.inputs(root)
+    for path, expected in files.items():
+        raw = subprocess.check_output(['git', '-C', str(root), 'show', revision + ':' + path])
+        if hashlib.sha256(raw).hexdigest() != expected:
+            raise ValueError('Candidate differs from its committed bytes: ' + path)
+    source = {'files': files, 'hardware_tree': git(root, 'rev-parse', revision + ':hardware')}
+    candidate = {'source': source}
+    helper.verify_public_tree(root, candidate)
+    return helper.verify_inputs(root, candidate)
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--toolkit',type=Path,required=True)
+    parser.add_argument('--candidate-source', metavar='COMMIT',
+                        help='Collect this exact clean HEAD as a new candidate. Keep the recorded illustration, toolkit and runtime pins intact.')
     parser.add_argument('--emit-brep',action='store_true',
                         help='Retain original world-shape BREP bytes beside the display meshes for separate native playback validation')
     args=parser.parse_args(argv)
@@ -49,7 +69,10 @@ def main(argv=None):
     sys.dont_write_bytecode=True
     helper=load('robot_assembly_source_guard',root/'tools/engineering/robot/readme_design.py')
     cfg=json.loads((root/helper.CONFIG).read_text())
-    inputs=helper.verify_inputs(root,cfg);helper.verify_public_tree(root,cfg)
+    if args.candidate_source is not None:
+        inputs=fresh_source(root,helper,args.candidate_source)
+    else:
+        inputs=helper.verify_inputs(root,cfg);helper.verify_public_tree(root,cfg)
     if git(toolkit,'rev-parse','HEAD')!=cfg['toolkit']['revision'] or git(toolkit,'status','--porcelain'):
         raise ValueError('Use the exact clean recorded CAD toolkit')
     out.mkdir(mode=0o700,parents=True);(out/'meshes').mkdir();(out/'reference').mkdir()
@@ -182,6 +205,9 @@ def main(argv=None):
                 'units':'mm','up':'z','frame':'assembled robot CAD mm/Z-up','hash_platform':hash_platform(),
                 'source_correspondence':'Each STL and BREP payload was emitted from the same original collected worldshape. '
                     'Identity and placement are retained; hashes are not a mathematical equivalence proof of BREP and tessellation.'}
+        if args.candidate_source is not None:
+            if record['source_commit'] != args.candidate_source or fresh_source(root, helper, args.candidate_source) != inputs:
+                raise ValueError('Candidate changed while assembling parts')
         save(out/'collection.json',record)
         result.update(status='COLLECTED_CANDIDATE_ONLY',parts=len(parts),collection_sha256=sha(out/'collection.json'))
     except BaseException as exc:

@@ -238,13 +238,11 @@ def stand_parts():
 # ------------------------------------------------------------------------------------------------- the foot
 
 
-def foot(holes=None):
+def foot():
     """The BotWheel's stand-in: a fixed, spoked PLA disc of the tyre's radius on the wheel link's foot (the BotWheel's
     Ø50 boss and 4 x M6 on its 36 PCD, fivebar.wheel_link). M6 x 40 from inside the hub on the DIN 433 washers into
     M6 nylon-insert nuts in hex pockets. Its tread is 12 mm inboard of the tyre's mid-plane (y 92 against 104.8), so the
     leg's out-of-plane moment is less than the record's. Built in the wheel link's own frame at the axle (axis along y)."""
-    w = fb.gmi.motor_interface(fb.WHEEL)
-    bw = w['case']['bolts']
     y_face = fb.Y['wheel_link'][1]                                  # the link's outer face, where the BotWheel's flange sits
     y_out = y_face + 24.0
     boss = _ycyl(24.8, fb.Y['wheel_boss'] - fb.WHEEL_RECESS_PLAY + 0.4, y_face + 0.01)
@@ -256,7 +254,7 @@ def foot(holes=None):
         sp = _box(30.0, WHEEL_R - 6.0, y_face, y_out, -9.0, 9.0).rotate((0, 0, 0), (0, 1, 0), -math.degrees(a))
         body = body.union(sp)
     nut_seat = 84.5                                                  # M6 x 40 ends at y 92: 1.5 mm through a 6 mm nut
-    for (x, z) in (holes or fb.gmi.circle_pts(bw['pcd'], bw['count'] or 4, 45.0)):
+    for x, z in fb.wheel_pattern():
         body = body.cut(_ycyl(3.3, y_face - 10, y_out + 1, x, z))
         hexp = (cq.Workplane('XZ', origin=(0, y_out + 1, 0)).center(x, z).polygon(6, 10.4 / math.cos(math.pi / 6))
                 .extrude(y_out + 1 - nut_seat))
@@ -667,12 +665,13 @@ def scene():
     """Every part of the leg on the stand at the stance, the BotWheel swapped for the foot: name -> shape."""
     import hardware.cad.builders.build_rig as br
     P = {n: s for n, (s, _) in br.leg_parts(STANCE, 0.0, 0.0).items() if n not in ('leg_wheel_tyre', 'leg_wheel_hub')}
-    sw = P['leg_screws_wheel']
-    ax = sw.BoundingBox()
-    cx, cz = (ax.xmin + ax.xmax) / 2, (ax.zmin + ax.zmax) / 2            # the axle: the four screws sit round it
-    holes = [(c.x - cx, c.z - cz) for c in (so.Center() for so in sw.Solids())]
-    f, fm = foot(holes)                                                  # the foot's holes where the wheel link's are
-    P['foot'] = f.val().translate(cq.Vector(cx, 0, cz))
+    frames, joints = fb.link_frames(*fb.stance(STANCE, 0.0))
+    carrier = frames['wheel_link']
+    # The printed foot replaces the wheel. Rotate the whole part, including its nut pockets.
+    f, fm = foot()
+    P['foot'] = fb.place(f, joints['E'], carrier[1]).val()
+    screws, washers = fb.wheel_fasteners(carrier, length=40.0)  # stand nuts use M6 x 40
+    P['leg_screws_wheel'], P['leg_washers_wheel'] = screws.val(), washers.val()
     st, meta = stand_parts()
     for n, s in st.items():
         P[n] = s.val() if hasattr(s, 'val') else s
@@ -734,8 +733,30 @@ def step_visuals():
     return json.loads(json.dumps([[st[1], list(st[2].items()), st[3]] for st in STEPS]))
 
 
+def placed_geometry(parts):
+    """Bind each named part to its placed BREP before rendering or tessellation.
+
+    A different CAD kernel can invalidate this conservative cache. Never
+    infer a new binding from a previously saved picture or its item list.
+    """
+    result = {}
+    for name, solid in sorted(parts.items()):
+        data = io.BytesIO()
+        if not solid.exportBrep(data) or not data.tell():
+            raise ValueError(f'cannot record placed geometry for {name}')
+        result[name] = hashlib.sha256(data.getbuffer()).hexdigest()
+    return result
+
+
+def require_rendered_geometry(rendered, geometry):
+    """Refuse an unbound or geometrically stale stand before writing any output."""
+    previous = rendered.get('placed_brep_sha256')
+    if not geometry or not previous or previous != geometry:
+        raise SystemExit('the placed stand geometry changed or has no render receipt: render again')
+
+
 def require_rendered_steps(steps, rendered, items):
-    """Reject stale pictures before --no-render reuses their steps and drawings."""
+    """Check item and step metadata separately from the placed solids."""
     if not steps or not rendered.get('sheets'):
         raise SystemExit('--no-render needs the rendered steps and drawings (steps/steps.json, drawings/sheets.json)')
     if rendered.get('items') != items:
@@ -1305,8 +1326,12 @@ def main():
     ap.add_argument('--slice', action='store_true', help='slice every print with Bambu Studio first (slices.json)')
     ap.add_argument('--no-render', action='store_true', help='skip the step pictures and the drawings')
     a = ap.parse_args()
+    P, meta, fm = scene()
+    geometry = placed_geometry(P)
+    if a.no_render:
+        rendered = _load(OUT / 'drawings' / 'sheets.json', {})
+        require_rendered_geometry(rendered, geometry)
     OUT.mkdir(parents=True, exist_ok=True)
-    f, fm = foot()
     export_parts(fm)
     if a.slice:
         slice_all()
@@ -1318,7 +1343,6 @@ def main():
     if bad:
         raise SystemExit(f'failed slices: {bad}')
     mc, other_leg = hardware_rows()
-    P, meta, fm = scene()
     stand = stand_masses(P, slices, mc, meta, fm)
     der = derate(sim, stand)
     (OUT / 'derating.json').write_text(json.dumps(der, indent=1) + '\n')
@@ -1337,8 +1361,8 @@ def main():
     names.update({o['key']: (o['name'], o['qty'], o['day_one']) for o in other_leg})
     names.update({k: (v[0], v[1], v[2]) for k, v in STAND_ITEMS.items()})
     names['screw_m5x30'] = (names['screw_m5x30'][0], names['screw_m5x30'][1], names['screw_m5x30'][2])
-    if a.no_render:                             # keep the pictures already rendered: only if no item number has moved
-        steps, rendered = _load(OUT / 'steps' / 'steps.json', []), _load(OUT / 'drawings' / 'sheets.json', {})
+    if a.no_render:
+        steps = _load(OUT / 'steps' / 'steps.json', [])
         sheets = rendered.get('sheets') or []
         require_rendered_steps(steps, rendered, items)
         for r, (title, *_, how) in zip(steps, STEPS):     # only the words may change without a new picture
@@ -1360,6 +1384,7 @@ def main():
         steps = render_steps(P, items)
         sheets = drawings(P, items, names, _rev(), meta, fm)
         (OUT / 'drawings' / 'sheets.json').write_text(json.dumps({'items': items, 'step_visuals': step_visuals(),
+                                                                  'placed_brep_sha256': geometry,
                                                                   'sheets': sheets}, indent=1) + '\n')
     (OUT / 'steps' / 'steps.json').write_text(json.dumps(steps, indent=1) + '\n')
     write_doc({'slices': slices, 'der': der, 'stand': stand, 'steps': steps, 'sheets': sheets, 'mc': mc, 'other': other,

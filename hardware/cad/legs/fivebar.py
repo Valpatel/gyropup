@@ -833,6 +833,12 @@ WHEEL_BOSS_FILLET = P['wheel_boss_fillet']   # (wheel_link() reads P at call tim
                              # D74, issue #29. The hub root's corner is sharp (hub_root_fillet 0), so R1w there is mesh-dependent)
 
 
+def wheel_pattern():
+    """Bolt centres about the axle, in the four-bolt carrier's local XZ plane."""
+    bolts = gmi.motor_interface(WHEEL)['case']['bolts']
+    return gmi.circle_pts(bolts['pcd'], bolts['count'] or 4, 45.0)
+
+
 def wheel_link():
     """Wheel link (printed PA6-CF, flat on its outer face): the knee boss with two KC bearings reaching in over the front
     link's layer, a 24 mm body, and the apex foot: the BotWheel's Ø50 boss in a recess in the outer face, its 4 x M6 x 30
@@ -861,8 +867,7 @@ def wheel_link():
     k = k.cut(ycyl(24.0, h0 - 1, h1 - 0.01, l2))                                            # Ø48 bore: cable and hex key
     boss = w['case']['boss_d'] or 50.0
     k = k.cut(ycyl(boss / 2 + 0.03, Y['wheel_boss'] - WHEEL_RECESS_PLAY, y1 + 1, l2))
-    bw = w['case']['bolts']
-    for (x, z) in gmi.circle_pts(bw['pcd'], bw['count'] or 4, 45.0):
+    for x, z in wheel_pattern():
         k = k.cut(ycyl(gmi.clear('M6') / 2, h1 - 1, y1 + 1, l2 + x, z))                     # heads on the foot's inner face
     k = k.cut(ycyl(11.0, h1 - 1, y1 + 1, l2))                                               # the cable: Ø22 through the foot
     if P['hollow']:
@@ -1159,6 +1164,20 @@ def upper_output_screws():
             for i, (x, y) in enumerate(gmi.circle_pts(ob['pcd'], angles=ob['angles']))]
 
 
+def wheel_fasteners(carrier_frame, length=30.0):
+    """Carry the M6 screws and washers with the foot. Only the tyre spins on the axle."""
+    wd, wD, wt = WHEEL_WASHER
+    yw = Y['hub'][1] - 0.01 - wt  # the bore stops 0.01 mm short of the face
+    wheel, washers = None, None
+    for dx, z in wheel_pattern():
+        x = P['l2'] + dx
+        sc = screw(6.0, length, 10.0, 6.0, yw, 1, x, z)
+        wa = bearing(wd, wD, wt, yw, x, z)
+        wheel = sc if wheel is None else wheel.union(sc)
+        washers = wa if washers is None else washers.union(wa)
+    return place(wheel, *carrier_frame), place(washers, *carrier_frame)
+
+
 def screw_groups(fr, j):
     """Every screw of the leg as one envelope per group."""
     out = {}
@@ -1189,17 +1208,7 @@ def screw_groups(fr, j):
         outputs = place(ring, *fr[key]) if outputs is None else outputs.union(place(ring, *fr[key]))
     out['screws_links'] = links
     out['screws_outputs'] = outputs
-    ex, ez = j['E']
-    wheel, washers = None, None
-    wd, wD, wt = WHEEL_WASHER
-    for (x, z) in gmi.circle_pts(36.0, 4, 45.0):
-        yw = Y['hub'][1] - 0.01 - wt                                 # on the hub bore's floor (the bore stops 0.01 short)
-        sc = screw(6.0, 30.0, 10.0, 6.0, yw, 1, ex + x, ez + z)
-        wa = bearing(wd, wD, wt, yw, ex + x, ez + z)
-        wheel = sc if wheel is None else wheel.union(sc)
-        washers = wa if washers is None else washers.union(wa)
-    out['screws_wheel'] = wheel
-    out['washers_wheel'] = washers
+    out['screws_wheel'], out['washers_wheel'] = wheel_fasteners(fr['wheel_link'])
     return out
 
 
@@ -1322,7 +1331,7 @@ MATES = [('output_adapter_front', 'motor_front'), ('output_adapter_rear', 'motor
          ('wheel_link', 'apex_61812'), ('front_link', 'apex_61812'), ('wheel_link', 'wheel_hub'), ('wheel_link', 'apex_circlip'),
          ('wheel_link', 'apex_spacer'), ('apex_spacer', 'apex_61812'),
          ('hip_frame', 'stop_posts'), ('stop_sleeve', 'stop_posts'), ('hip_frame', 'screws_lugs'), ('motor_', 'screws_lugs'),
-         ('upper_link', 'screws_links'), ('output_adapter', 'screws_links'), ('wheel_link', 'screws_wheel'), ('wheel_hub', 'screws_wheel'),
+         ('upper_link', 'screws_links'), ('output_adapter', 'screws_links'), ('wheel_hub', 'screws_wheel'),
          ('output_adapter', 'screws_outputs'), ('motor_', 'screws_outputs'),
          ('wheel_link', 'wheel_cable'),
          ('wheel_hub', 'wheel_cable'),
